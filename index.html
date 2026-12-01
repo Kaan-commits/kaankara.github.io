@@ -14,7 +14,7 @@
   <link rel="icon" href="Assets/Kaan_ghibli.jpeg">
   <!-- Ördek Gezgini penceresinde bir sayfa ana sayfaya link verirse iç içe masaüstü açılmasın: üstteki masaüstü devralır -->
   <script>if(window.top!==window.self){try{if(window.top.DuckOS){window.top.DuckOS.home(location.hash);document.documentElement.style.display="none";window.stop()}}catch(e){}}</script>
-  <link rel="stylesheet" href="masaustu.css?v=5">
+  <link rel="stylesheet" href="masaustu.css?v=6">
   <script>(function(d){try{if(!sessionStorage.getItem("os-boot")&&!/^#./.test(location.hash)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("booting")}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -36,67 +36,8 @@
 
   <!-- ===== Masaüstü ===== -->
   <main class="desktop" id="desktop" aria-label="Masaüstü" data-i18n-aria="os.desktop">
-    <!-- Duvar kağıdı: katmanlar fareyle kayar (data-depth), kar canvas'ta, ördeğe tıklanabilir -->
-    <svg class="wallpaper" id="wallpaper" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="wSky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
-          <stop offset="0" stop-color="#1b4fc4"/><stop offset=".45" stop-color="#5d9be8"/><stop offset=".62" stop-color="#bcdcf7"/><stop offset=".66" stop-color="#ffe9c8"/>
-        </linearGradient>
-        <radialGradient id="wSun" cx="1180" cy="610" r="380" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#fff7d6" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe1a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe1a8" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="wIce" gradientUnits="userSpaceOnUse" x1="0" y1="660" x2="0" y2="1000">
-          <stop offset="0" stop-color="#d7ecfb"/><stop offset=".4" stop-color="#9fcbef"/><stop offset="1" stop-color="#5f9fdc"/>
-        </linearGradient>
-        <linearGradient id="wSnow" gradientUnits="userSpaceOnUse" x1="0" y1="860" x2="0" y2="1060"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2f5"/></linearGradient>
-        <linearGradient id="wFar" gradientUnits="userSpaceOnUse" x1="0" y1="430" x2="0" y2="660"><stop offset="0" stop-color="#e9f1fb"/><stop offset="1" stop-color="#8fb3de"/></linearGradient>
-        <linearGradient id="wNear" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="700"><stop offset="0" stop-color="#f6fbff"/><stop offset="1" stop-color="#6d93c9"/></linearGradient>
-      </defs>
-      <g class="wp-layer" data-depth=".04">
-        <rect x="-120" y="-120" width="1840" height="1240" fill="url(#wSky)"/>
-        <rect x="-120" y="-120" width="1840" height="1240" fill="url(#wSun)"/>
-      </g>
-      <g class="wp-layer" data-depth=".14" fill="#fff" opacity=".55">
-        <ellipse cx="260" cy="170" rx="150" ry="26"/><ellipse cx="350" cy="150" rx="90" ry="30"/>
-        <ellipse cx="980" cy="120" rx="170" ry="22"/><ellipse cx="1060" cy="102" rx="80" ry="24"/>
-        <ellipse cx="1420" cy="250" rx="120" ry="16"/><ellipse cx="-40" cy="300" rx="110" ry="14"/>
-      </g>
-      <g class="wp-layer" data-depth=".22">
-        <path d="M-120 660 L-120 600 L-40 560 L120 520 L210 590 L330 450 L470 600 L560 540 L700 660Z" fill="url(#wFar)"/>
-        <path d="M720 660 L900 500 L980 570 L1100 430 L1230 580 L1330 520 L1480 640 L1600 560 L1720 600 L1720 660Z" fill="url(#wFar)"/>
-        <path d="M330 450 L370 500 L345 495 L330 520 L312 492 L292 498Z M1100 430 L1140 480 L1118 476 L1100 500 L1082 474 L1060 480Z" fill="#fff"/>
-      </g>
-      <g class="wp-layer" data-depth=".36">
-        <path d="M-140 700 L-140 640 L160 560 L300 640 L420 580 L580 700Z" fill="url(#wNear)"/>
-        <path d="M1160 700 L1330 590 L1430 650 L1520 600 L1740 680 L1740 700Z" fill="url(#wNear)"/>
-      </g>
-      <g class="wp-layer" data-depth=".5">
-        <rect x="-140" y="660" width="1880" height="460" fill="url(#wIce)"/>
-        <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2">
-          <path d="M180 760 l90 18 l40 -12 l70 30"/><path d="M270 778 l-20 40"/>
-          <path d="M900 820 l120 -10 l60 24 l110 -6"/><path d="M1080 834 l20 50"/>
-          <path d="M560 900 l140 14 l50 -20"/><path d="M1300 740 l80 10"/>
-        </g>
-      </g>
-      <g class="wp-layer" data-depth=".62">
-        <g class="wp-duck" transform="translate(1160 760) scale(6)">
-          <g class="duck-body" shape-rendering="crispEdges">
-            <rect x="-1" y="19" width="26" height="2" fill="#2d5f9e" opacity=".3"/>
-            <rect x="4" y="11" width="13" height="8" fill="#ffd23f"/><rect x="3" y="13" width="15" height="5" fill="#ffd23f"/>
-            <rect x="12" y="5" width="7" height="7" fill="#ffd23f"/><rect id="duckEye" x="16" y="7" width="1" height="1" fill="#111"/>
-            <rect x="19" y="8" width="4" height="2" fill="#ff8a1f"/><rect x="6" y="13" width="7" height="2" fill="#f2b20f"/>
-            <rect x="2" y="11" width="2" height="2" fill="#ffd23f"/>
-            <rect x="11" y="4" width="9" height="2" fill="#e8483a"/><rect x="13" y="2" width="5" height="2" fill="#e8483a"/><rect x="14" y="1" width="3" height="1" fill="#fff"/>
-            <rect x="10" y="11" width="9" height="2" fill="#e8483a"/><rect x="6" y="11" width="2" height="4" fill="#e8483a"/>
-            <rect x="0" y="0" width="24" height="21" fill="transparent"/>
-          </g>
-        </g>
-      </g>
-      <g class="wp-layer" data-depth=".9">
-        <path d="M-160 900 C 260 850 520 940 800 905 S 1340 860 1760 910 L1760 1120 L-160 1120Z" fill="url(#wSnow)"/>
-      </g>
-    </svg>
-    <canvas class="snowfx" id="snowfx" aria-hidden="true"></canvas>
+    <!-- Duvar kağıdı: masaustu-duvar.js LED noktalarla çizer. Varsayılan: Assets/duvar/orman.mp4 videosu + derede ördek; ?duvar=sahne ile mevsimli göl sahnesi -->
+    <canvas class="wallpaper" id="wallpaper" aria-hidden="true"></canvas>
     <p class="quack" id="quack" aria-hidden="true"></p>
 
     <ul class="desk-icons" id="deskIcons" aria-label="Masaüstü simgeleri" data-i18n-aria="os.icons">
@@ -432,7 +373,7 @@
   </div>
 
   <script src="i18n.js?v=19"></script>
-  <script src="masaustu-duvar.js?v=1"></script>
+  <script src="masaustu-duvar.js?v=5"></script>
   <script src="masaustu.js?v=8"></script>
 </body>
 </html>
