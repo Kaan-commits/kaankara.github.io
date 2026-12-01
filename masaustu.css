@@ -32,7 +32,7 @@ html, body { height: 100%; margin: 0; }
 html { -webkit-tap-highlight-color: transparent; }
 body {
   overflow: hidden;
-  background: #1b4fc4;
+  background: #0a1533;
   color: var(--ink);
   font: 13px/1.4 var(--ui);
   -webkit-font-smoothing: antialiased;
@@ -70,11 +70,7 @@ html.booting .boot {
 
 /* ===== Masaüstü ===== */
 .desktop { position: fixed; inset: 0 0 var(--tb-h) 0; overflow: hidden; }
-.wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.snowfx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; image-rendering: pixelated; }
-.wp-duck { cursor: pointer; }
-.wp-duck.hop .duck-body { animation: hop .5s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes hop { 40% { transform: translateY(-5px); } 70% { transform: translateY(0); } 85% { transform: translateY(-1px); } }
+.wallpaper { position: absolute; left: 0; top: 0; display: block; background: #0a1533; }
 .quack {
   position: absolute; z-index: 1; margin: 0; padding: 4px 9px; pointer-events: none;
   border: 2px solid #23262e; border-radius: 0; background: #fff; color: #111;
@@ -446,7 +442,6 @@ html.booting .boot {
     gap: 10px 4px;
   }
   .dicon { width: 100%; }
-  .wp-duck { transform: translate(870px, 790px) scale(5); }
   .win { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; padding: 0; min-width: 0; }
   .win .title { margin: 0; border-radius: 0; flex-basis: 36px; }
   .caps .max { display: none; }
@@ -472,6 +467,6 @@ html.booting .boot {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .status .dot, .boot-bar i, .wp-duck.hop .duck-body { animation: none; }
+  .status .dot, .boot-bar i { animation: none; }
   .win.opening, .win.closing, .start-menu { animation: none; }
 }
