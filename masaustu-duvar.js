@@ -129,7 +129,7 @@
   // ---------- duvar modu ----------
   // "orman": LED'e çevrilmiş video (Pixabay, telifsiz) + derede süzülen ördek
   // "sahne": mevsimli göl kenarı (?duvar=sahne ile ya da video yoksa)
-  const VIDEO_SRC = "Assets/duvar/orman.mp4", POSTER_SRC = "Assets/duvar/orman.jpg";
+  const VIDEO_SRC = "Assets/duvar/orman.mp4?v=2", POSTER_SRC = "Assets/duvar/orman.jpg?v=2";
   let MODE = "orman";
   try { if (new URLSearchParams(location.search).get("duvar") === "sahne") MODE = "sahne"; } catch (e) { /* yok say */ }
   const saveData = !!(navigator.connection && navigator.connection.saveData);
@@ -222,6 +222,7 @@
   let dotPat = null;
 
   let W = 1, H = 1, d = 8, dpr = 1, C = 1, R = 1, N = 1, Z = 1, portrait = false;
+  let PS = 1; // piksel ölçeği: ince noktalarda ördek, kalp ve tozlar PS x PS nokta bloklarıyla çizilir
   let img, col, emImg, emi, EM, RND, RND2, GTEX, CAN, BR;
   let hillTop, tlTop, shoreRow, canCol;
   let hz = 0, treeX = 0, sunX = 0, sunY = 0, sunR = 0, waterRow = 0, standRow = 0;
@@ -596,18 +597,19 @@
 
   function duckColor(ch) { return DPAL[ch]; }
   function drawDuck() {
-    const s = outfit(), og = OUTFITS[s];
+    const s = outfit(), og = OUTFITS[s], k = PS;
     const standing = P.frozen > 0.5;
-    const ox = Math.round(duck.x), hop = duck.hop > 0 ? Math.round(Math.sin((duck.hop / 12) * Math.PI) * 3) : 0;
+    const ox = Math.round(duck.x), hop = duck.hop > 0 ? Math.round(Math.sin((duck.hop / 12) * Math.PI) * 3 * k) : 0;
     const base = standing ? standRow : waterRow;
-    const top = base - (standing ? FEET : WATERLINE) - hop;
+    const top = base - (standing ? FEET : WATERLINE) * k - hop;
     const maxR = standing ? DH : WATERLINE;
     const flip = duck.dir < 0;
     const walk = standing && duck.step % 20 < 10;
-    // gölge / su halkası
+    const colX = (c) => ox + (flip ? DW - 1 - c : c) * k;
+    // gölge
     if (standing) {
-      for (let dx = 2; dx <= 19; dx++) {
-        const x = ox + (flip ? DW - 1 - dx : dx), y = base + 1;
+      for (let c = 2; c <= 19; c++) for (let a = 0; a < k; a++) {
+        const x = colX(c) + a, y = base + 1;
         if (inG(x, y)) blendCol(y * C + x, 110, 130, 170, 0.35);
       }
     }
@@ -617,32 +619,35 @@
         if (ch === ".") continue;
         if (duck.blink > 0 && r === 7 && (ch === "W" || ch === "K")) ch = "Y";
         if (walk && r >= 21 && c < 12) continue;
-        const x = ox + (flip ? DW - 1 - c : c), y = top + r;
-        if (!inG(x, y)) continue;
-        const p = duckColor(ch);
-        setCol(y * C + x, p[0], p[1], p[2]);
-        EM[y * C + x] = 0;
-      }
-    }
-    // suda yansıma
-    if (!standing) {
-      for (let k = 0; k < 8; k++) {
-        const r = WATERLINE - 1 - k, y = base + 1 + k;
-        const wob = Math.round(Math.sin(T * 2.4 + k * 0.9) * 0.7);
-        for (let c = 0; c < DW; c++) {
-          const ch = og[r][c];
-          if (ch === ".") continue;
-          const x = ox + (flip ? DW - 1 - c : c) + wob;
-          if (!inG(x, y) || y >= shoreRow[x]) continue;
-          const p = duckColor(ch);
-          blendCol(y * C + x, p[0], p[1], p[2], 0.38 * (1 - k / 9));
+        const p = DPAL[ch], x0 = colX(c), y0 = top + r * k;
+        for (let b = 0; b < k; b++) for (let a = 0; a < k; a++) {
+          const x = x0 + a, y = y0 + b;
+          if (!inG(x, y)) continue;
+          setCol(y * C + x, p[0], p[1], p[2]);
+          EM[y * C + x] = 0;
         }
       }
-      // su çizgisi
-      for (let c = 1; c <= 21; c++) {
-        const x = ox + (flip ? DW - 1 - c : c), y = base;
-        if (inG(x, y)) blendCol(y * C + x, 230, 245, 255, 0.35);
+    }
+    if (standing) return;
+    // suda yansıma
+    for (let kk = 0; kk < 8 * k; kk++) {
+      const r = WATERLINE - 1 - Math.floor(kk / k), y = base + 1 + kk;
+      const wob = Math.round(Math.sin(T * 2.4 + (kk / k) * 0.9) * 0.7 * k);
+      const fade = 0.38 * (1 - kk / (9 * k));
+      for (let c = 0; c < DW; c++) {
+        const ch = og[r][c];
+        if (ch === ".") continue;
+        const p = DPAL[ch];
+        for (let a = 0; a < k; a++) {
+          const x = colX(c) + a + wob;
+          if (inG(x, y) && y < shoreRow[x]) blendCol(y * C + x, p[0], p[1], p[2], fade);
+        }
       }
+    }
+    // su çizgisi
+    for (let c = 1; c <= 21; c++) for (let a = 0; a < k; a++) {
+      const x = colX(c) + a;
+      if (inG(x, base)) blendCol(base * C + x, 230, 245, 255, 0.35);
     }
   }
 
@@ -666,8 +671,12 @@
       const i = y * C + x, c = p.c;
       if (p.t === 3) {
         const tw = 0.5 + 0.5 * Math.sin(T * 4 + p.ph);
-        blendCol(i, c[0], c[1], c[2], 0.5 + 0.5 * tw);
-        EM[i] = Math.max(EM[i], 0.6 * tw);
+        for (let b = 0; b < PS; b++) for (let a = 0; a < PS; a++) {
+          if (!inG(x + a, y + b)) continue;
+          const ii = (y + b) * C + x + a;
+          blendCol(ii, c[0], c[1], c[2], 0.5 + 0.5 * tw);
+          EM[ii] = Math.max(EM[ii], 0.6 * tw);
+        }
         continue;
       }
       setCol(i, c[0], c[1], c[2]);
@@ -682,8 +691,8 @@
     }
     for (const h of hearts) {
       const x0 = Math.round(h.x), y0 = Math.round(h.y);
-      for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
-        if (HEART[r][c] !== "X" || !inG(x0 + c, y0 + r)) continue;
+      for (let r = 0; r < 4 * PS; r++) for (let c = 0; c < 5 * PS; c++) {
+        if (HEART[(r / PS) | 0][(c / PS) | 0] !== "X" || !inG(x0 + c, y0 + r)) continue;
         const i = (y0 + r) * C + x0 + c;
         blendCol(i, 255, 96, 140, h.life);
         EM[i] = Math.max(EM[i], 0.3 * h.life);
@@ -842,10 +851,10 @@
     return p;
   }
   function stepParticles() {
-    const want = Math.round((C * R) / (MODE === "orman" ? 260 : P.nSnow > 0.5 ? 70 : P.nMote > 0.6 ? 95 : 120));
+    const want = Math.round((C * R) / ((MODE === "orman" ? 260 : P.nSnow > 0.5 ? 70 : P.nMote > 0.6 ? 95 : 120) * PS * PS));
     while (parts.length < want) parts.push(spawn({}, false));
     if (parts.length > want) parts.length = want;
-    const px = ptr.x / d, py = ptr.y / d, RAD = 7;
+    const px = ptr.x / d, py = ptr.y / d, RAD = 7 * PS;
     for (const p of parts) {
       p.ph += 0.05;
       if (ptr.in) {
@@ -854,8 +863,8 @@
       }
       p.vx *= 0.9; p.vy *= 0.9;
       if (p.t === 3) {
-        p.x += p.vx + Math.sin(p.ph * 0.7) * 0.05 + wind * 0.05;
-        p.y += p.vy + Math.cos(p.ph * 0.5) * 0.04;
+        p.x += p.vx + (Math.sin(p.ph * 0.7) * 0.05 + wind * 0.05) * PS;
+        p.y += p.vy + Math.cos(p.ph * 0.5) * 0.04 * PS;
         if (Math.random() < 0.002) spawn(p, false);
       } else {
         const swayA = p.t === 0 ? 0.08 : 0.2;
@@ -864,27 +873,27 @@
       }
       if (p.y > R + 2 || p.x < -4 || p.x > C + 4 || (p.t !== 3 && p.y > shoreRow[clamp(Math.round(p.x), 0, C - 1)] + 2 && Math.random() < 0.08)) spawn(p, true);
     }
-    for (let k = rings.length - 1; k >= 0; k--) { const g = rings[k]; g.r += 0.18; g.life -= 0.02; if (g.life <= 0) rings.splice(k, 1); }
-    for (let k = hearts.length - 1; k >= 0; k--) { const h = hearts[k]; h.y -= 0.15; h.x += Math.sin(T * 3 + h.ph) * 0.08; h.life -= 0.015; if (h.life <= 0) hearts.splice(k, 1); }
+    for (let k = rings.length - 1; k >= 0; k--) { const g = rings[k]; g.r += 0.18 * PS; g.life -= 0.02; if (g.life <= 0) rings.splice(k, 1); }
+    for (let k = hearts.length - 1; k >= 0; k--) { const h = hearts[k]; h.y -= 0.15 * PS; h.x += Math.sin(T * 3 + h.ph) * 0.08 * PS; h.life -= 0.015; if (h.life <= 0) hearts.splice(k, 1); }
   }
 
   function stepDuck() {
     const standing = P.frozen > 0.5;
     const minX = MODE === "orman" ? Math.round(C * (portrait ? 0.12 : 0.38)) : Math.round(C * (portrait ? 0.18 : 0.33));
-    const maxX = MODE === "orman" ? Math.max(minX + 6, Math.round(C * (portrait ? 0.88 : 0.66)) - DW) : Math.max(minX + 6, dockX0 - DW - 2);
+    const maxX = MODE === "orman" ? Math.max(minX + 6, Math.round(C * (portrait ? 0.88 : 0.66)) - DW * PS) : Math.max(minX + 6, dockX0 - DW - 2);
     if (duck.x === 0) duck.x = mix(minX, maxX, 0.5);
     if (duck.hop > 0) duck.hop--;
     if (duck.blink > 0) duck.blink--;
     else if (--duck.nextBlink <= 0) { duck.blink = 4; duck.nextBlink = 70 + Math.random() * 110; }
     if (duck.pause > 0) { duck.pause--; return; }
-    const sp = standing ? 0.05 : 0.07;
+    const sp = (standing ? 0.05 : 0.07) * PS;
     duck.x += duck.dir * sp;
     if (standing) duck.step++;
     if (duck.x > maxX) { duck.x = maxX; duck.dir = -1; duck.pause = 60 + Math.random() * 90; }
     if (duck.x < minX) { duck.x = minX; duck.dir = 1; duck.pause = 60 + Math.random() * 90; }
     if (!standing && --duck.wake <= 0) {
       duck.wake = 26;
-      const rear = duck.dir > 0 ? duck.x + 2 : duck.x + DW - 3;
+      const rear = duck.dir > 0 ? duck.x + 2 * PS : duck.x + (DW - 3) * PS;
       rings.push({ x: rear, y: waterRow + 1, r: 1, life: 0.8 });
     }
     if (Math.random() < 0.002) { duck.pause = 50 + Math.random() * 80; if (Math.random() < 0.5) duck.dir *= -1; }
@@ -893,15 +902,15 @@
   let quackTimer = 0;
   function sayQuack() {
     duck.hop = 12;
-    for (let k = 0; k < 3; k++) hearts.push({ x: duck.x + 10 + k * 3 + Math.random() * 2, y: (P.frozen > 0.5 ? standRow - FEET : waterRow - WATERLINE) + 1 - k * 2, life: 1, ph: Math.random() * 6 });
+    for (let k = 0; k < 3; k++) hearts.push({ x: duck.x + (10 + k * 3 + Math.random() * 2) * PS, y: (P.frozen > 0.5 ? standRow - FEET * PS : waterRow - WATERLINE * PS) + (1 - k * 2) * PS, life: 1, ph: Math.random() * 6 });
     if (!quack) return;
     const lang = window.i18n && window.i18n.lang === "en" ? "en" : "tr";
     const s = outfit();
     const extra = lang === "en" ? ["Spring!", "Lovely sun!", "Leaves everywhere!", "It's cold out here!"][s] : ["Bahar geldi!", "Güneş ne güzel!", "Yapraklar dökülüyor!", "Burası çok soğuk!"][s];
     const words = (lang === "en" ? ["Quack!", "Quack quack!", "Hi!"] : ["Vak!", "Vak vak!", "Selam!"]).concat([extra]);
     quack.textContent = words[Math.floor(Math.random() * words.length)];
-    const top = (P.frozen > 0.5 ? standRow - FEET : waterRow - WATERLINE) + 1;
-    quack.style.left = (duck.x + (duck.dir > 0 ? 18 : 6)) * d + "px";
+    const top = (P.frozen > 0.5 ? standRow - FEET * PS : waterRow - WATERLINE * PS) + PS;
+    quack.style.left = (duck.x + (duck.dir > 0 ? 18 : 6) * PS) * d + "px";
     quack.style.top = top * d + "px";
     quack.classList.remove("on");
     void quack.offsetWidth;
@@ -912,9 +921,9 @@
 
   function duckHit(cx, cy) {
     const standing = P.frozen > 0.5;
-    const top = standing ? standRow - FEET : waterRow - WATERLINE;
+    const top = standing ? standRow - FEET * PS : waterRow - WATERLINE * PS;
     const bot = standing ? standRow : waterRow;
-    return cx >= duck.x && cx < duck.x + DW && cy >= top && cy <= bot;
+    return cx >= duck.x && cx < duck.x + DW * PS && cy >= top && cy <= bot;
   }
 
   // ---------- olaylar ----------
@@ -957,14 +966,21 @@
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     dpr = clamp(Math.round((window.devicePixelRatio || 1) * 2) / 2, 1, 3);
     const p = W < H * 0.9;
-    d = p ? clamp(Math.round(W / 95), 4, 8) : clamp(Math.round(W / 175), 5, 12);
+    if (MODE === "orman") {
+      // video: nokta boyu sabite yakın, sayısı ekranla artar (büyük ekranda daha çok ayrıntı)
+      d = p ? clamp(Math.round(W / 130), 3, 5) : clamp(Math.round(W / 380), 4, 7);
+      PS = Math.max(1, Math.round((p ? W * 0.28 : Math.min(W * 0.15, 240)) / (DW * d)));
+    } else {
+      d = p ? clamp(Math.round(W / 95), 4, 8) : clamp(Math.round(W / 175), 5, 12);
+      PS = 1;
+    }
     C = Math.ceil(W / d); R = Math.ceil(H / d); N = C * R;
     cv.width = Math.round(C * d * dpr); cv.height = Math.round(R * d * dpr);
     cv.style.width = C * d + "px"; cv.style.height = R * d + "px";
     cv.style.background = "#07090c";
     colCv.width = emiCv.width = C; colCv.height = emiCv.height = R;
-    glowA.width = Math.ceil(C / 2); glowA.height = Math.ceil(R / 2);
-    glowB.width = Math.ceil(C / 6); glowB.height = Math.ceil(R / 6);
+    glowA.width = Math.ceil(W / 16); glowA.height = Math.ceil(H / 16);
+    glowB.width = Math.ceil(W / 48); glowB.height = Math.ceil(H / 48);
     img = cctx.createImageData(C, R); col = img.data;
     emImg = ectx.createImageData(C, R); emi = emImg.data;
     for (let j = 3; j < col.length; j += 4) col[j] = 255;
