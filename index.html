@@ -14,14 +14,14 @@
   <link rel="icon" href="Assets/Kaan_ghibli.jpeg">
   <!-- Ördek Gezgini penceresinde bir sayfa ana sayfaya link verirse iç içe masaüstü açılmasın: üstteki masaüstü devralır -->
   <script>if(window.top!==window.self){try{if(window.top.DuckOS){window.top.DuckOS.home(location.hash);document.documentElement.style.display="none";window.stop()}}catch(e){}}</script>
-  <link rel="stylesheet" href="masaustu.css?v=6">
+  <link rel="stylesheet" href="masaustu.css?v=7">
   <script>(function(d){try{if(!sessionStorage.getItem("os-boot")&&!/^#./.test(location.hash)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("booting")}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
 
   <!-- ===== Simgeler: masaustu-ikonlar.js piksel haritalardan üretir ===== -->
   <svg id="iconSprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
-  <script src="masaustu-ikonlar.js?v=2"></script>
+  <script src="masaustu-ikonlar.js?v=3"></script>
 
   <!-- ===== Açılış ekranı ===== -->
   <div class="boot" id="boot" aria-hidden="true">
@@ -137,6 +137,7 @@
           <ul class="files" data-files="arcade">
             <li><button class="file" data-open="kayak"><span class="art sk"><svg viewBox="0 0 16 16"><use href="#i-ski"/></svg></span><strong data-i18n="os.i.ski">Kayak</strong><small data-i18n="os.ski.mini">Kaan pistte · piksel kayak</small></button></li>
             <li><button class="file" data-open="koruyucu"><span class="art sv"><svg viewBox="0 0 16 16"><use href="#i-saver"/></svg></span><strong data-i18n="os.i.saver">Ekran Koruyucu</strong><small data-i18n="os.saver.mini">İmleç sensin · bullet hell</small></button></li>
+            <li><button class="file" data-open="yaris"><span class="art ys"><svg viewBox="0 0 16 16"><use href="#i-race"/></svg></span><strong data-i18n="os.i.race">Pist Kaosu</strong><small data-i18n="os.race.mini">Oval pist · zincirleme kaza</small></button></li>
             <li><button class="file" data-web="Games/duck-strike/"><span class="art ds"><svg viewBox="0 0 24 24"><use href="#i-duck"/></svg></span><strong>Duck Strike</strong><small data-i18n="ds.mini">Online piksel shooter</small></button></li>
             <li><button class="file" data-web="Games/ducks-dragons/"><span class="art dd">d20</span><strong>Ducks &amp; Dragons</strong><small data-i18n="dd.mini">Zarlı piksel macera · online</small></button></li>
             <li><a class="file" href="https://salon.kaankara.com.tr/perde" target="_blank" rel="noopener"><span class="art sm">⚽</span><strong>Salon Maçı</strong><small data-i18n="sm.mini">Perdede futbol, telefonla oyna</small></a></li>
@@ -145,7 +146,7 @@
             <li><button class="file" data-web="Games/rps.html"><span class="art rps">✊✋✌️</span><strong data-i18n="mini.rps">Taş · Kağıt · Makas</strong><small data-i18n="tag.solo">Tek oyunculu</small></button></li>
           </ul>
         </div>
-        <footer class="statusbar"><span data-i18n="os.items8">8 nesne</span><span data-i18n="os.arc.free">Hepsi ücretsiz</span></footer>
+        <footer class="statusbar"><span data-i18n="os.items9">9 nesne</span><span data-i18n="os.arc.free">Hepsi ücretsiz</span></footer>
       </section>
 
       <!-- ===== Projeler ===== -->
@@ -305,6 +306,10 @@
         <header class="title"><svg class="ic"><use href="#i-saver"/></svg><h2 id="t-koruyucu" data-i18n="os.i.saver">Ekran Koruyucu</h2></header>
         <div class="win-body"><iframe data-src="Games/ekran-koruyucu/" title="Ekran Koruyucu" allow="autoplay; fullscreen"></iframe></div>
       </section>
+      <section class="win game" id="w-yaris" data-icon="i-race" data-w="760" data-h="540" aria-labelledby="t-yaris" hidden>
+        <header class="title"><svg class="ic"><use href="#i-race"/></svg><h2 id="t-yaris" data-i18n="os.i.race">Pist Kaosu</h2></header>
+        <div class="win-body"><iframe data-src="Games/yaris/" title="Pist Kaosu" allow="autoplay; fullscreen"></iframe></div>
+      </section>
 
       <!-- ===== Ördek Gezgini (sayfaları pencerede açar) ===== -->
       <section class="win browser" id="w-gezgin" data-icon="i-web" data-w="960" data-h="640" aria-labelledby="t-gezgin" hidden>
@@ -343,6 +348,7 @@
         <button role="menuitem" data-open="arcade"><svg class="ic"><use href="#i-arcade"/></svg><span><strong>Arcade</strong><small data-i18n="arc.eyebrow">Tarayıcıda oyna · İndirme yok</small></span></button>
         <button role="menuitem" data-open="kayak"><svg class="ic"><use href="#i-ski"/></svg><span><strong data-i18n="os.i.ski">Kayak</strong><small data-i18n="os.ski.mini">Kaan pistte · piksel kayak</small></span></button>
         <button role="menuitem" data-open="koruyucu"><svg class="ic"><use href="#i-saver"/></svg><span><strong data-i18n="os.i.saver">Ekran Koruyucu</strong><small data-i18n="os.saver.mini">İmleç sensin · bullet hell</small></span></button>
+        <button role="menuitem" data-open="yaris"><svg class="ic"><use href="#i-race"/></svg><span><strong data-i18n="os.i.race">Pist Kaosu</strong><small data-i18n="os.race.mini">Oval pist · zincirleme kaza</small></span></button>
         <hr>
         <button role="menuitem" data-open="projeler"><svg class="ic"><use href="#i-projects"/></svg><span data-i18n="nav.projects">Projeler</span></button>
         <button role="menuitem" data-open="magaza"><svg class="ic"><use href="#i-shop"/></svg><span data-i18n="nav.shop">Mağaza</span></button>
@@ -372,6 +378,6 @@
 
   <script src="i18n.js?v=19"></script>
   <script src="masaustu-duvar.js?v=6"></script>
-  <script src="masaustu.js?v=8"></script>
+  <script src="masaustu.js?v=9"></script>
 </body>
 </html>

@@ -58,6 +58,9 @@
     "os.ski.mini": "Kaan on the slopes · pixel skiing",
     "os.saver.mini": "You're the cursor · bullet hell",
     "os.items8": "8 objects",
+    "os.items9": "9 objects",
+    "os.i.race": "Track Chaos",
+    "os.race.mini": "Oval track · chain-reaction crashes",
   };
   const TR = {
     "os.browser": "Ördek Gezgini",

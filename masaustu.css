@@ -254,6 +254,7 @@ html.booting .boot {
 .art.ds { background: linear-gradient(180deg, #4ec1ff, #2a73d9); }
 .art.sk { background: linear-gradient(180deg, #e9f4ff, #9fc8ef); }
 .art.sv { background: linear-gradient(180deg, #2a3350, #05081a); }
+.art.ys { background: linear-gradient(180deg, #4a4e56, #1d2026); }
 .art.dd { background: linear-gradient(180deg, #ff7a6a, #b8261a); }
 .art.sm { background: linear-gradient(180deg, #7fd36a, #2f8f2a); font-size: 34px; }
 .art.rps { background: linear-gradient(180deg, #ffd85a, #e0a10f); font-size: 15px; letter-spacing: -2px; }
