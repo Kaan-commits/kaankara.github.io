@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pist Kaosu · Kaan Kara</title>
+  <meta name="description" content="Oval pistte piksel yarış. Bir arabaya tıkla, zincirleme kazayı izle, ağır çekim tekrarda incele.">
+  <link rel="icon" href="../../Assets/Kaan_ghibli.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; overflow: hidden;
+      background: #14171c; touch-action: none; user-select: none; -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #box { position: fixed; inset: 0; display: grid; place-items: center; }
+    canvas { display: block; }
+    #game { image-rendering: pixelated; image-rendering: crisp-edges; cursor: crosshair; }
+    .btn {
+      padding: 7px 9px; border: 2px solid #f4f4f4; border-radius: 0;
+      background: #c8281e; color: #fff; cursor: pointer;
+      font: 8px/1.2 "Press Start 2P", monospace; box-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+    }
+    .btn:hover { filter: brightness(1.15); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0, 0, 0, .45); }
+    #ctrls { position: fixed; top: 8px; right: 8px; z-index: 2; display: flex; gap: 6px; }
+    #replayBtn { background: #2a5cd6; }
+    #replay {
+      position: fixed; inset: 4%; z-index: 5; display: flex; flex-direction: column;
+      background: #05070a; border: 3px solid #f4f4f4; box-shadow: 0 0 0 3px #000, 8px 8px 0 rgba(0, 0, 0, .5);
+    }
+    #replay[hidden] { display: none; }
+    .rp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; background: #0e1116; color: #fff; font: 8px/1 "Press Start 2P", monospace; }
+    .rp-tag { color: #ff4d4d; }
+    .rp-time { color: #c9ccd3; margin-left: auto; }
+    #rc { flex: 1; min-height: 0; width: 100%; cursor: grab; }
+    .rp-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #0e1116; }
+    .rp-bar .btn { padding: 6px 7px; background: #2b2f38; box-shadow: none; }
+    #rpSlider { flex: 1; min-width: 40px; accent-color: #ff4d4d; }
+    noscript { font: 14px sans-serif; color: #fff; }
+  </style>
+</head>
+<body>
+  <div id="box"><canvas id="game" aria-label="Pist Kaosu: oval pistte piksel yarış"></canvas></div>
+  <div id="ctrls">
+    <button id="replayBtn" class="btn" type="button" hidden>Tekrar</button>
+    <button id="reset" class="btn" type="button">Yeniden başlat</button>
+  </div>
+  <div id="replay" hidden role="dialog" aria-label="Ağır çekim tekrar">
+    <div class="rp-head"><span class="rp-tag" id="rpTag">● TEKRAR</span><span class="rp-time" id="rpTime">0.0</span><button class="btn" id="rpClose" type="button">X</button></div>
+    <canvas id="rc"></canvas>
+    <div class="rp-bar">
+      <button class="btn" id="rpBack" type="button">&lt;&lt;</button>
+      <button class="btn" id="rpPlay" type="button">||</button>
+      <button class="btn" id="rpFwd" type="button">&gt;&gt;</button>
+      <input id="rpSlider" type="range" min="0" max="100" value="0" step="1" aria-label="Zaman">
+      <button class="btn" id="rpSpeed" type="button">0.25x</button>
+      <button class="btn" id="rpZoom" type="button">+/-</button>
+    </div>
+  </div>
+  <noscript>Bu oyun için JavaScript gerekli.</noscript>
+  <script src="../ortak/piksel.js?v=1"></script>
+  <script src="oyun.js?v=6"></script>
+</body>
+</html>
