@@ -87,7 +87,10 @@ html.booting .boot {
   display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 92px); gap: 4px 6px;
 }
 .dicon {
-  width: 82px; padding: 4px 2px; border: 0; background: none;
+  width: 82px; padding: 6px 2px 5px; border: 0; border-radius: 6px;
+  background: rgba(10, 20, 45, .38); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  transition: background-color .12s;
   display: flex; flex-direction: column; align-items: center; gap: 5px;
   color: #fff; text-align: center; text-decoration: none; font: 12px/1.25 var(--ui);
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -95,6 +98,7 @@ html.booting .boot {
 }
 .dicon .ic { width: 48px; height: 48px; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .3)); }
 .dicon .lbl { padding: 1px 3px; border-radius: 1px; text-shadow: 1px 1px 1px #000, 0 0 4px rgba(0, 0, 0, .7); }
+.dicon:hover { background: rgba(10, 20, 45, .55); }
 .dicon:hover .lbl { text-decoration: underline; }
 .dicon:focus-visible { outline: none; }
 .dicon.sel .lbl, .dicon:focus-visible .lbl { background: var(--sel); outline: 1px dotted #fff; text-shadow: none; }
