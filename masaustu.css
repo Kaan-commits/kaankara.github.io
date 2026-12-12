@@ -471,3 +471,31 @@ html.booting .boot {
   .status .dot, .boot-bar i { animation: none; }
   .win.opening, .win.closing, .start-menu { animation: none; }
 }
+
+/* ===== Masaüstü kedisi (masaustu-kedi.js) ===== */
+.kedi {
+  position: fixed; left: 0; top: 0; z-index: 8800;
+  transform-origin: 0 0; pointer-events: none; will-change: transform;
+}
+.kedi canvas { display: block; image-rendering: pixelated; }
+.kedi-tut {
+  position: absolute; padding: 0; border: 0; background: none;
+  pointer-events: auto; cursor: grab; touch-action: none;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.kedi-tut:focus { outline: none; }
+.kedi-tut:focus-visible { outline: 1px dotted #fff; outline-offset: 2px; }
+body.kedi-tutuluyor, body.kedi-tutuluyor * { cursor: grabbing !important; }
+.kedi-balon {
+  position: fixed; left: 0; top: 0; z-index: 8850; margin: 0; padding: 4px 9px;
+  pointer-events: none; white-space: nowrap;
+  font: 700 13px/1.2 var(--ui); color: #111;
+  background: #ffffe1; border: 1px solid #111; border-radius: 8px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, .25);
+  opacity: 0; transition: opacity .15s;
+}
+.kedi-balon.on { opacity: 1; }
+.kedi-balon::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 8px; height: 8px; margin-left: -4px;
+  background: #ffffe1; border: solid #111; border-width: 0 1px 1px 0; transform: rotate(45deg);
+}
