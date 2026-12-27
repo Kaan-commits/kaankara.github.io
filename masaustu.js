@@ -483,8 +483,8 @@
     },
     togy: {
       name: "Togy", img: "oyunlar/togy/ekran-goruntuleri/karsilasma.jpg", page: "oyunlar/togy/",
-      badge: ["badge.internal", "Dahili test"],
-      text: ["togy.short", "Piksel sanatlı bir platform macerası: iki dünya arasında yolculuk, boss savaşları ve tarot kartları."],
+      badge: ["badge.dev", "Geliştiriliyor"],
+      text: ["togy.short", "PS1 tarzı 3D bir kasabada 2D bir kahraman: renkleri geri getir, pizza dağıt, duvardaki çizimlere gir."],
       links: [],
     },
     brrr: {
