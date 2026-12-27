@@ -76,8 +76,8 @@ h2 {
   line-height: 1.5;
 }
 .tag.live { background: #e3f3e8; color: #17703a; }
-.tag.test { background: #fff2d9; color: #8a5a00; }
-.tag.dev  { background: #eceff3; color: #4d5562; }
+.tag.dev   { background: #fff2d9; color: #8a5a00; }
+.tag.proto { background: #ece6fa; color: #5b3aa6; }
 
 .sub { margin: 0.5pt 0 0; color: var(--muted); font-size: 8.6pt; }
 
