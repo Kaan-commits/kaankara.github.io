@@ -45,7 +45,7 @@
   <!-- ===================== TÜRKÇE ===================== -->
   <article id="tr" lang="tr">
     <h1>Mindfield (Kur ve Geç) – Verilerini Sil</h1>
-    <p class="meta">Son güncelleme: 28 Ekim 2026</p>
+    <p class="meta">Son güncelleme: 29 Aralık 2026</p>
 
     <p>Bu sayfa, <strong>Frozen Duck Games</strong> tarafından yayınlanan <strong>Mindfield – Trap &amp; Run</strong> (Türkçe adıyla <strong>Kur ve Geç</strong>) oyunundaki verilerinin silinmesini nasıl isteyebileceğini anlatır. Oyunda e-posta veya şifreyle hesap açılmaz; oyun senin için otomatik olarak anonim bir oyuncu hesabı oluşturur.</p>
 
@@ -64,6 +64,7 @@
     <h2>3. Silinen veriler</h2>
     <ul>
       <li>Buluttaki oyun profilin (Unity Cloud Save): oyuncu adın, avatarın ve kozmetiklerin, altın bakiyen, market eşyaların, online maç istatistiklerin, günlük köprü ilerlemen ve günlük reklam ödülü sayaçların</li>
+      <li>Arkadaşlarının gördüğü kartın (ad, avatar, istatistikler, rozetler) ve gönderdiğin davetler</li>
       <li>Anonim oyuncu hesabın (Unity Authentication)</li>
       <li>Cihazındaki oyun verileri (aynı profil bilgileri)</li>
       <li>Kullanım istatistiklerin (Unity Analytics): silinmeleri Unity'den istenir ve Unity'nin silme süreci içinde silinir</li>
@@ -74,10 +75,11 @@
     <table>
       <thead><tr><th>Veri</th><th>Ne olur</th></tr></thead>
       <tbody>
-        <tr><td>Müzik, ses efekti, FPS ve dil ayarları</td><td>Yalnızca cihazında kalır, bize hiç gönderilmez. Oyunu kaldırdığında silinir.</td></tr>
+        <tr><td>Müzik, ses efekti, kontrol, bildirim ve dil ayarları</td><td>Yalnızca cihazında kalır, bize hiç gönderilmez. Oyunu kaldırdığında silinir.</td></tr>
         <tr><td>Hata raporları (Unity Diagnostics)</td><td>Adın veya iletişim bilgilerin içermez. Unity'nin belirlediği saklama süresi dolunca silinir.</td></tr>
         <tr><td>Reklam ortaklarının topladığı veriler (Unity LevelPlay, ironSource Ads, Unity Ads)</td><td>Bu hizmetlerin kendi gizlilik politikalarında belirtilen süre boyunca saklanır. Android'de Ayarlar → Google → Reklamlar bölümünden reklam kimliğini sıfırlayabilir veya silebilirsin.</td></tr>
         <tr><td>Online maç verileri (Photon)</td><td>Yalnızca maç süresince kullanılır, tarafımızca saklanmaz; silinecek bir kayıt kalmaz.</td></tr>
+        <tr><td>Yükleme ve kullanım ölçümü (Google Analytics for Firebase)</td><td>"Verilerimi sil" cihazındaki kimliği sıfırlar. Daha önce gönderilen veriler adını içermez ve en fazla 14 ay sonra silinir.</td></tr>
       </tbody>
     </table>
     <p>Bunların dışında ek bir saklama süresi yoktur. Ayrıntılar için <a href="privacyPolicyMindfield.html#tr">gizlilik politikasına</a> bakabilirsin.</p>
@@ -89,7 +91,7 @@
   <!-- ===================== ENGLISH ===================== -->
   <article id="en" lang="en">
     <h1>Mindfield – Delete Your Data</h1>
-    <p class="meta">Last updated: October 28, 2026</p>
+    <p class="meta">Last updated: December 29, 2026</p>
 
     <p>This page explains how to request deletion of your data in <strong>Mindfield – Trap &amp; Run</strong> (Turkish title <strong>Kur ve Geç</strong>), published by <strong>Frozen Duck Games</strong>. The game has no email or password sign-up; it automatically creates an anonymous player account for you.</p>
 
@@ -108,6 +110,7 @@
     <h2>3. Data that is deleted</h2>
     <ul>
       <li>Your cloud game profile (Unity Cloud Save): player name, avatar and cosmetics, coin balance, market items, online match statistics, daily bridge progress and daily ad reward counters</li>
+      <li>The card your friends see (name, avatar, statistics, badges) and the invites you sent</li>
       <li>Your anonymous player account (Unity Authentication)</li>
       <li>The game data on your device (the same profile information)</li>
       <li>Your usage statistics (Unity Analytics): Unity is asked to delete them, and they are deleted through Unity's deletion process</li>
@@ -118,10 +121,11 @@
     <table>
       <thead><tr><th>Data</th><th>What happens</th></tr></thead>
       <tbody>
-        <tr><td>Music, sound effect, FPS and language settings</td><td>Stay on your device only and are never sent to us. Removed when you uninstall the game.</td></tr>
+        <tr><td>Music, sound effect, control, notification and language settings</td><td>Stay on your device only and are never sent to us. Removed when you uninstall the game.</td></tr>
         <tr><td>Crash reports (Unity Diagnostics)</td><td>Contain no name or contact details. Deleted when Unity's retention period ends.</td></tr>
         <tr><td>Data collected by ad partners (Unity LevelPlay, ironSource Ads, Unity Ads)</td><td>Kept for the period stated in those services' own privacy policies. On Android, Settings → Google → Ads lets you reset or delete your advertising ID.</td></tr>
         <tr><td>Online match data (Photon)</td><td>Used only for the duration of a match and not stored by us, so there is no record left to delete.</td></tr>
+        <tr><td>Install and usage measurement (Google Analytics for Firebase)</td><td>"Delete my data" resets the identifier on your device. Data sent earlier does not contain your name and is deleted after 14 months at most.</td></tr>
       </tbody>
     </table>
     <p>There is no other additional retention period. See the <a href="privacyPolicyMindfield.html#en">privacy policy</a> for details.</p>
