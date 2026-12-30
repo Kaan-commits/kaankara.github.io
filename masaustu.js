@@ -31,7 +31,6 @@
     "os.other": "Other places",
     "os.items3": "3 objects",
     "os.items4": "4 objects",
-    "os.items6": "6 objects",
     "os.arc.tip": "Double-click a game to open it in a window right here.",
     "os.arc.free": "All free",
     "os.prev": "Previous",
