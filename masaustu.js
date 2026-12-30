@@ -415,7 +415,7 @@
     komparsita: ["ana-menu", "modlar", "tam-deste", "tahmin", "acilan-kart"].map((f) => `oyunlar/komparsita/ekran-goruntuleri/${f}.jpg`),
     mindfield: ["ana-menu", "tuzak-kur", "ezberle", "kosu", "bomba", "gunun-koprusu", "market"].map((f) => `oyunlar/mindfield/ekran-goruntuleri/${f}.jpg`),
     togy: ["ana-menu", "karsilasma", "orman", "diyalog"].map((f) => `oyunlar/togy/ekran-goruntuleri/${f}.jpg`),
-    brrr: ["kamp", "odun", "gece", "donmus-gol", "buz-devi", "kule"].map((f) => `oyunlar/brrr/ekran-goruntuleri/${f}.jpg`),
+    brrr: ["menu", "kamp", "kizak", "ayaz-yolu", "kayalik-gecit", "guc-kulesi", "maden"].map((f) => `oyunlar/brrr/ekran-goruntuleri/${f}.jpg`),
   };
   $$("[data-set]").forEach((box) => {
     SETS[box.dataset.set] = $$("[data-src]", box).map((b) => b.dataset.src);
@@ -488,9 +488,9 @@
       links: [],
     },
     brrr: {
-      name: "Brrr!", img: "oyunlar/brrr/ekran-goruntuleri/kamp.jpg", page: "oyunlar/brrr/",
+      name: "Brrr!", img: "oyunlar/brrr/ekran-goruntuleri/menu.jpg", page: "oyunlar/brrr/",
       badge: ["badge.dev", "Geliştiriliyor"],
-      text: ["brrr.short", "Karda hayatta kal: gündüz odun topla, sobayı yanık tut, gece buz canavarlarına karşı kampını savun."],
+      text: ["brrr.short", "Karlı bir dünyada on mini oyun: kamp savunması, kızak, güç kulesi, kule savunması ve dahası."],
       links: [],
     },
   };
