@@ -414,7 +414,7 @@
     photos: ["ben_AVM.png", "ben_AVM1.JPG", "ben_Bodrum.png", "ben_Bodrum1.JPG", "ben_Dubai.png"].map((f) => "Assets/fotogaleri/" + f),
     komparsita: ["ana-menu", "modlar", "tahmin", "acilan-kart", "gorevler", "magaza"].map((f) => `oyunlar/komparsita/ekran-goruntuleri/${f}.jpg`),
     mindfield: ["kos", "tuzak", "cig", "lav", "harita", "market", "online"].map((f) => `oyunlar/mindfield/ekran-goruntuleri/${f}.jpg`),
-    togy: ["ana-menu", "karsilasma", "orman", "diyalog"].map((f) => `oyunlar/togy/ekran-goruntuleri/${f}.jpg`),
+    togy: ["ana-menu", "kasaba", "teslimat", "defter"].map((f) => `oyunlar/togy/ekran-goruntuleri/${f}.jpg`),
     brrr: ["menu", "kamp", "kizak", "ayaz-yolu", "kayalik-gecit", "guc-kulesi", "maden"].map((f) => `oyunlar/brrr/ekran-goruntuleri/${f}.jpg`),
   };
   $$("[data-set]").forEach((box) => {
@@ -482,9 +482,9 @@
       links: [["Google Play", "https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Mindfield"], ["App Store", "https://apps.apple.com/tr/app/mindfield-kur-ve-ge%C3%A7/id6821066478?l=tr"]],
     },
     togy: {
-      name: "Togy", img: "oyunlar/togy/ekran-goruntuleri/karsilasma.jpg", page: "oyunlar/togy/",
+      name: "Togy", img: "oyunlar/togy/ekran-goruntuleri/ana-menu.jpg", page: "oyunlar/togy/",
       badge: ["badge.dev", "Geliştiriliyor"],
-      text: ["togy.short", "PS1 tarzı 3D bir kasabada 2D bir kahraman: renkleri geri getir, pizza dağıt, duvardaki çizimlere gir."],
+      text: ["togy.short", "PS1 tarzı 3D bir kasabada 2D bir pizza kuryesi: soğumadan yetiştir, gece siparişlerinde peşindekinden kaç."],
       links: [],
     },
     brrr: {
