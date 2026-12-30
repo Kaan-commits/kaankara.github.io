@@ -16,7 +16,7 @@
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   .wrap { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
-  .langs { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 16px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-bottom: 16px; }
   .langs a { padding: 6px 14px; border: 1px solid var(--border); border-radius: 10px;
              color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; background: var(--card); }
   .langs a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -41,6 +41,12 @@
   <nav class="langs" aria-label="Language">
     <a href="#tr" data-lang="tr">Türkçe</a>
     <a href="#en" data-lang="en">English</a>
+    <a href="#de" data-lang="de">Deutsch</a>
+    <a href="#es" data-lang="es">Español</a>
+    <a href="#fr" data-lang="fr">Français</a>
+    <a href="#pt" data-lang="pt">Português</a>
+    <a href="#ja" data-lang="ja">日本語</a>
+    <a href="#ko" data-lang="ko">한국어</a>
   </nav>
 
   <!-- ===================== TÜRKÇE ===================== -->
@@ -222,12 +228,552 @@
     <h2>11. Contact</h2>
     <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
   </article>
+
+  <!-- ===================== DEUTSCH ===================== -->
+  <article id="de" lang="de">
+    <h1>Mindfield – Datenschutzerklärung</h1>
+    <p class="meta">Zuletzt aktualisiert: 29. Dezember 2026</p>
+
+    <p>Diese Erklärung beschreibt, welche Informationen bei der Nutzung des Mobilspiels <strong>Mindfield – Trap &amp; Run</strong> (Android und iOS; türkischer Titel <strong>Kur ve Geç</strong>) verarbeitet werden, warum dies geschieht und welche Rechte Sie haben. Das Spiel wird unter dem Namen Frozen Duck Games veröffentlicht und vom unabhängigen Entwickler <strong>Kaan Kara</strong> entwickelt, der für die Datenverarbeitung verantwortlich ist. Kontakt: <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+
+    <h2>1. Informationen, die wir erheben und verarbeiten</h2>
+
+    <h3>a) Ihr Spielprofil (auf Ihrem Gerät und in der Cloud)</h3>
+    <p>Ihr Spielername, der gewählte Avatar und kosmetische Gegenstände (Läuferfarbe, Hut, Rahmen, Namensschild, Brücken- und Fallendesigns), Ihr Münzstand, gekaufte Marktgegenstände, Statistiken der Online-Partien (gespielt und gewonnen), der Fortschritt der Tagesbrücke und die Zähler für tägliche Werbebelohnungen werden auf Ihrem Gerät gespeichert. Damit Ihr Fortschritt bei einem Gerätewechsel oder einer Neuinstallation nicht verloren geht, wird dasselbe Profil auch bei <strong>Unity Gaming Services</strong> (Authentication und Cloud Save) gespeichert. Dafür legt das Spiel beim Start automatisch ein <strong>anonymes</strong> Spielerkonto an; E-Mail-Adresse, Telefonnummer oder echter Name werden nicht abgefragt. Ihre Einstellungen für Musik, Soundeffekte, Steuerung, Benachrichtigungen und Sprache werden auf Ihrem Gerät gespeichert.</p>
+
+    <h3>b) Online-Spiel</h3>
+    <p>Für Spielersuche und Partien werden Server von <strong>Photon</strong> (Exit Games) verwendet. Wenn Sie einen Raum eröffnen, sehen andere Spieler in der Raumliste den Raumnamen, Ihren Spielernamen, Ihr Aussehen (Avatar, Läuferfarbe, Hut, Rahmen, Namensschild) und den Spielmodus. Ein Raumpasswort wird nicht in der Liste veröffentlicht; es wird nur an das Gerät des Raumbesitzers gesendet, um das Passwort eines beitretenden Spielers zu prüfen. Während einer Partie werden Ihre Spielerkarte (Name, Aussehen, Statistiken), die von Ihnen gesetzten Fallen und Ihre Züge auf der Brücke an Ihren Gegner übertragen. Für den Verbindungsaufbau wird Ihre IP-Adresse verarbeitet. Diese Daten werden nur für die Dauer der Partie verwendet und von uns nicht dauerhaft gespeichert.</p>
+
+    <h3>c) Werbung</h3>
+    <p>Das Spiel ist kostenlos und wird durch Werbung finanziert. Die Anzeigen werden von <strong>Unity LevelPlay</strong> (einschließlich ironSource Ads) und <strong>Unity Ads</strong> ausgeliefert. Um Anzeigen auszuliefern, zu messen und zu personalisieren, können diese Dienste erheben: Ihre Werbe-ID (Google-Werbe-ID unter Android; unter iOS die IDFA nur, wenn Sie das Tracking erlauben), IP-Adresse und daraus abgeleiteten ungefähren Standort, Gerätemodell, Betriebssystem, Sprache, App-Version und Ihre Interaktionen mit Anzeigen (Einblendungen, Klicks, angesehene Belohnungsanzeigen).</p>
+
+    <h3>d) Nutzungsstatistiken und Absturzberichte</h3>
+    <p>Zur Verbesserung des Spiels erfasst <strong>Unity Analytics</strong> Statistiken zur Nutzung: Beginn und Dauer von Sitzungen, gespielte Modi, Ergebnisse von Partien und Tagesbrücken, Marktkäufe, ob Belohnungsanzeigen angesehen wurden, sowie Gerätemodell, Betriebssystem, Sprache, App-Version und das aus der IP-Adresse abgeleitete Land. Bei Abstürzen oder Fehlern sendet uns <strong>Unity Diagnostics</strong> das Fehlerprotokoll, Gerätemodell, Betriebssystem und App-Version. Diese Daten sind mit Ihrer anonymen Spieler-ID verknüpft; Name oder Kontaktdaten werden nicht hinzugefügt.</p>
+
+    <h3>e) Installationsmessung und App-Nutzung (Google Analytics for Firebase)</h3>
+    <p>Wir verwenden <strong>Google Analytics for Firebase</strong> von Google, um zu sehen, wie viele Installationen unsere Werbekampagnen bringen und wie das Spiel allgemein genutzt wird. Der Dienst erfasst automatisch: den ersten Start der App, Sitzungen und Bildschirmaufrufe, App-Version und Updates, Gerätemodell, Betriebssystem, Sprache, eine app-spezifische zufällige Kennung (App-Instanz-ID), Ihre Werbe-ID (Google-Werbe-ID unter Android; unter iOS die IDFA nur, wenn Sie das Tracking erlauben) und einen aus der IP-Adresse abgeleiteten ungefähren Standort. Installationsdaten werden mit Google Ads geteilt, um den Erfolg unserer Anzeigen zu messen. Spielername, Freundescode und Spielfortschritt werden nicht an diesen Dienst gesendet.</p>
+
+    <h3>f) Freunde</h3>
+    <p>Die Freundesfunktion läuft über <strong>Unity Friends</strong> und <strong>Unity Cloud Save</strong>. Sie erhalten einen Freundescode (Ihr Spielername und eine Zahl); wer ihn kennt, kann Ihnen eine Freundschaftsanfrage senden. Ihre Freunde sehen Spielername, Avatar und Rahmen, Statistiken, Abzeichen, ob Sie online oder in einer Partie sind und wann Sie zuletzt gesehen wurden. Wenn Sie einen Freund einladen, werden ihm die Raumdaten gesendet; Einladungen sind 15 Minuten gültig.</p>
+
+    <h3>g) Benachrichtigungen</h3>
+    <p>Erinnerungen an die Tagesbelohnung und die Tagesbrücke werden auf Ihrem Gerät erstellt; dafür werden keine Daten an einen Server gesendet. Sie können Benachrichtigungen in den Einstellungen des Spiels oder Ihres Telefons abschalten.</p>
+
+    <h2>2. Wozu wir diese Daten verwenden</h2>
+    <ul>
+      <li>Um das Spiel zu betreiben, Fortschritt, Münzen und Gegenstände zu speichern und geräteübergreifend zu erhalten</li>
+      <li>Um Raumliste, Spielersuche, Partien und Revanchen bereitzustellen</li>
+      <li>Um Werbung anzuzeigen und Belohnungen für Belohnungsanzeigen zu vergeben (Münzen, doppelte Partiebelohnung, zusätzliche Versuche bei der Tagesbrücke)</li>
+      <li>Um Fehler und Abstürze zu finden und zu beheben und das Spiel zu verbessern</li>
+      <li>Um die Installationen aus unseren Werbekampagnen zu messen</li>
+      <li>Um Freunde hinzufügen und zu Partien einladen zu können</li>
+    </ul>
+    <p>Rechtsgrundlagen: Erbringung des Dienstes (Vertragserfüllung), unsere berechtigten Interessen (Betrieb, Sicherheit und Verbesserung des Spiels) und, wo erforderlich, Ihre Einwilligung (z. B. Tracking-Erlaubnis unter iOS). Wir verkaufen Ihre personenbezogenen Daten nicht.</p>
+
+    <h2>3. Dienstleister, mit denen wir Daten teilen</h2>
+    <table>
+      <thead><tr><th>Dienst</th><th>Zweck</th><th>Datenschutzerklärung</th></tr></thead>
+      <tbody>
+        <tr><td>Unity Gaming Services (Authentication, Cloud Save, Friends, Analytics), Unity Diagnostics</td><td>Anonymes Konto, Cloud-Profil, Freunde, Nutzungsstatistiken, Absturzberichte</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Unity LevelPlay, ironSource Ads, Unity Ads</td><td>Anzeigen ausliefern und messen</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Photon (Exit Games)</td><td>Online-Spiel, Raumliste und Spielersuche</td><td><a href="https://www.photonengine.com/privacy">photonengine.com/privacy</a></td></tr>
+        <tr><td>Google Analytics for Firebase, Google Ads (Google)</td><td>Installations- und Anzeigenmessung, Nutzungsstatistiken</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+      </tbody>
+    </table>
+    <p>Wie Google diese Daten verwendet: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+    <p>Darüber hinaus werden Ihre Daten nur an Behörden weitergegeben, wenn dies gesetzlich vorgeschrieben ist. Die Server dieser Anbieter können außerhalb Ihres Landes liegen (z. B. in der EU und den USA); in diesem Fall werden Ihre Daten international übermittelt.</p>
+
+    <h2>4. Ihre Werbeeinstellungen</h2>
+    <ul>
+      <li><strong>Android:</strong> Unter Einstellungen → Google → Anzeigen können Sie Ihre Werbe-ID zurücksetzen oder löschen.</li>
+      <li><strong>iOS:</strong> Unter Einstellungen → Datenschutz &amp; Sicherheit → Tracking können Sie Apps das Tracking verbieten.</li>
+    </ul>
+    <p>Anzeigen werden weiterhin angezeigt, aber nicht personalisiert.</p>
+
+    <h2>5. Speicherdauer</h2>
+    <ul>
+      <li>Daten auf Ihrem Gerät: bis Sie die App deinstallieren.</li>
+      <li>Ihr Cloud-Profil: bis Sie die Löschung verlangen. Die Deinstallation löscht die Cloud-Kopie nicht (siehe Abschnitt 9).</li>
+      <li>Daten von Online-Partien: für die Dauer der Partie.</li>
+      <li>Nutzungsstatistiken und Absturzberichte: für die von Unity festgelegte Dauer.</li>
+      <li>Daten von Google Analytics for Firebase: nutzerbezogene Daten bis zu 14 Monate.</li>
+      <li>Von Werbepartnern erhobene Daten: für die in deren Richtlinien genannte Dauer.</li>
+    </ul>
+
+    <h2>6. Sicherheit</h2>
+    <p>Die Kommunikation mit den Dienstleistern erfolgt über verschlüsselte Verbindungen (HTTPS/TLS), und es werden angemessene Sicherheitsmaßnahmen getroffen. Keine Methode kann jedoch hundertprozentige Sicherheit garantieren.</p>
+
+    <h2>7. Datenschutz von Kindern</h2>
+    <p>Mindfield richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von ihnen. Wenn Sie glauben, dass Ihr Kind uns Daten übermittelt hat, kontaktieren Sie uns; wir löschen sie.</p>
+
+    <h2>8. Ihre Rechte</h2>
+    <p>Je nach Wohnort (u. a. nach der DSGVO im Europäischen Wirtschaftsraum, dem türkischen KVKK und US-Datenschutzgesetzen wie dem CCPA) haben Sie möglicherweise das Recht zu erfahren, ob Ihre Daten verarbeitet werden, sie einzusehen, zu berichtigen oder löschen zu lassen, der Verarbeitung zu widersprechen und Ihre Einwilligung zu widerrufen. Senden Sie Anfragen an <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>; wir antworten innerhalb von 30 Tagen. Sie können sich auch bei Ihrer Datenschutzaufsichtsbehörde beschweren.</p>
+
+    <h2>9. Löschen Ihrer Daten</h2>
+    <p><strong>Einstellungen → Meine Daten löschen</strong> im Spiel löscht Ihr Cloud-Profil, Ihr anonymes Spielerkonto und die Spieldaten auf Ihrem Gerät und beauftragt Unity, Ihre Nutzungsstatistiken zu löschen. Außerdem wird die Kennung von Google Analytics for Firebase auf Ihrem Gerät zurückgesetzt, sodass neue Daten nicht mit früheren verknüpft werden. Bereits an Google gesendete Daten werden nach Ablauf der Speicherdauer gelöscht. Dies kann nicht rückgängig gemacht werden; auch Münzen und Gegenstände werden gelöscht. Wenn Sie keinen Zugriff mehr auf das Spiel haben, schreiben Sie mit Ihrem Spielernamen an <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>. Schritte und gelöschte Daten: <a href="dataDeletionMindfield.html#de">Seite zur Datenlöschung</a>.</p>
+
+    <h2>10. Änderungen</h2>
+    <p>Diese Erklärung kann aktualisiert werden. Die aktuelle Fassung wird immer auf dieser Seite veröffentlicht, und das Datum oben wird geändert.</p>
+
+    <h2>11. Kontakt</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== ESPAÑOL ===================== -->
+  <article id="es" lang="es">
+    <h1>Política de Privacidad de Mindfield</h1>
+    <p class="meta">Última actualización: 29 de diciembre de 2026</p>
+
+    <p>Esta política explica qué información se trata cuando usas el juego móvil <strong>Mindfield – Trap &amp; Run</strong> (Android e iOS; título en turco <strong>Kur ve Geç</strong>), por qué se trata y cuáles son tus derechos. El juego se publica como Frozen Duck Games y lo desarrolla el desarrollador independiente <strong>Kaan Kara</strong>, responsable del tratamiento de los datos. Contacto: <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+
+    <h2>1. Información que recopilamos y tratamos</h2>
+
+    <h3>a) Tu perfil de juego (en tu dispositivo y en la nube)</h3>
+    <p>Tu nombre de jugador, el avatar y los cosméticos elegidos (color del corredor, sombrero, marco, placa, temas de puente y de trampas), tu saldo de monedas, los artículos comprados, las estadísticas de partidas en línea (jugadas y ganadas), el progreso del puente diario y los contadores diarios de recompensas publicitarias se guardan en tu dispositivo. Para que no pierdas tu progreso al cambiar de teléfono o reinstalar, el mismo perfil se guarda también en <strong>Unity Gaming Services</strong> (Authentication y Cloud Save). Para ello, el juego crea automáticamente al abrirse una cuenta de jugador <strong>anónima</strong>; no se pide correo, teléfono ni nombre real. Los ajustes de música, efectos, controles, notificaciones e idioma se guardan en tu dispositivo.</p>
+
+    <h3>b) Juego en línea</h3>
+    <p>El juego en línea usa los servidores de <strong>Photon</strong> (Exit Games) para el emparejamiento y las partidas. Al abrir una sala, los demás jugadores ven en la lista el nombre de la sala, tu nombre de jugador, tu aspecto (avatar, color, sombrero, marco, placa) y el modo de juego. Si pones contraseña, no se publica en la lista; solo se envía al dispositivo del creador de la sala para comprobar la contraseña de quien entra. Durante la partida se transmiten a tu rival tu ficha de jugador (nombre, aspecto, estadísticas), las trampas que colocas y tus movimientos en el puente. Tu dirección IP se trata para establecer la conexión. Esta información se usa durante la partida y no la conservamos de forma permanente.</p>
+
+    <h3>c) Publicidad</h3>
+    <p>El juego es gratuito y se financia con anuncios, mostrados por <strong>Unity LevelPlay</strong> (incluido ironSource Ads) y <strong>Unity Ads</strong>. Para mostrar, medir y personalizar anuncios, estos servicios pueden recopilar: tu identificador de publicidad (ID de publicidad de Google en Android; en iOS, el IDFA solo si permites el rastreo), la dirección IP y la ubicación aproximada derivada de ella, el modelo de dispositivo, el sistema operativo, el idioma, la versión de la aplicación y tus interacciones con los anuncios (impresiones, clics, anuncios con recompensa vistos).</p>
+
+    <h3>d) Estadísticas de uso e informes de fallos</h3>
+    <p>Para mejorar el juego, <strong>Unity Analytics</strong> recopila estadísticas de uso: inicio y duración de las sesiones, modos jugados, resultados de partidas y del puente diario, compras en el mercado, si se han visto anuncios con recompensa, así como modelo de dispositivo, sistema operativo, idioma, versión de la aplicación y el país derivado de tu IP. Cuando el juego falla, <strong>Unity Diagnostics</strong> nos envía el registro del error, el modelo de dispositivo, el sistema operativo y la versión. Esta información está vinculada a tu identificador anónimo; no se le añade tu nombre ni datos de contacto.</p>
+
+    <h3>e) Medición de instalaciones y uso de la app (Google Analytics for Firebase)</h3>
+    <p>Usamos <strong>Google Analytics for Firebase</strong> de Google para saber cuántas instalaciones generan nuestras campañas y cómo se usa el juego en general. Recopila automáticamente: el primer inicio, sesiones y pantallas vistas, versión y actualizaciones, modelo de dispositivo, sistema operativo, idioma, un identificador aleatorio propio de la app (ID de instancia), tu identificador de publicidad (ID de publicidad de Google en Android; en iOS, el IDFA solo si permites el rastreo) y una ubicación aproximada derivada de tu IP. La información de instalación se comparte con Google Ads para medir nuestros anuncios. Tu nombre, código de amigo y progreso no se envían a este servicio.</p>
+
+    <h3>f) Amigos</h3>
+    <p>La función de amigos usa <strong>Unity Friends</strong> y <strong>Unity Cloud Save</strong>. Recibes un código de amigo (tu nombre de jugador y un número); quien lo conozca puede enviarte una solicitud. Tus amigos pueden ver tu nombre, avatar y marco, estadísticas, insignias, si estás en línea o en una partida y la última vez que se te vio. Cuando invitas a un amigo, se le envían los datos de la sala; las invitaciones valen 15 minutos.</p>
+
+    <h3>g) Notificaciones</h3>
+    <p>Los recordatorios de la recompensa y el puente diarios se crean en tu dispositivo; no se envía información a ningún servidor. Puedes desactivarlos en los ajustes del juego o del teléfono.</p>
+
+    <h2>2. Para qué usamos la información</h2>
+    <ul>
+      <li>Para que el juego funcione y para guardar tu progreso, monedas y artículos entre dispositivos</li>
+      <li>Para ofrecer la lista de salas, el emparejamiento, las partidas y las revanchas</li>
+      <li>Para mostrar anuncios y entregar las recompensas (monedas, recompensa doble, intentos extra en el puente diario)</li>
+      <li>Para encontrar y corregir fallos y mejorar el juego</li>
+      <li>Para medir las instalaciones que generan nuestras campañas</li>
+      <li>Para que puedas agregar amigos e invitarlos a partidas</li>
+    </ul>
+    <p>Bases legales: la prestación del servicio (ejecución de un contrato), nuestro interés legítimo (funcionamiento, seguridad y mejora del juego) y tu consentimiento cuando sea necesario (p. ej., el permiso de rastreo en iOS). No vendemos tu información personal.</p>
+
+    <h2>3. Proveedores con los que compartimos información</h2>
+    <table>
+      <thead><tr><th>Servicio</th><th>Finalidad</th><th>Política de privacidad</th></tr></thead>
+      <tbody>
+        <tr><td>Unity Gaming Services (Authentication, Cloud Save, Friends, Analytics), Unity Diagnostics</td><td>Cuenta anónima, perfil en la nube, amigos, estadísticas, informes de fallos</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Unity LevelPlay, ironSource Ads, Unity Ads</td><td>Mostrar y medir anuncios</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Photon (Exit Games)</td><td>Juego en línea, lista de salas y emparejamiento</td><td><a href="https://www.photonengine.com/privacy">photonengine.com/privacy</a></td></tr>
+        <tr><td>Google Analytics for Firebase, Google Ads (Google)</td><td>Medición de instalaciones y anuncios, estadísticas de uso</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+      </tbody>
+    </table>
+    <p>Cómo usa Google estos datos: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+    <p>Fuera de estos casos, tu información solo se comparte con las autoridades cuando la ley lo exige. Los servidores de estos proveedores pueden estar fuera de tu país (p. ej., en la UE y EE. UU.), en cuyo caso tus datos se transfieren internacionalmente.</p>
+
+    <h2>4. Tus opciones de publicidad</h2>
+    <ul>
+      <li><strong>Android:</strong> en Ajustes → Google → Anuncios puedes restablecer o eliminar tu ID de publicidad.</li>
+      <li><strong>iOS:</strong> en Ajustes → Privacidad y seguridad → Rastreo puedes no permitir que las apps te rastreen.</li>
+    </ul>
+    <p>Seguirás viendo anuncios, pero no personalizados.</p>
+
+    <h2>5. Conservación</h2>
+    <ul>
+      <li>Datos en tu dispositivo: hasta que desinstales la aplicación.</li>
+      <li>Tu perfil en la nube: hasta que pidas su eliminación. Desinstalar la app no borra la copia en la nube (ver sección 9).</li>
+      <li>Datos de partidas en línea: mientras dura la partida.</li>
+      <li>Estadísticas e informes de fallos: durante el plazo que fije Unity.</li>
+      <li>Datos de Google Analytics for Firebase: datos de usuario hasta 14 meses.</li>
+      <li>Datos de los socios publicitarios: durante el plazo indicado en sus políticas.</li>
+    </ul>
+
+    <h2>6. Seguridad</h2>
+    <p>La comunicación con los proveedores usa conexiones cifradas (HTTPS/TLS) y se aplican medidas razonables. Sin embargo, ningún método garantiza una seguridad del 100 %.</p>
+
+    <h2>7. Privacidad de los menores</h2>
+    <p>Mindfield no está dirigido a menores de 13 años y no recopilamos a sabiendas información personal de ellos. Si crees que tu hijo o hija nos ha facilitado información, contáctanos y la eliminaremos.</p>
+
+    <h2>8. Tus derechos</h2>
+    <p>Según dónde vivas (incluidos el RGPD en el Espacio Económico Europeo, la ley turca KVKK y leyes estatales de EE. UU. como la CCPA), puedes tener derecho a saber si tratamos tus datos, a acceder, rectificar o suprimirlos, a oponerte al tratamiento y a retirar tu consentimiento. Escribe a <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>; responderemos en un plazo de 30 días. También puedes reclamar ante tu autoridad de protección de datos.</p>
+
+    <h2>9. Eliminar tus datos</h2>
+    <p>En el juego, <strong>Ajustes → Borrar mis datos</strong> elimina tu perfil en la nube, tu cuenta anónima y los datos del juego en tu dispositivo, y pide a Unity que borre tus estadísticas. También restablece el identificador de Google Analytics for Firebase, de modo que los datos nuevos no se vinculan con los anteriores. Los datos ya enviados a Google se eliminan al terminar su plazo. No se puede deshacer; también se borran tus monedas y artículos. Si ya no puedes acceder al juego, escribe a <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> con tu nombre de jugador. Pasos y datos eliminados: <a href="dataDeletionMindfield.html#es">página de eliminación de datos</a>.</p>
+
+    <h2>10. Cambios</h2>
+    <p>Esta política puede actualizarse. La versión vigente se publica siempre en esta página y se cambia la fecha de arriba.</p>
+
+    <h2>11. Contacto</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== FRANÇAIS ===================== -->
+  <article id="fr" lang="fr">
+    <h1>Politique de confidentialité de Mindfield</h1>
+    <p class="meta">Dernière mise à jour : 29 décembre 2026</p>
+
+    <p>Cette politique explique quelles informations sont traitées lorsque vous utilisez le jeu mobile <strong>Mindfield – Trap &amp; Run</strong> (Android et iOS ; titre turc <strong>Kur ve Geç</strong>), pourquoi elles le sont, et quels sont vos droits. Le jeu est publié sous le nom Frozen Duck Games et développé par le développeur indépendant <strong>Kaan Kara</strong>, responsable du traitement. Contact : <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+
+    <h2>1. Informations que nous collectons et traitons</h2>
+
+    <h3>a) Votre profil de jeu (sur votre appareil et dans le cloud)</h3>
+    <p>Votre nom de joueur, l’avatar et les éléments cosmétiques choisis (couleur du coureur, chapeau, cadre, plaque, thèmes de pont et de pièges), votre solde de pièces, les articles achetés, les statistiques des parties en ligne (jouées et gagnées), la progression du pont du jour et les compteurs quotidiens de récompenses publicitaires sont enregistrés sur votre appareil. Pour ne pas perdre votre progression en changeant de téléphone ou en réinstallant, ce profil est aussi enregistré auprès de <strong>Unity Gaming Services</strong> (Authentication et Cloud Save). Pour cela, le jeu crée automatiquement au lancement un compte joueur <strong>anonyme</strong> ; aucune adresse e-mail, aucun numéro de téléphone ni nom réel n’est demandé. Vos réglages de musique, d’effets sonores, de commandes, de notifications et de langue sont enregistrés sur votre appareil.</p>
+
+    <h3>b) Jeu en ligne</h3>
+    <p>Le jeu en ligne utilise les serveurs de <strong>Photon</strong> (Exit Games) pour la mise en relation et les parties. Lorsque vous ouvrez un salon, les autres joueurs voient dans la liste son nom, votre nom de joueur, votre apparence (avatar, couleur, chapeau, cadre, plaque) et le mode de jeu. Un mot de passe de salon n’est pas publié dans la liste ; il est seulement transmis à l’appareil du créateur pour vérifier celui d’un joueur qui rejoint. Pendant une partie, votre fiche de joueur (nom, apparence, statistiques), les pièges que vous posez et vos déplacements sur le pont sont transmis à votre adversaire. Votre adresse IP est traitée pour établir la connexion. Ces informations servent pendant la partie et ne sont pas conservées durablement par nous.</p>
+
+    <h3>c) Publicité</h3>
+    <p>Le jeu est gratuit et financé par la publicité, diffusée par <strong>Unity LevelPlay</strong> (dont ironSource Ads) et <strong>Unity Ads</strong>. Pour diffuser, mesurer et personnaliser les annonces, ces services peuvent collecter : votre identifiant publicitaire (identifiant publicitaire Google sur Android ; sur iOS, l’IDFA uniquement si vous autorisez le suivi), l’adresse IP et la position approximative qui en découle, le modèle d’appareil, le système d’exploitation, la langue, la version de l’application et vos interactions avec les annonces (affichages, clics, publicités récompensées regardées).</p>
+
+    <h3>d) Statistiques d’utilisation et rapports de plantage</h3>
+    <p>Pour améliorer le jeu, <strong>Unity Analytics</strong> collecte des statistiques d’utilisation : début et durée des sessions, modes joués, résultats des parties et du pont du jour, achats au marché, visionnage des publicités récompensées, ainsi que modèle d’appareil, système d’exploitation, langue, version de l’application et pays déduit de votre adresse IP. En cas de plantage ou d’erreur, <strong>Unity Diagnostics</strong> nous envoie le journal d’erreur, le modèle d’appareil, le système et la version. Ces données sont liées à votre identifiant anonyme ; ni votre nom ni vos coordonnées n’y sont ajoutés.</p>
+
+    <h3>e) Mesure des installations et de l’usage (Google Analytics for Firebase)</h3>
+    <p>Nous utilisons <strong>Google Analytics for Firebase</strong> de Google pour savoir combien d’installations apportent nos campagnes et comment le jeu est utilisé en général. Il collecte automatiquement : le premier lancement, les sessions et écrans consultés, la version et les mises à jour, le modèle d’appareil, le système, la langue, un identifiant aléatoire propre à l’application (ID d’instance), votre identifiant publicitaire (identifiant Google sur Android ; sur iOS, l’IDFA uniquement si vous autorisez le suivi) et une position approximative déduite de votre adresse IP. Les informations d’installation sont partagées avec Google Ads pour mesurer nos annonces. Votre nom de joueur, votre code ami et votre progression ne sont pas envoyés à ce service.</p>
+
+    <h3>f) Amis</h3>
+    <p>La fonction amis repose sur <strong>Unity Friends</strong> et <strong>Unity Cloud Save</strong>. Vous recevez un code ami (votre nom de joueur et un nombre) ; les joueurs qui le connaissent peuvent vous envoyer une demande. Vos amis voient votre nom, avatar et cadre, vos statistiques, vos badges, si vous êtes en ligne ou en partie et votre dernière connexion. Lorsque vous invitez un ami, les informations du salon lui sont envoyées ; les invitations sont valables 15 minutes.</p>
+
+    <h3>g) Notifications</h3>
+    <p>Les rappels de la récompense et du pont du jour sont créés sur votre appareil ; rien n’est envoyé à un serveur. Vous pouvez désactiver les notifications dans les réglages du jeu ou du téléphone.</p>
+
+    <h2>2. Pourquoi nous utilisons ces informations</h2>
+    <ul>
+      <li>Faire fonctionner le jeu, enregistrer votre progression, vos pièces et vos articles et les conserver d’un appareil à l’autre</li>
+      <li>Fournir la liste des salons, la mise en relation, les parties et les revanches</li>
+      <li>Afficher des publicités et attribuer les récompenses (pièces, récompense doublée, essais supplémentaires au pont du jour)</li>
+      <li>Trouver et corriger les bugs et plantages, et améliorer le jeu</li>
+      <li>Mesurer les installations apportées par nos campagnes</li>
+      <li>Vous permettre d’ajouter des amis et de les inviter</li>
+    </ul>
+    <p>Bases légales : la fourniture du service (exécution d’un contrat), notre intérêt légitime (fonctionnement, sécurité et amélioration du jeu) et votre consentement lorsqu’il est requis (par ex. l’autorisation de suivi sur iOS). Nous ne vendons pas vos données personnelles.</p>
+
+    <h2>3. Prestataires avec qui nous partageons des données</h2>
+    <table>
+      <thead><tr><th>Service</th><th>Finalité</th><th>Politique de confidentialité</th></tr></thead>
+      <tbody>
+        <tr><td>Unity Gaming Services (Authentication, Cloud Save, Friends, Analytics), Unity Diagnostics</td><td>Compte anonyme, profil cloud, amis, statistiques, rapports de plantage</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Unity LevelPlay, ironSource Ads, Unity Ads</td><td>Diffusion et mesure des publicités</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Photon (Exit Games)</td><td>Jeu en ligne, liste des salons et mise en relation</td><td><a href="https://www.photonengine.com/privacy">photonengine.com/privacy</a></td></tr>
+        <tr><td>Google Analytics for Firebase, Google Ads (Google)</td><td>Mesure des installations et des annonces, statistiques d’utilisation</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+      </tbody>
+    </table>
+    <p>Comment Google utilise ces données : <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+    <p>En dehors de ces cas, vos informations ne sont communiquées aux autorités que si la loi l’exige. Les serveurs de ces prestataires peuvent se trouver hors de votre pays (par ex. dans l’UE et aux États-Unis) ; vos données sont alors transférées à l’international.</p>
+
+    <h2>4. Vos choix publicitaires</h2>
+    <ul>
+      <li><strong>Android:</strong> Paramètres → Google → Annonces permet de réinitialiser ou supprimer votre identifiant publicitaire.</li>
+      <li><strong>iOS:</strong> Réglages → Confidentialité et sécurité → Suivi permet de refuser le suivi par les applications.</li>
+    </ul>
+    <p>Les publicités continueront de s’afficher, mais ne seront pas personnalisées.</p>
+
+    <h2>5. Durée de conservation</h2>
+    <ul>
+      <li>Données sur votre appareil : jusqu’à la désinstallation.</li>
+      <li>Votre profil cloud : jusqu’à votre demande de suppression. Désinstaller l’application ne supprime pas la copie cloud (voir section 9).</li>
+      <li>Données des parties en ligne : la durée de la partie.</li>
+      <li>Statistiques et rapports de plantage : la durée fixée par Unity.</li>
+      <li>Données Google Analytics for Firebase : données liées à l’utilisateur jusqu’à 14 mois.</li>
+      <li>Données collectées par les partenaires publicitaires : la durée indiquée dans leurs politiques.</li>
+    </ul>
+
+    <h2>6. Sécurité</h2>
+    <p>Les échanges avec les prestataires utilisent des connexions chiffrées (HTTPS/TLS) et des mesures raisonnables sont prises. Aucune méthode ne garantit toutefois une sécurité à 100 %.</p>
+
+    <h2>7. Vie privée des enfants</h2>
+    <p>Mindfield ne s’adresse pas aux enfants de moins de 13 ans et nous ne collectons pas sciemment leurs données. Si vous pensez que votre enfant nous a transmis des informations, contactez-nous et nous les supprimerons.</p>
+
+    <h2>8. Vos droits</h2>
+    <p>Selon votre lieu de résidence (notamment au titre du RGPD dans l’Espace économique européen, de la loi turque KVKK et de lois américaines comme le CCPA), vous pouvez avoir le droit de savoir si vos données sont traitées, d’y accéder, de les rectifier ou supprimer, de vous opposer au traitement et de retirer votre consentement. Écrivez à <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> ; nous répondons sous 30 jours. Vous pouvez aussi saisir votre autorité de protection des données.</p>
+
+    <h2>9. Supprimer vos données</h2>
+    <p>Dans le jeu, <strong>Réglages → Supprimer mes données</strong> supprime votre profil cloud, votre compte anonyme et les données de jeu de votre appareil, et demande à Unity de supprimer vos statistiques. L’identifiant Google Analytics for Firebase est aussi réinitialisé, de sorte que les nouvelles données ne sont pas liées aux anciennes. Les données déjà envoyées à Google sont supprimées à la fin de leur durée de conservation. Cette action est irréversible ; vos pièces et articles sont aussi supprimés. Si vous n’avez plus accès au jeu, écrivez à <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> avec votre nom de joueur. Étapes et données supprimées : <a href="dataDeletionMindfield.html#fr">page de suppression des données</a>.</p>
+
+    <h2>10. Modifications</h2>
+    <p>Cette politique peut être mise à jour. La version en vigueur est toujours publiée sur cette page et la date en haut est modifiée.</p>
+
+    <h2>11. Contact</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== PORTUGUÊS ===================== -->
+  <article id="pt" lang="pt">
+    <h1>Política de Privacidade do Mindfield</h1>
+    <p class="meta">Última atualização: 29 de dezembro de 2026</p>
+
+    <p>Esta política explica quais informações são tratadas quando você usa o jogo para celular <strong>Mindfield – Trap &amp; Run</strong> (Android e iOS; título em turco <strong>Kur ve Geç</strong>), por que são tratadas e quais são os seus direitos. O jogo é publicado como Frozen Duck Games e desenvolvido pelo desenvolvedor independente <strong>Kaan Kara</strong>, controlador dos dados. Contato: <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+
+    <h2>1. Informações que coletamos e tratamos</h2>
+
+    <h3>a) Seu perfil de jogo (no aparelho e na nuvem)</h3>
+    <p>Seu nome de jogador, o avatar e os cosméticos escolhidos (cor do corredor, chapéu, moldura, placa, temas de ponte e de armadilhas), seu saldo de moedas, os itens comprados, as estatísticas de partidas online (jogadas e vencidas), o progresso da ponte diária e os contadores diários de recompensas por anúncios ficam salvos no seu aparelho. Para que o progresso não se perca ao trocar de celular ou reinstalar, o mesmo perfil também é salvo no <strong>Unity Gaming Services</strong> (Authentication e Cloud Save). Para isso, o jogo cria automaticamente ao abrir uma conta de jogador <strong>anônima</strong>; não pedimos e-mail, telefone nem nome real. Os ajustes de música, efeitos, controles, notificações e idioma ficam no seu aparelho.</p>
+
+    <h3>b) Jogo online</h3>
+    <p>O jogo online usa servidores da <strong>Photon</strong> (Exit Games) para formar partidas. Ao abrir uma sala, os outros jogadores veem na lista o nome da sala, seu nome de jogador, sua aparência (avatar, cor, chapéu, moldura, placa) e o modo de jogo. A senha da sala não é publicada na lista; ela só é enviada ao aparelho do dono da sala para conferir a senha de quem entra. Durante a partida, seu cartão de jogador (nome, aparência, estatísticas), as armadilhas que você coloca e seus movimentos na ponte são enviados ao adversário. Seu endereço IP é tratado para estabelecer a conexão. Essas informações são usadas durante a partida e não as guardamos permanentemente.</p>
+
+    <h3>c) Publicidade</h3>
+    <p>O jogo é gratuito e mantido por anúncios, exibidos pela <strong>Unity LevelPlay</strong> (incluindo ironSource Ads) e pela <strong>Unity Ads</strong>. Para exibir, medir e personalizar anúncios, esses serviços podem coletar: seu identificador de publicidade (ID de publicidade do Google no Android; no iOS, o IDFA apenas se você permitir o rastreamento), endereço IP e localização aproximada derivada dele, modelo do aparelho, sistema operacional, idioma, versão do app e suas interações com anúncios (impressões, cliques, anúncios premiados assistidos).</p>
+
+    <h3>d) Estatísticas de uso e relatórios de falhas</h3>
+    <p>Para melhorar o jogo, o <strong>Unity Analytics</strong> coleta estatísticas de uso: início e duração das sessões, modos jogados, resultados de partidas e da ponte diária, compras no mercado, se anúncios premiados foram assistidos, além de modelo do aparelho, sistema, idioma, versão do app e país derivado do seu IP. Quando o jogo trava ou ocorre um erro, o <strong>Unity Diagnostics</strong> nos envia o registro do erro, o modelo do aparelho, o sistema e a versão. Esses dados são ligados ao seu ID anônimo; nome ou contato não são anexados.</p>
+
+    <h3>e) Medição de instalações e uso do app (Google Analytics for Firebase)</h3>
+    <p>Usamos o <strong>Google Analytics for Firebase</strong>, do Google, para saber quantas instalações nossas campanhas trazem e como o jogo é usado em geral. Ele coleta automaticamente: a primeira abertura, sessões e telas vistas, versão e atualizações, modelo do aparelho, sistema, idioma, um identificador aleatório próprio do app (ID de instância), seu identificador de publicidade (ID do Google no Android; no iOS, o IDFA apenas se você permitir o rastreamento) e uma localização aproximada derivada do IP. As informações de instalação são compartilhadas com o Google Ads para medir nossos anúncios. Seu nome, código de amigo e progresso não são enviados a esse serviço.</p>
+
+    <h3>f) Amigos</h3>
+    <p>O recurso de amigos usa o <strong>Unity Friends</strong> e o <strong>Unity Cloud Save</strong>. Você recebe um código de amigo (seu nome de jogador e um número); quem o conhece pode enviar um pedido de amizade. Seus amigos veem seu nome, avatar e moldura, estatísticas, emblemas, se você está online ou em partida e quando foi visto pela última vez. Ao convidar um amigo, os dados da sala são enviados a ele; os convites valem por 15 minutos.</p>
+
+    <h3>g) Notificações</h3>
+    <p>Os lembretes da recompensa e da ponte diárias são criados no seu aparelho; nada é enviado a um servidor. Você pode desativar as notificações nos ajustes do jogo ou do celular.</p>
+
+    <h2>2. Por que usamos essas informações</h2>
+    <ul>
+      <li>Para o jogo funcionar e para salvar seu progresso, moedas e itens entre aparelhos</li>
+      <li>Para oferecer a lista de salas, a formação de partidas, os jogos e as revanches</li>
+      <li>Para exibir anúncios e dar as recompensas (moedas, recompensa em dobro, tentativas extras na ponte diária)</li>
+      <li>Para encontrar e corrigir erros e falhas e melhorar o jogo</li>
+      <li>Para medir as instalações trazidas por nossas campanhas</li>
+      <li>Para você adicionar amigos e convidá-los para partidas</li>
+    </ul>
+    <p>Bases legais: prestação do serviço (execução de contrato), nosso legítimo interesse (funcionamento, segurança e melhoria do jogo) e seu consentimento quando exigido (por exemplo, a permissão de rastreamento no iOS). Não vendemos suas informações pessoais.</p>
+
+    <h2>3. Prestadores com quem compartilhamos informações</h2>
+    <table>
+      <thead><tr><th>Serviço</th><th>Finalidade</th><th>Política de privacidade</th></tr></thead>
+      <tbody>
+        <tr><td>Unity Gaming Services (Authentication, Cloud Save, Friends, Analytics), Unity Diagnostics</td><td>Conta anônima, perfil na nuvem, amigos, estatísticas, relatórios de falhas</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Unity LevelPlay, ironSource Ads, Unity Ads</td><td>Exibição e medição de anúncios</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Photon (Exit Games)</td><td>Jogo online, lista de salas e formação de partidas</td><td><a href="https://www.photonengine.com/privacy">photonengine.com/privacy</a></td></tr>
+        <tr><td>Google Analytics for Firebase, Google Ads (Google)</td><td>Medição de instalações e anúncios, estatísticas de uso</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+      </tbody>
+    </table>
+    <p>Como o Google usa esses dados: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+    <p>Fora esses casos, suas informações só são compartilhadas com autoridades quando a lei exige. Os servidores desses prestadores podem estar fora do seu país (por exemplo, na UE e nos EUA), caso em que há transferência internacional de dados.</p>
+
+    <h2>4. Suas opções de anúncios</h2>
+    <ul>
+      <li><strong>Android:</strong> em Configurações → Google → Anúncios você pode redefinir ou excluir seu ID de publicidade.</li>
+      <li><strong>iOS:</strong> em Ajustes → Privacidade e Segurança → Rastreamento você pode impedir que apps rastreiem você.</li>
+    </ul>
+    <p>Os anúncios continuarão aparecendo, mas não serão personalizados.</p>
+
+    <h2>5. Prazo de retenção</h2>
+    <ul>
+      <li>Dados no aparelho: até você desinstalar o app.</li>
+      <li>Seu perfil na nuvem: até você pedir a exclusão. Desinstalar o app não apaga a cópia na nuvem (veja a seção 9).</li>
+      <li>Dados de partidas online: durante a partida.</li>
+      <li>Estatísticas e relatórios de falhas: pelo prazo definido pela Unity.</li>
+      <li>Dados do Google Analytics for Firebase: dados de usuário por até 14 meses.</li>
+      <li>Dados coletados por parceiros de publicidade: pelo prazo indicado nas políticas deles.</li>
+    </ul>
+
+    <h2>6. Segurança</h2>
+    <p>A comunicação com os prestadores usa conexões criptografadas (HTTPS/TLS) e adotamos medidas razoáveis. Nenhum método, porém, garante 100% de segurança.</p>
+
+    <h2>7. Privacidade de crianças</h2>
+    <p>O Mindfield não é destinado a menores de 13 anos e não coletamos conscientemente informações pessoais deles. Se você acha que seu filho ou filha nos forneceu dados, entre em contato e os excluiremos.</p>
+
+    <h2>8. Seus direitos</h2>
+    <p>Dependendo de onde você mora (incluindo a LGPD no Brasil, o RGPD no Espaço Econômico Europeu, a lei turca KVKK e leis estaduais dos EUA como a CCPA), você pode ter o direito de saber se seus dados são tratados, acessá-los, corrigi-los ou excluí-los, opor-se ao tratamento e retirar seu consentimento. Envie pedidos para <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>; responderemos em até 30 dias. Você também pode reclamar à autoridade de proteção de dados do seu país.</p>
+
+    <h2>9. Excluir seus dados</h2>
+    <p>No jogo, <strong>Ajustes → Apagar meus dados</strong> exclui seu perfil na nuvem, sua conta anônima e os dados do jogo no aparelho, e pede à Unity que exclua suas estatísticas. Também redefine o identificador do Google Analytics for Firebase, para que novos dados não sejam ligados aos anteriores. Dados já enviados ao Google são excluídos ao fim do prazo de retenção. Não há como desfazer; moedas e itens também são apagados. Se não tiver mais acesso ao jogo, escreva para <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> com seu nome de jogador. Passos e dados excluídos: <a href="dataDeletionMindfield.html#pt">página de exclusão de dados</a>.</p>
+
+    <h2>10. Alterações</h2>
+    <p>Esta política pode ser atualizada. A versão atual é sempre publicada nesta página, e a data no topo é alterada.</p>
+
+    <h2>11. Contato</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== 日本語 ===================== -->
+  <article id="ja" lang="ja">
+    <h1>Mindfield プライバシーポリシー</h1>
+    <p class="meta">最終更新日：2026年12月29日</p>
+
+    <p>本ポリシーは、モバイルゲーム <strong>Mindfield – Trap &amp; Run</strong>（Android および iOS。トルコ語タイトル <strong>Kur ve Geç</strong>）をご利用の際にどのような情報が取り扱われるか、その目的、およびお客様の権利を説明するものです。本ゲームは Frozen Duck Games の名義で公開され、個人開発者 <strong>Kaan Kara</strong> が開発し、データ管理者を務めます。連絡先：<a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+
+    <h2>1. 収集・処理する情報</h2>
+
+    <h3>a) ゲームプロフィール（端末とクラウド）</h3>
+    <p>プレイヤー名、選択したアバターと装飾アイテム（ランナーの色、帽子、フレーム、ネームプレート、橋とワナのテーマ）、コイン残高、購入したアイテム、オンライン対戦の成績（対戦数と勝利数）、デイリーブリッジの進行状況、1日あたりの広告報酬の回数は端末に保存されます。機種変更や再インストールで進行状況が失われないように、同じプロフィールは <strong>Unity Gaming Services</strong>（Authentication と Cloud Save）にも保存されます。そのため、ゲームは起動時に<strong>匿名</strong>のプレイヤーアカウントを自動的に作成します。メールアドレス、電話番号、本名は求めません。音楽、効果音、操作方法、通知、言語の設定は端末に保存されます。</p>
+
+    <h3>b) オンラインプレイ</h3>
+    <p>オンラインのマッチングと対戦には <strong>Photon</strong>（Exit Games）のサーバーを使用します。ルームを作成すると、ルーム名、プレイヤー名、外見（アバター、色、帽子、フレーム、ネームプレート）、ゲームモードがルーム一覧で他のプレイヤーに表示されます。ルームのパスワードは一覧には公開されず、参加者のパスワードを確認するためにルーム作成者の端末にのみ送られます。対戦中は、プレイヤーカード（名前、外見、成績）、設置したワナ、橋の上での動きが相手に送信されます。接続のために IP アドレスを処理します。これらの情報は対戦中にのみ使用し、当方で恒久的に保存することはありません。</p>
+
+    <h3>c) 広告</h3>
+    <p>本ゲームは無料で、広告により運営されています。広告は <strong>Unity LevelPlay</strong>（ironSource Ads を含む）と <strong>Unity Ads</strong> が配信します。広告の配信・測定・パーソナライズのために、これらのサービスは次の情報を収集することがあります：広告識別子（Android は Google 広告 ID、iOS はトラッキングを許可した場合のみ IDFA）、IP アドレスとそこから推定したおおよその位置、端末の機種、OS、言語、アプリのバージョン、広告への反応（表示、クリック、リワード広告の視聴）。</p>
+
+    <h3>d) 利用統計とクラッシュレポート</h3>
+    <p>ゲーム改善のため、<strong>Unity Analytics</strong> が利用状況の統計を収集します：セッションの開始と長さ、遊んだモード、対戦とデイリーブリッジの結果、マーケットでの購入、リワード広告の視聴の有無、端末の機種、OS、言語、アプリのバージョン、IP アドレスから推定した国。クラッシュやエラーが発生すると、<strong>Unity Diagnostics</strong> がエラーログ、機種、OS、アプリのバージョンを当方に送信します。これらは匿名のプレイヤー ID に紐づけられ、氏名や連絡先は付加されません。</p>
+
+    <h3>e) インストール測定とアプリ利用状況（Google Analytics for Firebase）</h3>
+    <p>広告キャンペーンによるインストール数とゲーム全般の利用状況を把握するため、Google の <strong>Google Analytics for Firebase</strong> を使用します。次の情報が自動的に収集されます：アプリの初回起動、セッションと画面表示、バージョンと更新、端末の機種、OS、言語、アプリ固有のランダムな識別子（アプリインスタンス ID）、広告識別子（Android は Google 広告 ID、iOS はトラッキングを許可した場合のみ IDFA）、IP アドレスから推定したおおよその位置。インストール情報は広告効果の測定のため Google 広告と共有されます。プレイヤー名、フレンドコード、ゲームの進行状況はこのサービスに送信されません。</p>
+
+    <h3>f) フレンド</h3>
+    <p>フレンド機能は <strong>Unity Friends</strong> と <strong>Unity Cloud Save</strong> で動作します。フレンドコード（プレイヤー名と番号）が付与され、このコードを知っているプレイヤーはフレンド申請を送れます。フレンドには、プレイヤー名、アバター、フレーム、成績、バッジ、オンラインか対戦中かどうか、最後にオンラインだった時刻が表示されます。フレンドを対戦に招待すると、ルーム情報が相手に送られます。招待の有効期間は15分です。</p>
+
+    <h3>g) 通知</h3>
+    <p>デイリー報酬とデイリーブリッジのリマインダーは端末内で作成され、サーバーには情報を送りません。通知はゲームの設定または端末の設定でオフにできます。</p>
+
+    <h2>2. 情報の利用目的</h2>
+    <ul>
+      <li>ゲームを動作させ、進行状況・コイン・アイテムを保存して端末間で引き継ぐため</li>
+      <li>ルーム一覧、マッチング、対戦、再戦を提供するため</li>
+      <li>広告を表示し、リワード広告の報酬（コイン、対戦報酬2倍、デイリーブリッジの追加挑戦）を付与するため</li>
+      <li>不具合やクラッシュを発見・修正し、ゲームを改善するため</li>
+      <li>広告キャンペーンによるインストールを測定するため</li>
+      <li>フレンドの追加と対戦への招待を可能にするため</li>
+    </ul>
+    <p>法的根拠：サービスの提供（契約の履行）、当方の正当な利益（ゲームの運営・安全性・改善）、必要な場合はお客様の同意（iOS のトラッキング許可など）。お客様の個人情報を販売することはありません。</p>
+
+    <h2>3. 情報を共有するサービス提供者</h2>
+    <table>
+      <thead><tr><th>サービス</th><th>目的</th><th>プライバシーポリシー</th></tr></thead>
+      <tbody>
+        <tr><td>Unity Gaming Services (Authentication, Cloud Save, Friends, Analytics), Unity Diagnostics</td><td>匿名アカウント、クラウドプロフィール、フレンド、利用統計、クラッシュレポート</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Unity LevelPlay, ironSource Ads, Unity Ads</td><td>広告の配信と測定</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Photon (Exit Games)</td><td>オンラインプレイ、ルーム一覧、マッチング</td><td><a href="https://www.photonengine.com/privacy">photonengine.com/privacy</a></td></tr>
+        <tr><td>Google Analytics for Firebase, Google Ads (Google)</td><td>インストールと広告の測定、利用統計</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+      </tbody>
+    </table>
+    <p>Google によるデータの利用について：<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+    <p>上記以外では、法律で義務付けられた場合にのみ当局と情報を共有します。これらの事業者のサーバーはお住まいの国以外（EU や米国など）にある場合があり、その場合データは国外に移転されます。</p>
+
+    <h2>4. 広告の設定</h2>
+    <ul>
+      <li><strong>Android:</strong> 「設定 → Google → 広告」で広告 ID をリセットまたは削除できます。</li>
+      <li><strong>iOS:</strong> 「設定 → プライバシーとセキュリティ → トラッキング」でアプリによる追跡を拒否できます。</li>
+    </ul>
+    <p>広告は引き続き表示されますが、パーソナライズされなくなります。</p>
+
+    <h2>5. 保存期間</h2>
+    <ul>
+      <li>端末内のデータ：アプリをアンインストールするまで。</li>
+      <li>クラウドのプロフィール：削除を依頼するまで。アンインストールしてもクラウドのコピーは削除されません（第9項参照）。</li>
+      <li>オンライン対戦のデータ：対戦中のみ。</li>
+      <li>利用統計とクラッシュレポート：Unity が定める期間。</li>
+      <li>Google Analytics for Firebase のデータ：ユーザーに紐づくデータは最長14か月。</li>
+      <li>広告パートナーが収集したデータ：各社のポリシーに定める期間。</li>
+    </ul>
+
+    <h2>6. セキュリティ</h2>
+    <p>サービス提供者との通信は暗号化された接続（HTTPS/TLS）で行い、合理的な安全対策を講じています。ただし、100% の安全を保証できる方法はありません。</p>
+
+    <h2>7. 子どものプライバシー</h2>
+    <p>Mindfield は13歳未満の子どもを対象としておらず、意図的に個人情報を収集することはありません。お子様が情報を提供したと思われる場合はご連絡ください。削除いたします。</p>
+
+    <h2>8. お客様の権利</h2>
+    <p>お住まいの地域（欧州経済領域の GDPR、トルコの KVKK、米国の CCPA などの州法を含む）に応じて、データの処理の有無の確認、アクセス、訂正、削除、処理への異議申し立て、同意の撤回を行う権利がある場合があります。ご請求は <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> までお送りください。30日以内に回答します。お住まいの国のデータ保護当局に苦情を申し立てることもできます。</p>
+
+    <h2>9. データの削除</h2>
+    <p>ゲーム内の<strong>「設定 → データを削除」</strong>で、クラウドのプロフィール、匿名アカウント、端末内のゲームデータが削除され、Unity に利用統計の削除が依頼されます。端末の Google Analytics for Firebase 識別子もリセットされ、新しいデータが以前のデータと関連付けられることはありません。Google に送信済みのデータは保存期間の終了後に削除されます。この操作は取り消せず、コインとアイテムも削除されます。ゲームを利用できない場合は、プレイヤー名を添えて <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> までご連絡ください。手順と削除されるデータ：<a href="dataDeletionMindfield.html#ja">データ削除ページ</a></p>
+
+    <h2>10. 変更</h2>
+    <p>本ポリシーは更新されることがあります。最新版は常にこのページに掲載し、冒頭の日付を変更します。</p>
+
+    <h2>11. お問い合わせ</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== 한국어 ===================== -->
+  <article id="ko" lang="ko">
+    <h1>Mindfield 개인정보 처리방침</h1>
+    <p class="meta">최종 업데이트: 2026년 12월 29일</p>
+
+    <p>본 방침은 모바일 게임 <strong>Mindfield – Trap &amp; Run</strong>(Android 및 iOS, 튀르키예어 제목 <strong>Kur ve Geç</strong>)을 이용할 때 어떤 정보가 왜 처리되는지와 이용자의 권리를 설명합니다. 이 게임은 Frozen Duck Games 이름으로 출시되며, 개인 개발자 <strong>Kaan Kara</strong>가 개발하고 개인정보 관리 책임을 집니다. 연락처: <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+
+    <h2>1. 수집 및 처리하는 정보</h2>
+
+    <h3>a) 게임 프로필(기기 및 클라우드)</h3>
+    <p>플레이어 이름, 선택한 아바타와 꾸미기 아이템(러너 색상, 모자, 프레임, 이름표, 다리 및 함정 테마), 코인 잔액, 구매한 아이템, 온라인 경기 기록(경기 수와 승리 수), 오늘의 다리 진행 상황, 일일 광고 보상 횟수는 기기에 저장됩니다. 휴대폰을 바꾸거나 다시 설치해도 진행 상황이 사라지지 않도록 같은 프로필이 <strong>Unity Gaming Services</strong>(Authentication 및 Cloud Save)에도 저장됩니다. 이를 위해 게임은 실행 시 <strong>익명</strong> 플레이어 계정을 자동으로 만들며, 이메일, 전화번호, 실명은 요구하지 않습니다. 음악, 효과음, 조작 방식, 알림, 언어 설정은 기기에 저장됩니다.</p>
+
+    <h3>b) 온라인 플레이</h3>
+    <p>온라인 매칭과 경기에는 <strong>Photon</strong>(Exit Games) 서버를 사용합니다. 방을 만들면 방 이름, 플레이어 이름, 외형(아바타, 색상, 모자, 프레임, 이름표), 게임 모드가 방 목록에서 다른 플레이어에게 보입니다. 방 비밀번호는 목록에 공개되지 않으며, 참가자의 비밀번호를 확인하기 위해 방장 기기에만 전달됩니다. 경기 중에는 플레이어 카드(이름, 외형, 기록), 설치한 함정, 다리 위의 이동이 상대에게 전달됩니다. 연결을 위해 IP 주소를 처리합니다. 이 정보는 경기 동안에만 사용되며 당사가 영구 보관하지 않습니다.</p>
+
+    <h3>c) 광고</h3>
+    <p>게임은 무료이며 광고로 운영됩니다. 광고는 <strong>Unity LevelPlay</strong>(ironSource Ads 포함)와 <strong>Unity Ads</strong>가 제공합니다. 광고 제공, 측정, 맞춤화를 위해 이 서비스들은 다음을 수집할 수 있습니다: 광고 식별자(Android는 Google 광고 ID, iOS는 추적을 허용한 경우에만 IDFA), IP 주소와 그로부터 추정한 대략적인 위치, 기기 모델, 운영체제, 언어, 앱 버전, 광고 상호작용(노출, 클릭, 보상형 광고 시청).</p>
+
+    <h3>d) 이용 통계 및 오류 보고</h3>
+    <p>게임 개선을 위해 <strong>Unity Analytics</strong>가 이용 통계를 수집합니다: 세션 시작과 길이, 플레이한 모드, 경기 및 오늘의 다리 결과, 마켓 구매, 보상형 광고 시청 여부, 기기 모델, 운영체제, 언어, 앱 버전, IP 주소로 추정한 국가. 게임이 비정상 종료되거나 오류가 나면 <strong>Unity Diagnostics</strong>가 오류 기록, 기기 모델, 운영체제, 앱 버전을 당사에 보냅니다. 이 정보는 익명 플레이어 ID에 연결되며 이름이나 연락처는 덧붙이지 않습니다.</p>
+
+    <h3>e) 설치 측정 및 앱 이용(Google Analytics for Firebase)</h3>
+    <p>광고 캠페인으로 발생한 설치 수와 게임의 전반적인 이용 방식을 파악하기 위해 Google의 <strong>Google Analytics for Firebase</strong>를 사용합니다. 다음 정보가 자동 수집됩니다: 앱 첫 실행, 세션과 화면 조회, 앱 버전과 업데이트, 기기 모델, 운영체제, 언어, 앱 전용 임의 식별자(앱 인스턴스 ID), 광고 식별자(Android는 Google 광고 ID, iOS는 추적을 허용한 경우에만 IDFA), IP 주소로 추정한 대략적인 위치. 설치 정보는 광고 성과 측정을 위해 Google Ads와 공유됩니다. 플레이어 이름, 친구 코드, 게임 진행 상황은 이 서비스로 전송되지 않습니다.</p>
+
+    <h3>f) 친구</h3>
+    <p>친구 기능은 <strong>Unity Friends</strong>와 <strong>Unity Cloud Save</strong>로 작동합니다. 친구 코드(플레이어 이름과 숫자)가 부여되며, 이 코드를 아는 플레이어는 친구 요청을 보낼 수 있습니다. 친구는 플레이어 이름, 아바타와 프레임, 경기 기록, 배지, 온라인 또는 경기 중 여부, 마지막 접속 시간을 볼 수 있습니다. 친구를 경기에 초대하면 방 정보가 전달되며 초대는 15분간 유효합니다.</p>
+
+    <h3>g) 알림</h3>
+    <p>일일 보상 및 오늘의 다리 알림은 기기에서 만들어지며 서버로 정보를 보내지 않습니다. 게임 설정이나 휴대폰 설정에서 알림을 끌 수 있습니다.</p>
+
+    <h2>2. 정보를 사용하는 이유</h2>
+    <ul>
+      <li>게임을 실행하고 진행 상황, 코인, 아이템을 저장해 기기 간에 유지하기 위해</li>
+      <li>방 목록, 매칭, 경기, 재대결을 제공하기 위해</li>
+      <li>광고를 표시하고 보상형 광고 보상(코인, 경기 보상 2배, 오늘의 다리 추가 도전)을 지급하기 위해</li>
+      <li>버그와 오류를 찾아 고치고 게임을 개선하기 위해</li>
+      <li>광고 캠페인으로 발생한 설치를 측정하기 위해</li>
+      <li>친구를 추가하고 경기에 초대할 수 있도록 하기 위해</li>
+    </ul>
+    <p>법적 근거: 서비스 제공(계약 이행), 당사의 정당한 이익(게임 운영, 보안, 개선), 필요한 경우 이용자의 동의(예: iOS 추적 허용). 당사는 개인정보를 판매하지 않습니다.</p>
+
+    <h2>3. 정보를 공유하는 서비스 제공업체</h2>
+    <table>
+      <thead><tr><th>서비스</th><th>목적</th><th>개인정보 처리방침</th></tr></thead>
+      <tbody>
+        <tr><td>Unity Gaming Services (Authentication, Cloud Save, Friends, Analytics), Unity Diagnostics</td><td>익명 계정, 클라우드 프로필, 친구, 이용 통계, 오류 보고</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Unity LevelPlay, ironSource Ads, Unity Ads</td><td>광고 제공 및 측정</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
+        <tr><td>Photon (Exit Games)</td><td>온라인 플레이, 방 목록, 매칭</td><td><a href="https://www.photonengine.com/privacy">photonengine.com/privacy</a></td></tr>
+        <tr><td>Google Analytics for Firebase, Google Ads (Google)</td><td>설치 및 광고 측정, 이용 통계</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+      </tbody>
+    </table>
+    <p>Google의 데이터 이용 방식: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+    <p>그 밖에는 법적으로 요구되는 경우에만 관계 당국과 정보를 공유합니다. 이들 업체의 서버는 거주 국가 밖(예: EU, 미국)에 있을 수 있으며, 이 경우 데이터는 국외로 이전됩니다.</p>
+
+    <h2>4. 광고 설정</h2>
+    <ul>
+      <li><strong>Android:</strong> 설정 → Google → 광고에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
+      <li><strong>iOS:</strong> 설정 → 개인정보 보호 및 보안 → 추적에서 앱의 추적을 거부할 수 있습니다.</li>
+    </ul>
+    <p>광고는 계속 표시되지만 맞춤화되지 않습니다.</p>
+
+    <h2>5. 보관 기간</h2>
+    <ul>
+      <li>기기의 데이터: 앱을 삭제할 때까지.</li>
+      <li>클라우드 프로필: 삭제를 요청할 때까지. 앱을 삭제해도 클라우드 사본은 지워지지 않습니다(9항 참조).</li>
+      <li>온라인 경기 데이터: 경기 동안.</li>
+      <li>이용 통계 및 오류 보고: Unity가 정한 기간.</li>
+      <li>Google Analytics for Firebase 데이터: 이용자 수준 데이터는 최대 14개월.</li>
+      <li>광고 파트너가 수집한 데이터: 각 업체 방침에 명시된 기간.</li>
+    </ul>
+
+    <h2>6. 보안</h2>
+    <p>서비스 제공업체와의 통신은 암호화된 연결(HTTPS/TLS)을 사용하며 합리적인 보안 조치를 취합니다. 다만 어떤 방법도 100% 안전을 보장할 수는 없습니다.</p>
+
+    <h2>7. 아동의 개인정보</h2>
+    <p>Mindfield는 13세 미만 아동을 대상으로 하지 않으며 아동의 개인정보를 알면서 수집하지 않습니다. 자녀가 정보를 제공했다고 생각되면 연락해 주세요. 삭제하겠습니다.</p>
+
+    <h2>8. 이용자의 권리</h2>
+    <p>거주 지역(유럽경제지역의 GDPR, 튀르키예의 KVKK, 미국 CCPA 등 주법 포함)에 따라 데이터 처리 여부 확인, 열람, 정정, 삭제, 처리 반대, 동의 철회의 권리가 있을 수 있습니다. 요청은 <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>로 보내 주시면 30일 이내에 답변합니다. 거주 국가의 개인정보 보호 기관에 민원을 제기할 수도 있습니다.</p>
+
+    <h2>9. 데이터 삭제</h2>
+    <p>게임의 <strong>설정 → 내 데이터 삭제</strong>를 누르면 클라우드 프로필, 익명 계정, 기기의 게임 데이터가 삭제되고 Unity에 이용 통계 삭제를 요청합니다. 기기의 Google Analytics for Firebase 식별자도 재설정되어 새 데이터가 이전 데이터와 연결되지 않습니다. 이미 Google로 전송된 데이터는 보관 기간이 끝나면 삭제됩니다. 되돌릴 수 없으며 코인과 아이템도 삭제됩니다. 게임에 접속할 수 없다면 플레이어 이름과 함께 <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>로 삭제를 요청하세요. 절차와 삭제 항목: <a href="dataDeletionMindfield.html#ko">데이터 삭제 페이지</a></p>
+
+    <h2>10. 변경</h2>
+    <p>본 방침은 변경될 수 있습니다. 최신 버전은 항상 이 페이지에 게시되며 상단의 날짜가 갱신됩니다.</p>
+
+    <h2>11. 문의</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
 </div>
 
 <script>
-  // Dil seçimi: ?lang=en, #en veya tarayıcı dili (tr, diğerleri İngilizce). JS kapalıysa iki dil alt alta görünür.
+  // Dil seçimi: ?lang=en, #en veya tarayıcı dili (oyunun dillerinden biri, diğerleri İngilizce). JS kapalıysa bütün diller alt alta görünür.
   (function () {
-    var langs = ["tr", "en"];
+    var langs = ["tr", "en", "de", "es", "fr", "pt", "ja", "ko"];
     function pick() {
       var h = location.hash.replace("#", "");
       var q = new URLSearchParams(location.search).get("lang");

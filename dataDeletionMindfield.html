@@ -16,7 +16,7 @@
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   .wrap { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
-  .langs { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 16px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-bottom: 16px; }
   .langs a { padding: 6px 14px; border: 1px solid var(--border); border-radius: 10px;
              color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; background: var(--card); }
   .langs a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -40,6 +40,12 @@
   <nav class="langs" aria-label="Language">
     <a href="#tr" data-lang="tr">Türkçe</a>
     <a href="#en" data-lang="en">English</a>
+    <a href="#de" data-lang="de">Deutsch</a>
+    <a href="#es" data-lang="es">Español</a>
+    <a href="#fr" data-lang="fr">Français</a>
+    <a href="#pt" data-lang="pt">Português</a>
+    <a href="#ja" data-lang="ja">日本語</a>
+    <a href="#ko" data-lang="ko">한국어</a>
   </nav>
 
   <!-- ===================== TÜRKÇE ===================== -->
@@ -133,12 +139,288 @@
     <h2>Contact</h2>
     <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
   </article>
+
+  <!-- ===================== DEUTSCH ===================== -->
+  <article id="de" lang="de">
+    <h1>Mindfield – Deine Daten löschen</h1>
+    <p class="meta">Zuletzt aktualisiert: 29. Dezember 2026</p>
+
+    <p>Diese Seite erklärt, wie du die Löschung deiner Daten in <strong>Mindfield – Trap &amp; Run</strong> (türkischer Titel <strong>Kur ve Geç</strong>), veröffentlicht von <strong>Frozen Duck Games</strong>, beantragen kannst. Das Spiel hat keine Anmeldung mit E-Mail oder Passwort; es legt automatisch ein anonymes Spielerkonto für dich an.</p>
+
+    <h2>1. Im Spiel löschen (empfohlen)</h2>
+    <ol>
+      <li>Öffne das Spiel und stelle sicher, dass du mit dem Internet verbunden bist.</li>
+      <li>Tippe auf dem Startbildschirm auf <strong>Einstellungen</strong>.</li>
+      <li>Tippe auf <strong>Meine Daten löschen</strong>.</li>
+      <li>Wähle im Dialog <strong>Ja, alles löschen</strong>.</li>
+    </ol>
+    <p>Die Löschung erfolgt sofort und „Deine Daten wurden gelöscht“ wird angezeigt. Du beginnst als neuer Spieler.</p>
+
+    <h2>2. Per E-Mail löschen</h2>
+    <p>Wenn du das Spiel deinstalliert hast oder es nicht öffnen kannst, schreibe an <a href="mailto:kaan@kaankara.com.tr?subject=Mindfield%20Datenl%C3%B6schung">kaan@kaankara.com.tr</a> mit dem Betreff „Mindfield Datenlöschung“. Nenne deinen Spielernamen und ungefähr, wann und auf welchem Gerät (Android/iOS) du zuletzt gespielt hast. Wir erledigen deine Anfrage innerhalb von 30 Tagen und informieren dich.</p>
+
+    <h2>3. Gelöschte Daten</h2>
+    <ul>
+      <li>Dein Cloud-Spielprofil (Unity Cloud Save): Spielername, Avatar und kosmetische Gegenstände, Münzstand, Marktgegenstände, Online-Statistiken, Fortschritt der Tagesbrücke und Zähler der täglichen Werbebelohnungen</li>
+      <li>Die Karte, die deine Freunde sehen (Name, Avatar, Statistiken, Abzeichen), und deine gesendeten Einladungen</li>
+      <li>Dein anonymes Spielerkonto (Unity Authentication)</li>
+      <li>Die Spieldaten auf deinem Gerät (dieselben Profildaten)</li>
+      <li>Deine Nutzungsstatistiken (Unity Analytics): Unity wird mit der Löschung beauftragt und löscht sie im eigenen Löschverfahren</li>
+    </ul>
+    <p>Dies kann nicht rückgängig gemacht werden; auch Münzen und Gegenstände werden gelöscht.</p>
+
+    <h2>4. Daten, die erhalten bleiben oder separat gelöscht werden müssen</h2>
+    <table>
+      <thead><tr><th>Daten</th><th>Was passiert</th></tr></thead>
+      <tbody>
+        <tr><td>Einstellungen für Musik, Soundeffekte, Steuerung, Benachrichtigungen und Sprache</td><td>Bleiben nur auf deinem Gerät und werden nie an uns gesendet. Sie werden bei der Deinstallation entfernt.</td></tr>
+        <tr><td>Absturzberichte (Unity Diagnostics)</td><td>Enthalten weder Namen noch Kontaktdaten. Werden nach Ablauf der Speicherdauer von Unity gelöscht.</td></tr>
+        <tr><td>Von Werbepartnern erhobene Daten (Unity LevelPlay, ironSource Ads, Unity Ads)</td><td>Werden für die in deren Datenschutzerklärungen genannte Dauer gespeichert. Unter Android kannst du unter Einstellungen → Google → Anzeigen deine Werbe-ID zurücksetzen oder löschen.</td></tr>
+        <tr><td>Daten aus Online-Partien (Photon)</td><td>Werden nur während der Partie verwendet und nicht von uns gespeichert; es bleibt nichts zu löschen.</td></tr>
+        <tr><td>Installations- und Nutzungsmessung (Google Analytics for Firebase)</td><td>„Meine Daten löschen“ setzt die Kennung auf deinem Gerät zurück. Früher gesendete Daten enthalten deinen Namen nicht und werden nach spätestens 14 Monaten gelöscht.</td></tr>
+      </tbody>
+    </table>
+    <p>Darüber hinaus gibt es keine weitere Speicherdauer. Details findest du in der <a href="privacyPolicyMindfield.html#de">Datenschutzerklärung</a>.</p>
+
+    <h2>Kontakt</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== ESPAÑOL ===================== -->
+  <article id="es" lang="es">
+    <h1>Mindfield – Borrar tus datos</h1>
+    <p class="meta">Última actualización: 29 de diciembre de 2026</p>
+
+    <p>Esta página explica cómo pedir la eliminación de tus datos en <strong>Mindfield – Trap &amp; Run</strong> (título en turco <strong>Kur ve Geç</strong>), publicado por <strong>Frozen Duck Games</strong>. El juego no tiene registro con correo ni contraseña; crea automáticamente una cuenta de jugador anónima para ti.</p>
+
+    <h2>1. Borrar desde el juego (recomendado)</h2>
+    <ol>
+      <li>Abre el juego y comprueba que tienes conexión a internet.</li>
+      <li>En la pantalla principal, toca <strong>Ajustes</strong>.</li>
+      <li>Toca <strong>Borrar mis datos</strong>.</li>
+      <li>En el cuadro de diálogo, elige <strong>Sí, borrar todo</strong>.</li>
+    </ol>
+    <p>El borrado es inmediato y aparece «Tus datos se borraron». Empiezas de nuevo como un jugador nuevo.</p>
+
+    <h2>2. Borrar por correo</h2>
+    <p>Si has desinstalado el juego o no puedes abrirlo, escribe a <a href="mailto:kaan@kaankara.com.tr?subject=Borrado%20de%20datos%20de%20Mindfield">kaan@kaankara.com.tr</a> con el asunto «Borrado de datos de Mindfield». Indica tu nombre de jugador y aproximadamente cuándo y en qué dispositivo (Android/iOS) jugaste por última vez. Completaremos tu solicitud en un plazo de 30 días y te avisaremos.</p>
+
+    <h2>3. Datos que se borran</h2>
+    <ul>
+      <li>Tu perfil en la nube (Unity Cloud Save): nombre, avatar y cosméticos, monedas, artículos, estadísticas en línea, progreso del puente diario y contadores de recompensas publicitarias</li>
+      <li>La ficha que ven tus amigos (nombre, avatar, estadísticas, insignias) y las invitaciones que enviaste</li>
+      <li>Tu cuenta de jugador anónima (Unity Authentication)</li>
+      <li>Los datos del juego en tu dispositivo (la misma información del perfil)</li>
+      <li>Tus estadísticas de uso (Unity Analytics): se pide a Unity que las borre y se eliminan mediante su proceso de borrado</li>
+    </ul>
+    <p>No se puede deshacer; también se borran tus monedas y artículos.</p>
+
+    <h2>4. Datos que se conservan o deben borrarse aparte</h2>
+    <table>
+      <thead><tr><th>Datos</th><th>Qué ocurre</th></tr></thead>
+      <tbody>
+        <tr><td>Ajustes de música, efectos, controles, notificaciones e idioma</td><td>Permanecen solo en tu dispositivo y nunca se nos envían. Se eliminan al desinstalar el juego.</td></tr>
+        <tr><td>Informes de fallos (Unity Diagnostics)</td><td>No contienen nombre ni datos de contacto. Se borran al terminar el plazo de conservación de Unity.</td></tr>
+        <tr><td>Datos recopilados por socios publicitarios (Unity LevelPlay, ironSource Ads, Unity Ads)</td><td>Se conservan durante el plazo indicado en sus políticas. En Android, en Ajustes → Google → Anuncios puedes restablecer o eliminar tu ID de publicidad.</td></tr>
+        <tr><td>Datos de partidas en línea (Photon)</td><td>Solo se usan durante la partida y no los guardamos; no queda ningún registro que borrar.</td></tr>
+        <tr><td>Medición de instalaciones y uso (Google Analytics for Firebase)</td><td>«Borrar mis datos» restablece el identificador de tu dispositivo. Los datos enviados antes no contienen tu nombre y se borran como máximo a los 14 meses.</td></tr>
+      </tbody>
+    </table>
+    <p>No hay ningún otro plazo de conservación adicional. Consulta la <a href="privacyPolicyMindfield.html#es">política de privacidad</a> para más detalles.</p>
+
+    <h2>Contacto</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== FRANÇAIS ===================== -->
+  <article id="fr" lang="fr">
+    <h1>Mindfield – Supprimer vos données</h1>
+    <p class="meta">Dernière mise à jour : 29 décembre 2026</p>
+
+    <p>Cette page explique comment demander la suppression de vos données dans <strong>Mindfield – Trap &amp; Run</strong> (titre turc <strong>Kur ve Geç</strong>), publié par <strong>Frozen Duck Games</strong>. Le jeu ne demande ni e-mail ni mot de passe ; il crée automatiquement un compte joueur anonyme.</p>
+
+    <h2>1. Supprimer depuis le jeu (recommandé)</h2>
+    <ol>
+      <li>Ouvrez le jeu et vérifiez que vous êtes connecté à Internet.</li>
+      <li>Sur l’écran d’accueil, touchez <strong>Réglages</strong>.</li>
+      <li>Touchez <strong>Supprimer mes données</strong>.</li>
+      <li>Dans la fenêtre, choisissez <strong>Oui, tout supprimer</strong>.</li>
+    </ol>
+    <p>La suppression est immédiate et « Tes données ont été supprimées » s’affiche. Vous recommencez comme nouveau joueur.</p>
+
+    <h2>2. Supprimer par e-mail</h2>
+    <p>Si vous avez désinstallé le jeu ou ne pouvez pas l’ouvrir, écrivez à <a href="mailto:kaan@kaankara.com.tr?subject=Suppression%20des%20donn%C3%A9es%20Mindfield">kaan@kaankara.com.tr</a> avec l’objet « Suppression des données Mindfield ». Indiquez votre nom de joueur et à peu près quand et sur quel appareil (Android/iOS) vous avez joué pour la dernière fois. Nous traiterons votre demande sous 30 jours et vous en informerons.</p>
+
+    <h2>3. Données supprimées</h2>
+    <ul>
+      <li>Votre profil de jeu dans le cloud (Unity Cloud Save) : nom, avatar et éléments cosmétiques, pièces, articles, statistiques en ligne, progression du pont du jour et compteurs de récompenses publicitaires</li>
+      <li>La fiche que voient vos amis (nom, avatar, statistiques, badges) et les invitations envoyées</li>
+      <li>Votre compte joueur anonyme (Unity Authentication)</li>
+      <li>Les données de jeu sur votre appareil (les mêmes informations de profil)</li>
+      <li>Vos statistiques d’utilisation (Unity Analytics) : leur suppression est demandée à Unity et suit sa procédure de suppression</li>
+    </ul>
+    <p>Cette action est irréversible ; vos pièces et articles sont aussi supprimés.</p>
+
+    <h2>4. Données conservées ou à supprimer séparément</h2>
+    <table>
+      <thead><tr><th>Données</th><th>Ce qui se passe</th></tr></thead>
+      <tbody>
+        <tr><td>Réglages de musique, d’effets sonores, de commandes, de notifications et de langue</td><td>Restent uniquement sur votre appareil et ne nous sont jamais envoyés. Supprimés à la désinstallation.</td></tr>
+        <tr><td>Rapports de plantage (Unity Diagnostics)</td><td>Ne contiennent ni nom ni coordonnées. Supprimés à la fin de la durée de conservation d’Unity.</td></tr>
+        <tr><td>Données collectées par les partenaires publicitaires (Unity LevelPlay, ironSource Ads, Unity Ads)</td><td>Conservées pendant la durée indiquée dans leurs politiques. Sur Android, Paramètres → Google → Annonces permet de réinitialiser ou supprimer votre identifiant publicitaire.</td></tr>
+        <tr><td>Données des parties en ligne (Photon)</td><td>Utilisées uniquement pendant la partie et non conservées par nous ; il n’y a rien à supprimer.</td></tr>
+        <tr><td>Mesure des installations et de l’usage (Google Analytics for Firebase)</td><td>« Supprimer mes données » réinitialise l’identifiant de votre appareil. Les données envoyées auparavant ne contiennent pas votre nom et sont supprimées au plus tard après 14 mois.</td></tr>
+      </tbody>
+    </table>
+    <p>Il n’existe aucune autre durée de conservation. Voir la <a href="privacyPolicyMindfield.html#fr">politique de confidentialité</a> pour plus de détails.</p>
+
+    <h2>Contact</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== PORTUGUÊS ===================== -->
+  <article id="pt" lang="pt">
+    <h1>Mindfield – Apagar seus dados</h1>
+    <p class="meta">Última atualização: 29 de dezembro de 2026</p>
+
+    <p>Esta página explica como pedir a exclusão dos seus dados em <strong>Mindfield – Trap &amp; Run</strong> (título em turco <strong>Kur ve Geç</strong>), publicado pela <strong>Frozen Duck Games</strong>. O jogo não tem cadastro com e-mail ou senha; ele cria automaticamente uma conta de jogador anônima.</p>
+
+    <h2>1. Apagar dentro do jogo (recomendado)</h2>
+    <ol>
+      <li>Abra o jogo e verifique se você está conectado à internet.</li>
+      <li>Na tela inicial, toque em <strong>Ajustes</strong>.</li>
+      <li>Toque em <strong>Apagar meus dados</strong>.</li>
+      <li>Na janela, escolha <strong>Sim, apagar tudo</strong>.</li>
+    </ol>
+    <p>A exclusão é imediata e aparece “Seus dados foram apagados”. Você recomeça como um novo jogador.</p>
+
+    <h2>2. Apagar por e-mail</h2>
+    <p>Se você desinstalou o jogo ou não consegue abri-lo, escreva para <a href="mailto:kaan@kaankara.com.tr?subject=Exclus%C3%A3o%20de%20dados%20Mindfield">kaan@kaankara.com.tr</a> com o assunto “Exclusão de dados Mindfield”. Informe seu nome de jogador e mais ou menos quando e em qual aparelho (Android/iOS) jogou pela última vez. Concluiremos o pedido em até 30 dias e avisaremos você.</p>
+
+    <h2>3. Dados apagados</h2>
+    <ul>
+      <li>Seu perfil de jogo na nuvem (Unity Cloud Save): nome, avatar e cosméticos, moedas, itens, estatísticas online, progresso da ponte diária e contadores de recompensas por anúncios</li>
+      <li>O cartão que seus amigos veem (nome, avatar, estatísticas, emblemas) e os convites enviados</li>
+      <li>Sua conta de jogador anônima (Unity Authentication)</li>
+      <li>Os dados do jogo no seu aparelho (as mesmas informações do perfil)</li>
+      <li>Suas estatísticas de uso (Unity Analytics): pedimos à Unity que as apague, pelo processo de exclusão dela</li>
+    </ul>
+    <p>Não há como desfazer; moedas e itens também são apagados.</p>
+
+    <h2>4. Dados mantidos ou que devem ser apagados separadamente</h2>
+    <table>
+      <thead><tr><th>Dados</th><th>O que acontece</th></tr></thead>
+      <tbody>
+        <tr><td>Ajustes de música, efeitos, controles, notificações e idioma</td><td>Ficam só no seu aparelho e nunca são enviados a nós. São removidos ao desinstalar o jogo.</td></tr>
+        <tr><td>Relatórios de falhas (Unity Diagnostics)</td><td>Não contêm nome nem contato. São apagados ao fim do prazo de retenção da Unity.</td></tr>
+        <tr><td>Dados coletados por parceiros de publicidade (Unity LevelPlay, ironSource Ads, Unity Ads)</td><td>Mantidos pelo prazo indicado nas políticas deles. No Android, em Configurações → Google → Anúncios você pode redefinir ou excluir seu ID de publicidade.</td></tr>
+        <tr><td>Dados de partidas online (Photon)</td><td>Usados só durante a partida e não guardados por nós; não sobra registro para apagar.</td></tr>
+        <tr><td>Medição de instalações e uso (Google Analytics for Firebase)</td><td>“Apagar meus dados” redefine o identificador do aparelho. Os dados enviados antes não contêm seu nome e são apagados em no máximo 14 meses.</td></tr>
+      </tbody>
+    </table>
+    <p>Não há outro prazo de retenção. Veja a <a href="privacyPolicyMindfield.html#pt">política de privacidade</a> para mais detalhes.</p>
+
+    <h2>Contato</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== 日本語 ===================== -->
+  <article id="ja" lang="ja">
+    <h1>Mindfield – データの削除</h1>
+    <p class="meta">最終更新日：2026年12月29日</p>
+
+    <p>このページでは、<strong>Frozen Duck Games</strong> が公開する <strong>Mindfield – Trap &amp; Run</strong>（トルコ語タイトル <strong>Kur ve Geç</strong>）のデータ削除を依頼する方法を説明します。本ゲームにはメールアドレスやパスワードによる登録はなく、匿名のプレイヤーアカウントが自動的に作成されます。</p>
+
+    <h2>1. ゲーム内から削除（推奨）</h2>
+    <ol>
+      <li>ゲームを開き、インターネットに接続されていることを確認します。</li>
+      <li>ホーム画面で<strong>「設定」</strong>をタップします。</li>
+      <li><strong>「データを削除」</strong>をタップします。</li>
+      <li>確認画面で<strong>「はい、すべて削除」</strong>を選びます。</li>
+    </ol>
+    <p>削除はすぐに実行され、「データを削除しました」と表示されます。新しいプレイヤーとして最初から始まります。</p>
+
+    <h2>2. メールで削除</h2>
+    <p>ゲームをアンインストールした場合や開けない場合は、件名「Mindfield データ削除」で <a href="mailto:kaan@kaankara.com.tr?subject=Mindfield%20%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8A%E9%99%A4">kaan@kaankara.com.tr</a> にメールしてください。プレイヤー名と、最後にプレイしたおおよその時期と端末（Android/iOS）をご記入ください。30日以内に対応してご連絡します。</p>
+
+    <h2>3. 削除されるデータ</h2>
+    <ul>
+      <li>クラウドのゲームプロフィール（Unity Cloud Save）：プレイヤー名、アバターと装飾アイテム、コイン残高、購入アイテム、オンライン成績、デイリーブリッジの進行状況、1日の広告報酬の回数</li>
+      <li>フレンドに表示されるカード（名前、アバター、成績、バッジ）と送信した招待</li>
+      <li>匿名プレイヤーアカウント（Unity Authentication）</li>
+      <li>端末内のゲームデータ（同じプロフィール情報）</li>
+      <li>利用統計（Unity Analytics）：Unity に削除を依頼し、Unity の削除手続きにより削除されます</li>
+    </ul>
+    <p>この操作は取り消せません。コインとアイテムも削除されます。</p>
+
+    <h2>4. 保持される、または別途削除が必要なデータ</h2>
+    <table>
+      <thead><tr><th>データ</th><th>扱い</th></tr></thead>
+      <tbody>
+        <tr><td>音楽、効果音、操作方法、通知、言語の設定</td><td>端末内にのみ保存され、当方には送信されません。アンインストールすると削除されます。</td></tr>
+        <tr><td>クラッシュレポート（Unity Diagnostics）</td><td>氏名や連絡先は含まれません。Unity の保存期間終了後に削除されます。</td></tr>
+        <tr><td>広告パートナーが収集するデータ（Unity LevelPlay, ironSource Ads, Unity Ads）</td><td>各サービスのプライバシーポリシーに定める期間保存されます。Android では「設定 → Google → 広告」で広告 ID をリセットまたは削除できます。</td></tr>
+        <tr><td>オンライン対戦のデータ（Photon）</td><td>対戦中にのみ使用し、当方は保存しないため、削除する記録は残りません。</td></tr>
+        <tr><td>インストールと利用状況の測定（Google Analytics for Firebase）</td><td>「データを削除」で端末の識別子がリセットされます。以前に送信されたデータに氏名は含まれず、遅くとも14か月後に削除されます。</td></tr>
+      </tbody>
+    </table>
+    <p>これ以外の追加の保存期間はありません。詳しくは<a href="privacyPolicyMindfield.html#ja">プライバシーポリシー</a>をご覧ください。</p>
+
+    <h2>お問い合わせ</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
+
+  <!-- ===================== 한국어 ===================== -->
+  <article id="ko" lang="ko">
+    <h1>Mindfield – 데이터 삭제</h1>
+    <p class="meta">최종 업데이트: 2026년 12월 29일</p>
+
+    <p>이 페이지는 <strong>Frozen Duck Games</strong>가 출시한 <strong>Mindfield – Trap &amp; Run</strong>(튀르키예어 제목 <strong>Kur ve Geç</strong>)의 데이터 삭제를 요청하는 방법을 안내합니다. 게임에는 이메일이나 비밀번호 가입이 없으며 익명 플레이어 계정이 자동으로 만들어집니다.</p>
+
+    <h2>1. 게임 안에서 삭제(권장)</h2>
+    <ol>
+      <li>게임을 열고 인터넷에 연결되어 있는지 확인합니다.</li>
+      <li>홈 화면에서 <strong>설정</strong>을 누릅니다.</li>
+      <li><strong>내 데이터 삭제</strong>를 누릅니다.</li>
+      <li>확인 창에서 <strong>네, 모두 삭제</strong>를 선택합니다.</li>
+    </ol>
+    <p>삭제는 바로 이루어지며 "데이터가 삭제됐어요"가 표시됩니다. 새 플레이어로 처음부터 시작합니다.</p>
+
+    <h2>2. 이메일로 삭제</h2>
+    <p>게임을 삭제했거나 열 수 없다면 "Mindfield 데이터 삭제" 제목으로 <a href="mailto:kaan@kaankara.com.tr?subject=Mindfield%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%82%AD%EC%A0%9C">kaan@kaankara.com.tr</a>에 메일을 보내 주세요. 플레이어 이름과 마지막으로 플레이한 대략적인 시기 및 기기(Android/iOS)를 적어 주세요. 30일 이내에 처리하고 알려 드립니다.</p>
+
+    <h2>3. 삭제되는 데이터</h2>
+    <ul>
+      <li>클라우드 게임 프로필(Unity Cloud Save): 플레이어 이름, 아바타와 꾸미기 아이템, 코인 잔액, 마켓 아이템, 온라인 경기 기록, 오늘의 다리 진행 상황, 일일 광고 보상 횟수</li>
+      <li>친구에게 보이는 카드(이름, 아바타, 기록, 배지)와 보낸 초대</li>
+      <li>익명 플레이어 계정(Unity Authentication)</li>
+      <li>기기의 게임 데이터(같은 프로필 정보)</li>
+      <li>이용 통계(Unity Analytics): Unity에 삭제를 요청하며 Unity의 삭제 절차에 따라 삭제됩니다</li>
+    </ul>
+    <p>되돌릴 수 없으며 코인과 아이템도 삭제됩니다.</p>
+
+    <h2>4. 보관되거나 따로 삭제해야 하는 데이터</h2>
+    <table>
+      <thead><tr><th>데이터</th><th>처리 방식</th></tr></thead>
+      <tbody>
+        <tr><td>음악, 효과음, 조작 방식, 알림, 언어 설정</td><td>기기에만 남으며 당사로 전송되지 않습니다. 게임을 삭제하면 지워집니다.</td></tr>
+        <tr><td>오류 보고(Unity Diagnostics)</td><td>이름이나 연락처가 포함되지 않습니다. Unity의 보관 기간이 끝나면 삭제됩니다.</td></tr>
+        <tr><td>광고 파트너가 수집한 데이터(Unity LevelPlay, ironSource Ads, Unity Ads)</td><td>각 서비스의 개인정보 처리방침에 명시된 기간 동안 보관됩니다. Android에서는 설정 → Google → 광고에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</td></tr>
+        <tr><td>온라인 경기 데이터(Photon)</td><td>경기 동안에만 사용되며 당사가 저장하지 않으므로 삭제할 기록이 없습니다.</td></tr>
+        <tr><td>설치 및 이용 측정(Google Analytics for Firebase)</td><td>"내 데이터 삭제"는 기기의 식별자를 재설정합니다. 이전에 전송된 데이터에는 이름이 없으며 최대 14개월 후 삭제됩니다.</td></tr>
+      </tbody>
+    </table>
+    <p>그 밖의 추가 보관 기간은 없습니다. 자세한 내용은 <a href="privacyPolicyMindfield.html#ko">개인정보 처리방침</a>을 확인하세요.</p>
+
+    <h2>문의</h2>
+    <p>Kaan Kara · <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
+  </article>
 </div>
 
 <script>
-  // Dil seçimi: ?lang=en, #en veya tarayıcı dili (tr, diğerleri İngilizce). JS kapalıysa iki dil alt alta görünür.
+  // Dil seçimi: ?lang=en, #en veya tarayıcı dili (oyunun dillerinden biri, diğerleri İngilizce). JS kapalıysa bütün diller alt alta görünür.
   (function () {
-    var langs = ["tr", "en"];
+    var langs = ["tr", "en", "de", "es", "fr", "pt", "ja", "ko"];
     function pick() {
       var h = location.hash.replace("#", "");
       var q = new URLSearchParams(location.search).get("lang");
