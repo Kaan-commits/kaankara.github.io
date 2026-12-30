@@ -412,7 +412,7 @@
      ========================================================= */
   const SETS = {
     photos: ["ben_AVM.png", "ben_AVM1.JPG", "ben_Bodrum.png", "ben_Bodrum1.JPG", "ben_Dubai.png"].map((f) => "Assets/fotogaleri/" + f),
-    komparsita: ["ana-menu", "modlar", "tam-deste", "tahmin", "acilan-kart"].map((f) => `oyunlar/komparsita/ekran-goruntuleri/${f}.jpg`),
+    komparsita: ["ana-menu", "modlar", "tahmin", "acilan-kart", "gorevler", "magaza"].map((f) => `oyunlar/komparsita/ekran-goruntuleri/${f}.jpg`),
     mindfield: ["kos", "tuzak", "cig", "lav", "harita", "market", "online"].map((f) => `oyunlar/mindfield/ekran-goruntuleri/${f}.jpg`),
     togy: ["ana-menu", "karsilasma", "orman", "diyalog"].map((f) => `oyunlar/togy/ekran-goruntuleri/${f}.jpg`),
     brrr: ["menu", "kamp", "kizak", "ayaz-yolu", "kayalik-gecit", "guc-kulesi", "maden"].map((f) => `oyunlar/brrr/ekran-goruntuleri/${f}.jpg`),
