@@ -413,7 +413,7 @@
   const SETS = {
     photos: ["ben_AVM.png", "ben_AVM1.JPG", "ben_Bodrum.png", "ben_Bodrum1.JPG", "ben_Dubai.png"].map((f) => "Assets/fotogaleri/" + f),
     komparsita: ["ana-menu", "modlar", "tam-deste", "tahmin", "acilan-kart"].map((f) => `oyunlar/komparsita/ekran-goruntuleri/${f}.jpg`),
-    mindfield: ["ana-menu", "tuzak-kur", "ezberle", "kosu", "bomba", "gunun-koprusu", "market"].map((f) => `oyunlar/mindfield/ekran-goruntuleri/${f}.jpg`),
+    mindfield: ["kos", "tuzak", "cig", "lav", "harita", "market", "online"].map((f) => `oyunlar/mindfield/ekran-goruntuleri/${f}.jpg`),
     togy: ["ana-menu", "karsilasma", "orman", "diyalog"].map((f) => `oyunlar/togy/ekran-goruntuleri/${f}.jpg`),
     brrr: ["menu", "kamp", "kizak", "ayaz-yolu", "kayalik-gecit", "guc-kulesi", "maden"].map((f) => `oyunlar/brrr/ekran-goruntuleri/${f}.jpg`),
   };
@@ -476,7 +476,7 @@
       links: [["Google Play", "https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Komparsita"], ["App Store", "https://apps.apple.com/us/app/komparsita/id6751227852"], ["komparsita.com", "https://komparsita.com"]],
     },
     mindfield: {
-      name: "Mindfield", img: "oyunlar/mindfield/ekran-goruntuleri/ana-menu.jpg", page: "oyunlar/mindfield/",
+      name: "Mindfield", img: "oyunlar/mindfield/ekran-goruntuleri/kos.jpg", page: "oyunlar/mindfield/",
       badge: ["badge.live", "Yayında"],
       text: ["mind.short", "Cam köprüye gizli tuzaklar kur, rakibin haritayı bir kez görsün. Sonra sıra sende: ezberle ve koş."],
       links: [["Google Play", "https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Mindfield"], ["App Store", "https://apps.apple.com/tr/app/mindfield-kur-ve-ge%C3%A7/id6821066478?l=tr"]],
