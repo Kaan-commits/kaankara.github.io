@@ -47,7 +47,7 @@
   <!-- ===================== TÜRKÇE ===================== -->
   <article id="tr" lang="tr">
     <h1>Komparsita Gizlilik Politikası</h1>
-    <p class="meta">Son güncelleme: 14 Ekim 2026</p>
+    <p class="meta">Son güncelleme: 30 Aralık 2026</p>
 
     <p>Bu politika, <strong>Komparsita</strong> mobil oyununu (Android ve iOS) kullandığınızda hangi bilgilerin işlendiğini, neden işlendiğini ve bu konudaki haklarınızı açıklar. Oyunun geliştiricisi ve veri sorumlusu bağımsız geliştirici <strong>Kaan Kara</strong>'dır. İletişim: <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
 
@@ -60,7 +60,7 @@
     <p>Giriş yapmak zorunlu değildir. Google veya Apple hesabınızla giriş yaparsanız, giriş işlemi <strong>Play ID</strong> kimlik doğrulama hizmeti aracılığıyla yapılır ve adınız, e-posta adresiniz ve hesap kimliğiniz uygulamaya iletilir. Bu bilgiler yalnızca cihazınızda saklanır; adınız oyuncu adı olarak kullanılır. Çıkış yaptığınızda e-posta adresiniz cihazdan silinir.</p>
 
     <h3>c) Online oyun</h3>
-    <p>Online maç oynadığınızda oyuncu adınız, seçtiğiniz karakter, oyun istatistikleriniz (oynanan, kazanılan, berabere biten maç sayısı), maç içi hamleleriniz ve gönderdiğiniz emojiler, eşleşme ve oyun için <strong>Photon</strong> (Exit Games) sunucuları üzerinden rakibinize iletilir. Bağlantı için IP adresiniz işlenir. Bu bilgiler maç süresince kullanılır, tarafımızca kalıcı olarak saklanmaz.</p>
+    <p>Online maç oynadığınızda oyuncu adınız, seçtiğiniz karakter, oyun istatistikleriniz (oynanan, kazanılan, berabere biten maç sayısı), maç içi hamleleriniz ve gönderdiğiniz emojiler, eşleşme ve oyun için <strong>Photon</strong> (Exit Games) sunucuları üzerinden rakibinize iletilir. Maç sonunda birbirinizi arkadaş olarak ekleyebilmeniz için anonim hesap kimliğiniz de rakibinize iletilir. Bağlantı için IP adresiniz işlenir. Bu bilgiler maç süresince kullanılır, tarafımızca kalıcı olarak saklanmaz.</p>
 
     <h3>d) Liderlik tablosu</h3>
     <p>Sıralama gösterebilmek için oyuncu adınız ve oyun istatistikleriniz (puan, oynanan ve kazanılan maç sayısı) <strong>Supabase</strong> üzerinde barındırılan liderlik tablosuna kaydedilebilir.</p>
@@ -71,6 +71,15 @@
     <h3>f) Bağlantı ve saat kontrolü</h3>
     <p>İnternet bağlantınızı ve günlük ödüller için doğru saati kontrol etmek amacıyla uygulama Google'ın bağlantı kontrol adreslerine kısa istekler gönderir. Bu sırada IP adresiniz Google tarafından görülebilir; başka bilgi gönderilmez.</p>
 
+    <h3>g) Anonim hesap ve arkadaşlar</h3>
+    <p>Oyun açılışta <strong>Google Firebase</strong> üzerinde sizin için otomatik olarak <strong>anonim</strong> bir hesap oluşturur; e-posta, telefon numarası veya gerçek adınız istenmez. Arkadaş özelliği için şu bilgiler Firebase Realtime Database'de saklanır: hesap kimliğiniz, 8 karakterlik oyuncu kodunuz, oyuncu adınız, seçtiğiniz karakter, galibiyet seriniz, maç istatistikleriniz, rozetleriniz, uygulama sürümü, çevrimiçi ya da maçta olup olmadığınız, son görülme zamanınız ve arkadaş listeniz. Kodunuzu bilen ya da sizinle online maç oynayan bir oyuncu sizi arkadaş olarak ekleyebilir; ekleme iki taraflıdır ve arkadaşlarınız bu bilgileri görür. Bir arkadaşı listeden çıkarabilirsiniz. Maça davet ettiğinizde adınız, karakteriniz, oda kodu ve oyun modu davet ettiğiniz kişiye iletilir.</p>
+
+    <h3>h) Kullanım istatistikleri ve çökme raporları</h3>
+    <p><strong>Google Analytics for Firebase</strong>; ilk açılış, oturumlar, ekran görüntülemeleri, maç başlangıç ve sonuçları, coin harcamaları, görevler, rozetler, arkadaşlık işlemleri ve ödüllü reklam izlenmesi gibi olayları, uygulamaya özel rastgele bir kimlik, reklam kimliği (iOS'ta yalnızca izin verirseniz IDFA), cihaz modeli, işletim sistemi, dil, uygulama sürümü ve IP adresinden çıkarılan yaklaşık konumla birlikte toplar. Reklam kampanyalarımızı ölçmek için bu bilgiler Google Ads ile paylaşılabilir. Oyun çöktüğünde veya hata oluştuğunda <strong>Firebase Crashlytics</strong> hata kaydını ve cihaz bilgilerini bize iletir.</p>
+
+    <h3>i) Bildirimler</h3>
+    <p>Günlük hediye ve galibiyet serisi hatırlatmaları cihazınızda oluşturulur; bunun için sunucuya bilgi gönderilmez. Bildirimleri telefonunuzun ayarlarından kapatabilirsiniz.</p>
+
     <h2>2. Bilgileri neden kullanıyoruz</h2>
     <ul>
       <li>Oyunu çalıştırmak, ilerlemenizi ve ayarlarınızı saklamak</li>
@@ -78,6 +87,8 @@
       <li>Liderlik tablosunu göstermek</li>
       <li>Reklam göstermek ve ödüllü reklamların ödülünü (coin, ipucu) vermek</li>
       <li>Hataları tespit etmek ve oyunu geliştirmek</li>
+      <li>Arkadaş ekleme ve maça davet özelliklerini sağlamak</li>
+      <li>Reklam kampanyalarımızın sonucunu ölçmek</li>
     </ul>
     <p>Hukuki dayanaklar: hizmetin sunulması (sözleşmenin ifası), meşru menfaatimiz (oyunun çalışması ve güvenliği) ve gerektiğinde açık rızanız (ör. iOS'ta reklam takibi izni). Kişisel verilerinizi satmıyoruz.</p>
 
@@ -90,6 +101,7 @@
         <tr><td>Supabase</td><td>Liderlik tablosu</td><td><a href="https://supabase.com/privacy">supabase.com/privacy</a></td></tr>
         <tr><td>Play ID, Google, Apple</td><td>İsteğe bağlı hesapla giriş</td><td><a href="https://policies.google.com/privacy">Google</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></td></tr>
         <tr><td>Google</td><td>Bağlantı ve saat kontrolü</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+        <tr><td>Google Firebase (Authentication, Realtime Database, Analytics, Crashlytics), Google Ads</td><td>Anonim hesap, arkadaşlar, kullanım istatistikleri, çökme raporları, reklam ölçümü</td><td><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td></tr>
       </tbody>
     </table>
     <p>Bunların dışında bilgileriniz yalnızca yasal bir zorunluluk olduğunda yetkili makamlarla paylaşılır. Hizmet sağlayıcıların sunucuları Türkiye dışında (ör. AB ve ABD) bulunabilir; bu durumda verileriniz yurt dışına aktarılmış olur.</p>
@@ -107,6 +119,8 @@
       <li>Online maç verileri: maç süresince.</li>
       <li>Liderlik tablosu: silinmesini talep edene kadar.</li>
       <li>Reklam ortaklarının topladığı veriler: ilgili hizmetin politikasında belirtilen süre boyunca.</li>
+      <li>Anonim hesap, arkadaş kaydı ve liste: silinmesini talep edene kadar; maç davetleri kısa sürede silinir.</li>
+      <li>Google Analytics for Firebase: kullanıcıya bağlı veriler en fazla 14 ay; Crashlytics çökme kayıtları 90 gün.</li>
     </ul>
 
     <h2>6. Güvenlik</h2>
@@ -119,7 +133,7 @@
     <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Ekonomik Alanı'ndaysanız GDPR kapsamında; verilerinizin işlenip işlenmediğini öğrenme, erişme, düzeltme, silme, işlemeye itiraz etme ve verdiğiniz rızayı geri alma haklarına sahipsiniz. Taleplerinizi <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> adresine iletebilirsiniz; en geç 30 gün içinde yanıtlarız. Ayrıca Kişisel Verileri Koruma Kurumu'na veya bulunduğunuz ülkenin veri koruma otoritesine şikâyette bulunabilirsiniz.</p>
 
     <h2>9. Verilerinizi silme</h2>
-    <p>Bilgilerin çoğu yalnızca cihazınızda tutulduğu için uygulamayı silmeniz bunları da siler. Liderlik tablosundaki kaydınızın silinmesini istiyorsanız oyuncu adınızla birlikte bize e-posta gönderin.</p>
+    <p>Uygulamayı silmeniz cihazınızdaki verileri siler; Firebase'deki anonim hesabınızı, arkadaş kaydınızı ve liderlik tablosu kaydınızı silmez. Bunların silinmesi için oyuncu adınız ve oyuncu kodunuzla birlikte <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> adresine e-posta gönderin.</p>
 
     <h2>10. Değişiklikler</h2>
     <p>Bu politika güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır ve en üstteki "Son güncelleme" tarihi değiştirilir.</p>
@@ -131,7 +145,7 @@
   <!-- ===================== ENGLISH ===================== -->
   <article id="en" lang="en">
     <h1>Komparsita Privacy Policy</h1>
-    <p class="meta">Last updated: October 14, 2026</p>
+    <p class="meta">Last updated: December 30, 2026</p>
 
     <p>This policy explains what information is processed when you use the <strong>Komparsita</strong> mobile game (Android and iOS), why it is processed, and your rights. The game is developed by independent developer <strong>Kaan Kara</strong>, who is the data controller. Contact: <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
 
@@ -144,7 +158,7 @@
     <p>Signing in is not required. If you sign in with your Google or Apple account, sign-in is handled through the <strong>Play ID</strong> authentication service, and your name, email address and account ID are provided to the app. This information is stored only on your device; your name is used as your player name. Your email address is removed from the device when you sign out.</p>
 
     <h3>c) Online play</h3>
-    <p>When you play online, your player name, selected character, game statistics (games played, won and drawn), in-match moves and the emojis you send are relayed to your opponent through <strong>Photon</strong> (Exit Games) servers for matchmaking and gameplay. Your IP address is processed to establish the connection. This information is used for the duration of the match and is not permanently stored by us.</p>
+    <p>When you play online, your player name, selected character, game statistics (games played, won and drawn), in-match moves and the emojis you send are relayed to your opponent through <strong>Photon</strong> (Exit Games) servers for matchmaking and gameplay. Your anonymous account ID is also sent to your opponent so that you can add each other as friends after the match. Your IP address is processed to establish the connection. This information is used for the duration of the match and is not permanently stored by us.</p>
 
     <h3>d) Leaderboard</h3>
     <p>To show rankings, your player name and game statistics (points, games played and won) may be saved to a leaderboard hosted on <strong>Supabase</strong>.</p>
@@ -155,6 +169,15 @@
     <h3>f) Connectivity and time check</h3>
     <p>To check your internet connection and the correct time for daily rewards, the app sends short requests to Google's connectivity check addresses. Google may see your IP address during these requests; no other information is sent.</p>
 
+    <h3>g) Anonymous account and friends</h3>
+    <p>At launch the game automatically creates an <strong>anonymous</strong> account for you on <strong>Google Firebase</strong>; no email, phone number or real name is asked for. For the friends feature, the following is stored in Firebase Realtime Database: your account ID, your 8-character player code, player name, selected character, win streak, match statistics, badges, app version, whether you are online or in a match, when you were last seen, and your friends list. A player who knows your code or has played an online match with you can add you as a friend; adding is mutual, and your friends can see this information. You can remove a friend from your list. When you invite a friend to a match, your name, character, the room code and the game mode are sent to them.</p>
+
+    <h3>h) Usage statistics and crash reports</h3>
+    <p><strong>Google Analytics for Firebase</strong> collects events such as the first launch, sessions, screen views, match starts and results, coin spending, quests, badges, friend actions and rewarded ads watched, together with a random identifier specific to the app, your advertising identifier (on iOS, the IDFA only if you allow tracking), device model, operating system, language, app version and the approximate location derived from your IP address. This information may be shared with Google Ads to measure our ad campaigns. When the game crashes or an error occurs, <strong>Firebase Crashlytics</strong> sends us the error log and device information.</p>
+
+    <h3>i) Notifications</h3>
+    <p>Daily gift and win streak reminders are created on your device; no information is sent to a server for them. You can turn notifications off in your phone's settings.</p>
+
     <h2>2. Why we use this information</h2>
     <ul>
       <li>To run the game and store your progress and settings</li>
@@ -162,6 +185,8 @@
       <li>To display the leaderboard</li>
       <li>To show ads and grant rewards for rewarded ads (coins, hints)</li>
       <li>To detect bugs and improve the game</li>
+      <li>To let you add friends and invite them to matches</li>
+      <li>To measure the results of our ad campaigns</li>
     </ul>
     <p>Legal bases: providing the service (performance of a contract), our legitimate interests (operating and securing the game), and your consent where required (e.g. tracking permission on iOS). We do not sell your personal information.</p>
 
@@ -174,6 +199,7 @@
         <tr><td>Supabase</td><td>Leaderboard</td><td><a href="https://supabase.com/privacy">supabase.com/privacy</a></td></tr>
         <tr><td>Play ID, Google, Apple</td><td>Optional account sign-in</td><td><a href="https://policies.google.com/privacy">Google</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></td></tr>
         <tr><td>Google</td><td>Connectivity and time check</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+        <tr><td>Google Firebase (Authentication, Realtime Database, Analytics, Crashlytics), Google Ads</td><td>Anonymous account, friends, usage statistics, crash reports, ad measurement</td><td><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td></tr>
       </tbody>
     </table>
     <p>Apart from these, your information is shared with authorities only when legally required. These providers' servers may be located outside your country (e.g. in the EU and the US), in which case your data is transferred internationally.</p>
@@ -191,6 +217,8 @@
       <li>Online match data: for the duration of the match.</li>
       <li>Leaderboard: until you request deletion.</li>
       <li>Data collected by ad partners: for the period stated in their policies.</li>
+      <li>Anonymous account, friend record and list: until you request deletion; match invites are removed shortly after.</li>
+      <li>Google Analytics for Firebase: user-level data for up to 14 months; Crashlytics crash records for 90 days.</li>
     </ul>
 
     <h2>6. Security</h2>
@@ -203,7 +231,7 @@
     <p>Depending on where you live (including under the GDPR in the European Economic Area, Turkey's KVKK law, and US state privacy laws such as the CCPA), you may have the right to know whether your data is processed, and to access, correct or delete it, object to processing, and withdraw your consent. Send your requests to <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>; we will respond within 30 days. You may also lodge a complaint with your local data protection authority.</p>
 
     <h2>9. Deleting your data</h2>
-    <p>Because most information is kept only on your device, uninstalling the app deletes it. To have your leaderboard entry removed, email us with your player name.</p>
+    <p>Uninstalling the app deletes the data on your device; it does not delete your anonymous Firebase account, friend record or leaderboard entry. To have them deleted, email <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> with your player name and player code.</p>
 
     <h2>10. Changes</h2>
     <p>This policy may be updated. The current version is always published on this page, and the "Last updated" date at the top is changed.</p>
@@ -215,7 +243,7 @@
   <!-- ===================== ESPAÑOL ===================== -->
   <article id="es" lang="es">
     <h1>Política de Privacidad de Komparsita</h1>
-    <p class="meta">Última actualización: 14 de octubre de 2026</p>
+    <p class="meta">Última actualización: 30 de diciembre de 2026</p>
 
     <p>Esta política explica qué información se trata cuando usas el juego móvil <strong>Komparsita</strong> (Android e iOS), por qué se trata y cuáles son tus derechos. El juego es desarrollado por el desarrollador independiente <strong>Kaan Kara</strong>, responsable del tratamiento de los datos. Contacto: <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a></p>
 
@@ -228,7 +256,7 @@
     <p>Iniciar sesión no es obligatorio. Si inicias sesión con tu cuenta de Google o Apple, el proceso se realiza a través del servicio de autenticación <strong>Play ID</strong>, y tu nombre, dirección de correo electrónico e identificador de cuenta se facilitan a la aplicación. Esta información se guarda solo en tu dispositivo; tu nombre se usa como nombre de jugador. Tu correo electrónico se elimina del dispositivo al cerrar sesión.</p>
 
     <h3>c) Juego en línea</h3>
-    <p>Cuando juegas en línea, tu nombre de jugador, el personaje elegido, tus estadísticas (partidas jugadas, ganadas y empatadas), tus jugadas y los emojis que envías se transmiten a tu rival a través de los servidores de <strong>Photon</strong> (Exit Games) para el emparejamiento y la partida. Tu dirección IP se trata para establecer la conexión. Esta información se usa durante la partida y no la conservamos de forma permanente.</p>
+    <p>Cuando juegas en línea, tu nombre de jugador, el personaje elegido, tus estadísticas (partidas jugadas, ganadas y empatadas), tus jugadas y los emojis que envías se transmiten a tu rival a través de los servidores de <strong>Photon</strong> (Exit Games) para el emparejamiento y la partida. El identificador de tu cuenta anónima también se envía a tu rival para que podáis agregaros como amigos al terminar la partida. Tu dirección IP se trata para establecer la conexión. Esta información se usa durante la partida y no la conservamos de forma permanente.</p>
 
     <h3>d) Tabla de clasificación</h3>
     <p>Para mostrar la clasificación, tu nombre de jugador y tus estadísticas (puntos, partidas jugadas y ganadas) pueden guardarse en una tabla de clasificación alojada en <strong>Supabase</strong>.</p>
@@ -239,6 +267,15 @@
     <h3>f) Comprobación de conexión y hora</h3>
     <p>Para comprobar tu conexión a internet y la hora correcta para las recompensas diarias, la aplicación envía breves solicitudes a las direcciones de comprobación de conexión de Google. Google puede ver tu dirección IP durante estas solicitudes; no se envía ninguna otra información.</p>
 
+    <h3>g) Cuenta anónima y amigos</h3>
+    <p>Al abrirse, el juego crea automáticamente para ti una cuenta <strong>anónima</strong> en <strong>Google Firebase</strong>; no se pide correo, teléfono ni nombre real. Para la función de amigos se guarda en Firebase Realtime Database: el identificador de tu cuenta, tu código de jugador de 8 caracteres, nombre de jugador, personaje elegido, racha de victorias, estadísticas de partidas, insignias, versión de la aplicación, si estás en línea o en una partida, la última vez que se te vio y tu lista de amigos. Un jugador que conozca tu código o haya jugado en línea contigo puede agregarte como amigo; la relación es mutua y tus amigos pueden ver esta información. Puedes eliminar a un amigo de tu lista. Cuando invitas a un amigo a una partida, se le envían tu nombre, personaje, el código de sala y el modo de juego.</p>
+
+    <h3>h) Estadísticas de uso e informes de fallos</h3>
+    <p><strong>Google Analytics for Firebase</strong> recopila eventos como el primer inicio, sesiones, pantallas vistas, inicio y resultado de partidas, gasto de monedas, misiones, insignias, acciones de amistad y anuncios con recompensa vistos, junto con un identificador aleatorio propio de la aplicación, tu identificador de publicidad (en iOS, el IDFA solo si permites el rastreo), el modelo de dispositivo, el sistema operativo, el idioma, la versión de la aplicación y la ubicación aproximada derivada de tu dirección IP. Esta información puede compartirse con Google Ads para medir nuestras campañas publicitarias. Cuando el juego falla o se produce un error, <strong>Firebase Crashlytics</strong> nos envía el registro del error y datos del dispositivo.</p>
+
+    <h3>i) Notificaciones</h3>
+    <p>Los recordatorios del regalo diario y de la racha de victorias se crean en tu dispositivo; no se envía información a ningún servidor. Puedes desactivar las notificaciones en los ajustes de tu teléfono.</p>
+
     <h2>2. Para qué usamos la información</h2>
     <ul>
       <li>Para que el juego funcione y guardar tu progreso y configuración</li>
@@ -246,6 +283,8 @@
       <li>Para mostrar la tabla de clasificación</li>
       <li>Para mostrar anuncios y entregar las recompensas de los anuncios con recompensa (monedas, pistas)</li>
       <li>Para detectar errores y mejorar el juego</li>
+      <li>Para que puedas agregar amigos e invitarlos a partidas</li>
+      <li>Para medir los resultados de nuestras campañas publicitarias</li>
     </ul>
     <p>Bases legales: la prestación del servicio (ejecución de un contrato), nuestro interés legítimo (el funcionamiento y la seguridad del juego) y tu consentimiento cuando sea necesario (p. ej., el permiso de rastreo en iOS). No vendemos tu información personal.</p>
 
@@ -258,6 +297,7 @@
         <tr><td>Supabase</td><td>Tabla de clasificación</td><td><a href="https://supabase.com/privacy">supabase.com/privacy</a></td></tr>
         <tr><td>Play ID, Google, Apple</td><td>Inicio de sesión opcional</td><td><a href="https://policies.google.com/privacy">Google</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></td></tr>
         <tr><td>Google</td><td>Comprobación de conexión y hora</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+        <tr><td>Google Firebase (Authentication, Realtime Database, Analytics, Crashlytics), Google Ads</td><td>Cuenta anónima, amigos, estadísticas de uso, informes de fallos, medición de anuncios</td><td><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td></tr>
       </tbody>
     </table>
     <p>Fuera de estos casos, tu información solo se comparte con las autoridades cuando la ley lo exige. Los servidores de estos proveedores pueden estar fuera de tu país (p. ej., en la UE y en EE. UU.), en cuyo caso tus datos se transfieren internacionalmente.</p>
@@ -275,6 +315,8 @@
       <li>Datos de partidas en línea: mientras dura la partida.</li>
       <li>Tabla de clasificación: hasta que solicites su eliminación.</li>
       <li>Datos recopilados por los socios publicitarios: durante el plazo indicado en sus políticas.</li>
+      <li>Cuenta anónima, ficha y lista de amigos: hasta que solicites su eliminación; las invitaciones se borran al poco tiempo.</li>
+      <li>Google Analytics for Firebase: datos a nivel de usuario hasta 14 meses; registros de fallos de Crashlytics, 90 días.</li>
     </ul>
 
     <h2>6. Seguridad</h2>
@@ -287,7 +329,7 @@
     <p>Según dónde vivas (incluido el RGPD en el Espacio Económico Europeo y otras leyes de protección de datos aplicables), puedes tener derecho a saber si tratamos tus datos, a acceder a ellos, rectificarlos o suprimirlos, a oponerte a su tratamiento y a retirar tu consentimiento. Envía tus solicitudes a <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a>; responderemos en un plazo máximo de 30 días. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país.</p>
 
     <h2>9. Eliminar tus datos</h2>
-    <p>Como la mayor parte de la información se guarda solo en tu dispositivo, al desinstalar la aplicación se elimina. Si quieres que se borre tu registro de la tabla de clasificación, escríbenos indicando tu nombre de jugador.</p>
+    <p>Desinstalar la aplicación elimina los datos de tu dispositivo, pero no tu cuenta anónima de Firebase, tu ficha de amigos ni tu registro en la clasificación. Para eliminarlos, escribe a <a href="mailto:kaan@kaankara.com.tr">kaan@kaankara.com.tr</a> indicando tu nombre y tu código de jugador.</p>
 
     <h2>10. Cambios</h2>
     <p>Esta política puede actualizarse. La versión vigente se publica siempre en esta página y se cambia la fecha de "Última actualización" que aparece arriba.</p>
