@@ -343,6 +343,7 @@
       return false;
     }
     if (v === "galeri") { viewer.show("photos"); return true; }
+    if (v === "oynatici" && !$("#vidFrame").src.includes("youtube")) { open("videolar"); return true; }
     if (wins.has(v)) { open(v); return true; }
     return false;
   }
@@ -526,16 +527,18 @@
     }
   }
 
-  // Videolarım: seçilen videoyu üstteki oynatıcıda aç
+  // Videolarım: seçilen videoyu oynatıcı penceresinde aç (close() pencereyi kapatınca videoyu durdurur)
   function playVideo(el) {
     const frame = $("#vidFrame");
-    const src = "https://www.youtube-nocookie.com/embed/" + el.dataset.yt;
-    frame.dataset.src = src;
-    frame.src = src + "?autoplay=1";
+    frame.dataset.src = "https://www.youtube-nocookie.com/embed/" + el.dataset.yt + "?autoplay=1";
+    frame.src = frame.dataset.src;
+    $("#t-oynatici").textContent = $("strong", el).textContent;
+    open("oynatici");
+    syncTasks();
   }
 
   function select(el) {
-    const scope = el.closest(".desk-icons, .vid-files, .files");
+    const scope = el.closest(".desk-icons, .files");
     $$(".sel", scope).forEach((x) => x.classList.remove("sel"));
     el.classList.add("sel");
     if (el.dataset.key) showGame(el.dataset.key);
@@ -550,7 +553,7 @@
       if (e.detail === 0 || lastPointer !== "mouse") follow(item);
       return;
     }
-    const btn = e.target.closest("[data-open], [data-web], [data-shots]");
+    const btn = e.target.closest("[data-open], [data-web], [data-shots], [data-yt]");
     if (btn) {
       e.preventDefault();
       follow(btn);
