@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title data-i18n="title.komp">Komparsita · Kart Tahmin Oyunu · Frozen Duck Games</title>
   <meta name="description" content="Komparsita: kartlar, hafıza, strateji. Açılacak kartı tahmin et, çarpanlarını kullan; bota karşı ya da online 1v1 düelloda rakibini puanda geç.">
-  <meta name="theme-color" content="#0a3fb0">
+  <meta name="theme-color" content="#071b21">
   <meta property="og:title" content="Komparsita · Kart Tahmin Oyunu">
   <meta property="og:image" content="https://kaankara.com.tr/oyunlar/komparsita/ekran-goruntuleri/ana-menu.jpg">
   <link rel="icon" href="../../Assets/Kaan_ghibli.jpeg">
   <link rel="stylesheet" href="../../sayfa.css?v=2">
+  <link rel="stylesheet" href="komparsita.css?v=1">
   <script>(function(){try{var p=window.parent;if(p!==window&&p.document.getElementById("windows"))document.documentElement.classList.add("in-frame")}catch(e){}})()</script>
   <script src="../../masaustu-ikonlar.js?v=2"></script>
 </head>
@@ -38,105 +39,81 @@
     <div class="dp-addr"><span data-i18n="page.addr">Adres</span><div class="field"><svg class="ic"><use href="#i-web"/></svg>kaankara.com.tr/oyunlar/komparsita/</div></div>
 
     <main id="icerik" class="dp-body">
-    <section class="game-hero">
-      <div class="container game-hero-grid">
+    <section class="hero">
+      <div class="hero-grid">
         <div class="intro">
           <a class="breadcrumb" href="../../index.html#/oyunlar" data-desk="oyunlar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
             <span data-i18n="game.all">Tüm oyunlar</span>
           </a>
-          <span class="badge"><span data-i18n="badge.live">Yayında</span></span>
-          <h1>Komparsita</h1>
-          <p class="tagline"><span data-i18n="komp.tagline">Kartlar, hafıza, strateji. Açılan kartları aklında tut, sıradakini tahmin et; çarpanını doğru anda oyna ve rakibini puanda geç.</span></p>
+          <h1><img src="gorseller/logo.webp" alt="Komparsita" width="720" height="312"></h1>
+          <p class="tagline" data-i18n="komp.tagline">Kartlar, hafıza, strateji. Açılan kartları aklında tut, sıradakini tahmin et; çarpanını doğru anda oyna ve rakibini puanda geç.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Komparsita" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"/></svg>
-              <span data-i18n="komp.play">Google Play'den indir</span>
-            </a>
-            <a class="btn btn-primary" href="https://apps.apple.com/us/app/komparsita/id6751227852" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
-              <span data-i18n="komp.appstore">App Store'dan indir</span>
-            </a>
-            <a class="btn" href="https://komparsita.com" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-              <span data-i18n="komp.site">Oyunun sitesi</span>
-            </a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Komparsita" target="_blank" rel="noopener"><span data-i18n="komp.play">Google Play'den indir</span></a>
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/komparsita/id6751227852" target="_blank" rel="noopener"><span data-i18n="komp.appstore">App Store'dan indir</span></a>
+            <a class="btn" href="https://komparsita.com" target="_blank" rel="noopener"><span data-i18n="komp.site">Oyunun sitesi</span></a>
           </div>
-          <ul class="meta-list">
+        </div>
+
+        <!-- Oynanabilir mini el: masa.js yönetir -->
+        <div class="masa" id="masa" role="group" aria-label="Mini Komparsita: bota karşı 10 kart" data-i18n-aria="kt.aria">
+          <div class="sides">
+            <div class="side" id="mYou"><img src="gorseller/oyuncu.webp" alt="" width="92" height="92"><span><span data-i18n="kt.you">Sen</span><b id="mYouPt">0</b></span></div>
+            <div class="side bot" id="mBot"><span><span>Bot</span><b id="mBotPt">0</b></span><img src="gorseller/bot.webp" alt="" width="90" height="90"></div>
+          </div>
+          <div class="table">
+            <div class="deck" id="mDeck"><img src="gorseller/kart-arka.webp" alt="" width="198" height="306"><b id="mLeft">10</b></div>
+            <div class="slot"><div class="card" id="mCard"><div class="front" id="mFront"></div><img class="back" src="gorseller/kart-arka.webp" alt=""></div><strong class="pop" id="mPop" aria-hidden="true"></strong></div>
+          </div>
+          <p class="turn" id="mTurn" role="status"></p>
+          <div class="pick" id="mPick">
+            <div class="suits">
+                <button type="button" data-s="0" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L20 12l-8 10.5L4 12z"/></svg></button>
+                <button type="button" data-s="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 6.5 3 9.5 3 14a4.3 4.3 0 0 0 7.6 2.700C10.5 19 9.8 20.7 8.5 22h7c-1.3-1.3-2-3-2.1-5.300A4.3 4.3 0 0 0 21 14c0-4.5-6-7.5-9-12z"/></svg></button>
+            </div>
+            <div class="vals">
+                <button type="button" data-v="0" aria-pressed="false">A</button>
+                <button type="button" data-v="1" aria-pressed="false">2</button>
+                <button type="button" data-v="2" aria-pressed="false">3</button>
+                <button type="button" data-v="3" aria-pressed="false">4</button>
+                <button type="button" data-v="4" aria-pressed="false">5</button>
+            </div>
+            <div class="act">
+              <button class="x3" id="mX3" type="button" aria-pressed="false">x3</button>
+              <button class="ok" id="mOk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+            </div>
+          </div>
+          <div class="panel" id="mPanel">
+            <strong id="mTitle"></strong>
+            <span id="mText"></span>
+            <button class="btn btn-primary" id="mGo" type="button"></button>
+          </div>
+        </div>
+      </div>
+      <ul class="meta-list">
             <li><small><span data-i18n="game.genre">Tür</span></small><strong><span data-i18n="komp.genre">Kart tahmin</span></strong></li>
             <li><small>Platform</small><strong><span data-i18n="komp.platform">Android · iOS</span></strong></li>
             <li><small><span data-i18n="game.engine">Motor</span></small><strong>Unity</strong></li>
             <li><small><span data-i18n="game.mode">Mod</span></small><strong><span data-i18n="komp.modes">Bot + online 1v1</span></strong></li>
           </ul>
-        </div>
-        <div class="device-wrap">
-          <div class="device phone">
-            <img src="ekran-goruntuleri/ana-menu.jpg" alt="Komparsita ana menüsü: Kartlar, hafıza, strateji">
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow"><span data-i18n="game.about">Oyun hakkında</span></span>
-            <h2 class="section-title"><span data-i18n="komp.h2">Şans değil; hafıza ve cesaret.</span></h2>
-          </div>
-          <p class="section-lead"><span data-i18n="komp.lead">Deste bitene kadar sırayla tahmin yapılır. Açılan kartları aklında tutan, kalanları daha isabetli tahmin eder. Ne kadar iddialı tahmin edersen o kadar çok puan alırsın, ama çarpanlar iki tarafı keskin bir kılıç.</span></p>
-        </div>
-        <div class="features">
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🃏</div>
-            <h3><span data-i18n="komp.f1">Çevrimdışı ve çevrimiçi</span></h3>
-            <p><span data-i18n="komp.f1p">Bota karşı 13, 26 ya da 52 kartlık çevrimdışı maçlar ve gerçek oyunculara karşı çevrimiçi 1v1. Hızlı bir el ya da uzun bir strateji maçı.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🔥</div>
-            <h3><span data-i18n="komp.f2">Çarpanlar ve joker</span></h3>
-            <p><span data-i18n="komp.f2p">Her oyuncunun sınırlı çarpan hakkı var. Doğru tahminde puanı katlar, yanlışta ceza yazar.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🌐</div>
-            <h3><span data-i18n="komp.f3">Çevrimiçi düello</span></h3>
-            <p><span data-i18n="komp.f3p">Bota karşı ısın, sonra dünyanın dört bir yanındaki rakiplere 1v1 meydan oku.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🤝</div>
-            <h3><span data-i18n="komp.f4">Arkadaşlar</span></h3>
-            <p><span data-i18n="komp.f4p">Arkadaş listesi, kimin çevrimiçi ya da maçta olduğu, davet ya da oda koduyla arkadaşınla maç.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">📅</div>
-            <h3><span data-i18n="komp.f5">Günlük görevler</span></h3>
-            <p><span data-i18n="komp.f5p">Her gün yenilenen üç görev ve günlük hediye; bitirdikçe altın kazan.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🎨</div>
-            <h3><span data-i18n="komp.f6">Mağaza</span></h3>
-            <p><span data-i18n="komp.f6p">Yılbaşı, Zencefilli Kurabiye, Retro gibi kart temaları, yeni karakterler ve emojiler.</span></p>
-          </div>
-        </div>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="komp.h2">Şans değil; hafıza ve cesaret.</h2>
+        <p class="section-lead" data-i18n="komp.lead">Deste bitene kadar sırayla tahmin yapılır. Açılan kartları aklında tutan, kalanları daha isabetli tahmin eder. Ne kadar iddialı tahmin edersen o kadar çok puan alırsın, ama çarpanlar iki tarafı keskin bir kılıç.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="container two-col">
+      <div class="rules">
         <div>
-          <div>
-            <span class="eyebrow"><span data-i18n="komp.how">Nasıl oynanır?</span></span>
-            <h2 class="section-title" style="margin-bottom:28px"><span data-i18n="komp.steps">Dört adımda bir tur</span></h2>
-          </div>
-          <ol class="steps">
-            <li><span data-i18n="komp.s1">Sırası gelen oyuncu <strong>kart türünü</strong> seçer.</span></li>
-            <li><span data-i18n="komp.s2">Ardından <strong>kart değerini</strong> (A, 2, 3 … K) seçer.</span></li>
-            <li><span data-i18n="komp.s3">İsterse puanını katlamak için bir <strong>çarpan</strong> kullanır. Kullanılan çarpan geri alınamaz.</span></li>
-            <li><span data-i18n="komp.s4"><strong>Onay</strong> butonuna basar, kart açılır ve puan yazılır. Deste bittiğinde en yüksek puanlı oyuncu kazanır.</span></li>
+          <h3 data-i18n="komp.steps">Dört adımda bir tur</h3>
+          <ol class="turns">
+          <li><span data-i18n="komp.s1">Sırası gelen oyuncu <strong>kart türünü</strong> seçer.</span></li>
+          <li><span data-i18n="komp.s2">Ardından <strong>kart değerini</strong> (A, 2, 3 … K) seçer.</span></li>
+          <li><span data-i18n="komp.s3">İsterse puanını katlamak için bir <strong>çarpan</strong> kullanır. Kullanılan çarpan geri alınamaz.</span></li>
+          <li><span data-i18n="komp.s4"><strong>Onay</strong> butonuna basar, kart açılır ve puan yazılır. Deste bittiğinde en yüksek puanlı oyuncu kazanır.</span></li>
           </ol>
         </div>
-        <div>
-          <table class="score-table">
+        <table class="score-table">
             <thead><tr><th><span data-i18n="komp.th1">Tahmin</span></th><th style="text-align:right"><span data-i18n="komp.th2">Puan</span></th></tr></thead>
             <tbody>
               <tr><td><span data-i18n="komp.r1">Tam doğru (tür + değer)</span><span class="score-bar pts-hi"><i style="--w:100%"></i></span></td><td class="pts-hi">+120</td></tr>
@@ -148,19 +125,48 @@
               <tr><td><span data-i18n="komp.r7">Çarpanla yanlış tahmin <small style="color:var(--muted)">(ör. x3)</small></span></td><td class="pts-neg">−30</td></tr>
             </tbody>
           </table>
-        </div>
       </div>
     </section>
 
-    <section class="section" id="ekran-goruntuleri">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow"><span data-i18n="nav.gallery">Galeri</span></span>
-            <h2 class="section-title"><span data-i18n="game.shots">Ekran görüntüleri</span></h2>
-          </div>
-          <p class="section-lead"><span data-i18n="game.tap">Büyütmek için bir görsele dokun.</span></p>
+    <section class="section">
+      <h2 class="section-title" data-i18n="kt.modes">Nasıl oynamak istersin?</h2>
+      <div class="modes">
+        <div class="mode off">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#8f1019" stroke="currentColor" stroke-width="2.5"><rect x="12" y="13" width="28" height="40" rx="4" transform="rotate(-20 26 33)"/><rect x="17" y="12" width="28" height="40" rx="4" transform="rotate(-8 31 32)"/><rect x="23" y="12" width="28" height="40" rx="4" transform="rotate(5 37 32)"/></g><path d="M29 38l-2-11 6 4 5-7 4 8 6-3-3 11z" fill="currentColor"/></svg>
+          <div><h3 data-i18n="kt.off">Çevrimdışı</h3>
+          <p data-i18n="kt.offp">Bota karşı 13, 26 ya da 52 kartlık maçlar. Hızlı bir el ya da uzun bir strateji maçı.</p></div>
         </div>
+        <div class="mode on">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c8 7 10 14 10 22s-2 15-10 22c-8-7-10-14-10-22s2-15 10-22zM14 20c10 5 26 5 36 0M14 44c10-5 26-5 36 0"/></g></svg>
+          <div><h3 data-i18n="komp.f3">Çevrimiçi düello</h3>
+          <p data-i18n="komp.f3p">Bota karşı ısın, sonra dünyanın dört bir yanındaki rakiplere 1v1 meydan oku.</p></div>
+        </div>
+      </div>
+      <dl class="more">
+        <div><dt data-i18n="komp.f2">Çarpanlar ve joker</dt><dd data-i18n="komp.f2p">Her oyuncunun sınırlı çarpan hakkı var. Doğru tahminde puanı katlar, yanlışta ceza yazar.</dd></div>
+        <div><dt data-i18n="komp.f4">Arkadaşlar</dt><dd data-i18n="komp.f4p">Arkadaş listesi, kimin çevrimiçi ya da maçta olduğu, davet ya da oda koduyla arkadaşınla maç.</dd></div>
+        <div><dt data-i18n="komp.f5">Günlük görevler</dt><dd data-i18n="komp.f5p">Her gün yenilenen üç görev ve günlük hediye; bitirdikçe altın kazan.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="komp.f6">Mağaza</h2>
+        <p class="section-lead" data-i18n="komp.f6p">Yılbaşı, Zencefilli Kurabiye, Retro gibi kart temaları, yeni karakterler ve emojiler.</p>
+      </div>
+      <ul class="themes">
+        <li><img src="gorseller/tema-yilbasi.webp" alt="" width="292" height="208" loading="lazy"><strong data-i18n="kt.t1">Yılbaşı</strong></li>
+        <li><img src="gorseller/tema-zencefil.webp" alt="" width="292" height="208" loading="lazy"><strong data-i18n="kt.t2">Zencefilli Kurabiye</strong></li>
+        <li><img src="gorseller/tema-klasik.webp" alt="" width="292" height="208" loading="lazy"><strong data-i18n="kt.t3">Klasik</strong></li>
+        <li><img src="gorseller/tema-retro.webp" alt="" width="292" height="208" loading="lazy"><strong data-i18n="kt.t4">Retro</strong></li>
+      </ul>
+    </section>
+
+    <section class="section" id="ekran-goruntuleri">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="game.shots">Ekran görüntüleri</h2>
+        <p class="section-lead" data-i18n="game.tap">Büyütmek için bir görsele dokun.</p>
+      </div>
         <div class="shots portrait">
           <a class="shot" href="ekran-goruntuleri/ana-menu.jpg" data-gallery="komparsita">
             <img src="ekran-goruntuleri/ana-menu.jpg" alt="Ana menü: Oyna, Mağaza, hediye, görevler ve arkadaşlar" loading="lazy"><span class="cap"><span data-i18n="game.mainmenu">Ana menü</span></span>
@@ -181,32 +187,29 @@
             <img src="ekran-goruntuleri/magaza.jpg" alt="Mağaza: kart temaları" loading="lazy"><span class="cap"><span data-i18n="komp.c6">Mağaza</span></span>
           </a>
         </div>
-      </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2><span data-i18n="komp.cta">Komparsita Google Play ve App Store'da yayında!</span></h2>
-            <p><span data-i18n="komp.ctap">Ücretsiz indir, bota karşı ısın ya da çevrimiçi 1v1 düelloya gir. Android'de de iPhone ve iPad'de de oynayabilirsin.</span></p>
-          </div>
-          <div class="btn-row">
+    <section class="section cta">
+      <img class="adam" src="gorseller/adam.webp" alt="" width="186" height="610" loading="lazy">
+      <div>
+        <h2 data-i18n="komp.cta">Komparsita Google Play ve App Store'da yayında!</h2>
+        <p data-i18n="komp.ctap">Ücretsiz indir, bota karşı ısın ya da çevrimiçi 1v1 düelloya gir. Android'de de iPhone ve iPad'de de oynayabilirsin.</p>
+        <div class="btn-row">
             <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Komparsita" target="_blank" rel="noopener"><span data-i18n="komp.play">Google Play'den indir</span></a>
             <a class="btn btn-primary" href="https://apps.apple.com/us/app/komparsita/id6751227852" target="_blank" rel="noopener"><span data-i18n="komp.appstore">App Store'dan indir</span></a>
-            <a class="btn" href="https://komparsita.com" target="_blank" rel="noopener">komparsita.com</a>
-            <a class="btn" href="../../privacyPolicyKomparsita.html"><span data-i18n="komp.privacy">Gizlilik politikası</span></a>
-          </div>
         </div>
       </div>
+      <img class="kadin" src="gorseller/kadin.webp" alt="" width="200" height="560" loading="lazy">
     </section>
 
-    <section class="section">
-      <div class="container game-nav">
-        <a href="../brrr/"><small><span data-i18n="game.prev">← Önceki oyun</span></small><strong>Brrr!</strong></a>
-        <a href="../mindfield/"><small><span data-i18n="game.next">Sonraki oyun →</span></small><strong>Mindfield</strong></a>
-      </div>
-    </section>
+    <nav class="section ends">
+      <a href="../brrr/"><small><span data-i18n="game.prev">← Önceki oyun</span></small><strong>Brrr!</strong></a>
+      <a href="../mindfield/"><small><span data-i18n="game.next">Sonraki oyun →</span></small><strong lang="en">Mindfield</strong></a>
+    </nav>
+    <p class="legal">
+      <a href="https://komparsita.com" target="_blank" rel="noopener">komparsita.com</a>
+      <a href="../../privacyPolicyKomparsita.html"><span data-i18n="komp.privacy">Gizlilik politikası</span></a>
+    </p>
     </main>
 
     <footer class="dp-status">
@@ -217,5 +220,6 @@
 
   <script src="../../i18n.js?v=24"></script>
   <script src="../../sayfa.js?v=1"></script>
+  <script src="masa.js?v=1"></script>
 </body>
 </html>
