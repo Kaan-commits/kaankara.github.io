@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title data-i18n="title.mind">Mindfield · Tuzak Kur ve Koş · Frozen Duck Games</title>
   <meta name="description" content="Mindfield (Kur ve Geç): cam köprüye gizli tuzaklar kur, rakibin haritayı yalnızca bir kez görsün. İki kişilik tuzak düellosu: online, düello modu, günün köprüsü, bota karşı ya da aynı telefonda.">
-  <meta name="theme-color" content="#0a3fb0">
+  <meta name="theme-color" content="#12163a">
   <meta property="og:title" content="Mindfield · Tuzak Kur ve Koş">
   <meta property="og:image" content="https://kaankara.com.tr/oyunlar/mindfield/ekran-goruntuleri/kos.jpg">
   <link rel="icon" href="../../Assets/Kaan_ghibli.jpeg">
   <link rel="stylesheet" href="../../sayfa.css?v=2">
+  <link rel="stylesheet" href="mindfield.css?v=1">
   <script>(function(){try{var p=window.parent;if(p!==window&&p.document.getElementById("windows"))document.documentElement.classList.add("in-frame")}catch(e){}})()</script>
   <script src="../../masaustu-ikonlar.js?v=2"></script>
 </head>
@@ -38,160 +39,185 @@
     <div class="dp-addr"><span data-i18n="page.addr">Adres</span><div class="field"><svg class="ic"><use href="#i-web"/></svg>kaankara.com.tr/oyunlar/mindfield/</div></div>
 
     <main id="icerik" class="dp-body">
-    <section class="game-hero">
-      <div class="container game-hero-grid">
+    <section class="hero">
+      <div class="hero-grid">
         <div class="intro">
           <a class="breadcrumb" href="../../index.html#/oyunlar" data-desk="oyunlar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
             <span data-i18n="game.all">Tüm oyunlar</span>
           </a>
-          <span class="badge"><span data-i18n="badge.live">Yayında</span></span>
           <h1>Mindfield</h1>
-          <p class="tagline"><span data-i18n="mind.tagline">Cam köprüye gizli tuzaklar kur, rakibin haritayı yalnızca bir kez görsün. Sonra sıra sende: ezberle ve koş.</span></p>
+          <p class="tagline" data-i18n="mind.tagline">Cam köprüye gizli tuzaklar kur, rakibin haritayı yalnızca bir kez görsün. Sonra sıra sende: ezberle ve koş.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Mindfield" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"/></svg>
-              <span data-i18n="komp.play">Google Play'den indir</span>
-            </a>
-            <a class="btn btn-primary" href="https://apps.apple.com/tr/app/mindfield-kur-ve-ge%C3%A7/id6821066478?l=tr" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
-              <span data-i18n="komp.appstore">App Store'dan indir</span>
-            </a>
-            <a class="btn" href="#ekran-goruntuleri"><span data-i18n="game.shots">Ekran görüntüleri</span></a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Mindfield" target="_blank" rel="noopener"><span data-i18n="komp.play">Google Play'den indir</span></a>
+            <a class="btn btn-primary" href="https://apps.apple.com/tr/app/mindfield-kur-ve-ge%C3%A7/id6821066478?l=tr" target="_blank" rel="noopener"><span data-i18n="komp.appstore">App Store'dan indir</span></a>
           </div>
-          <ul class="meta-list">
+        </div>
+
+        <!-- Oynanabilir köprü: kopru.js kurar -->
+        <div class="kopru" id="kopru" role="group" tabindex="-1" aria-label="Mini Mindfield: cam köprü" data-i18n-aria="mk.aria">
+          <div class="hud"><div class="bar"><i id="kBar"></i></div><span id="kRow"></span></div>
+          <div class="scene"><div class="plane" id="kPlane"></div></div>
+          <div class="layer" id="kLayer" aria-hidden="true"></div>
+          <p class="bubble" id="kBubble" role="status" hidden></p>
+          <button class="peek" id="kPeek" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></svg><span data-i18n="mk.eye">Göz</span><b>1</b></button>
+          <div class="panel" id="kPanel">
+            <div><strong id="kTitle"></strong><span id="kText"></span></div>
+            <button class="btn btn-primary" id="kGo" type="button"></button>
+          </div>
+        </div>
+      </div>
+      <ul class="meta-list">
             <li><small><span data-i18n="game.genre">Tür</span></small><strong><span data-i18n="mind.genre">Strateji · Hafıza</span></strong></li>
             <li><small>Platform</small><strong><span data-i18n="mind.platform">Android · iOS</span></strong></li>
             <li><small><span data-i18n="game.engine">Motor</span></small><strong>Unity</strong></li>
             <li><small><span data-i18n="game.mode">Mod</span></small><strong><span data-i18n="mind.modes">Online · bot · tek telefon</span></strong></li>
             <li><small><span data-i18n="game.lang">Dil</span></small><strong><span data-i18n="mind.langs">8 dil</span></strong></li>
           </ul>
-        </div>
-        <div class="device-wrap">
-          <div class="device phone">
-            <img src="ekran-goruntuleri/kos.jpg" alt="Tuzakları ezberle, karşıya geç: koşucu cam köprüde">
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow"><span data-i18n="game.about">Oyun hakkında</span></span>
-            <h2 class="section-title"><span data-i18n="mind.h2">Ezberle, koş, düşme.</span></h2>
-          </div>
-          <p class="section-lead"><span data-i18n="mind.lead">Türkçe adıyla Kur ve Geç, iki kişilik bir tuzak düellosu. Klasik modda biri tuzak kurar, diğeri koşar; roller her turda değişir. Düello modunda ikiniz de rakibin köprüsüne tuzak kurar, sonra aynı anda koşarsınız.</span></p>
-        </div>
-        <div class="features">
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🪤</div>
-            <h3><span data-i18n="mind.f1">Gizli tuzaklar</span></h3>
-            <p><span data-i18n="mind.f1p">On farklı tuzak: kırık cam, bomba, buz, sakız, ayna, sis, fan ve daha fazlası. 20 puanlık bütçeni akıllıca harca, ama köprüde en az bir geçilebilir yol açık kalmalı.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🧠</div>
-            <h3><span data-i18n="mind.f2">Tek bakış</span></h3>
-            <p><span data-i18n="mind.f2p">Kamera köprünün sonundan sana doğru gelir ve haritayı birkaç saniye gösterir. Sonrası tamamen hafızana kalmış.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">👁️</div>
-            <h3><span data-i18n="mind.f3">Yetenekler</span></h3>
-            <p><span data-i18n="mind.f3p">Koşuda birer kez: Göz tuzakları bir anlığına gösterir, Radar önündeki 3 sırayı açar, Geri Al ilk düşüşünde seni kurtarır. Çapraz joker de bir kez çapraz atlatır.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🌐</div>
-            <h3><span data-i18n="mind.f4">Online oyna</span></h3>
-            <p><span data-i18n="mind.f4p">Oda kur ya da listeden birine katıl; arkadaş kodunla arkadaş ekle, davet gönder. Maçta hızlı sohbet ve emojiler var; profilin ve maç geçmişin saklanır.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">⚔️</div>
-            <h3><span data-i18n="mind.f7">Düello modu</span></h3>
-            <p><span data-i18n="mind.f7p">İkiniz aynı anda birbirinizin köprüsüne tuzak kurar, sonra aynı anda koşarsınız. Köprüden topladığın Sis, Yavaşlatma ve Cam kırma eşyalarıyla rakibini engelle.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">📅</div>
-            <h3><span data-i18n="mind.f8">Günün köprüsü</span></h3>
-            <p><span data-i18n="mind.f8p">Her gün herkes için aynı, normalden çok daha tuzaklı yeni bir köprü. Haritayı 6 saniye görürsün, geçmek için 30 saniyen var. Bitirene altın.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🤖</div>
-            <h3><span data-i18n="mind.f9">Bota karşı</span></h3>
-            <p><span data-i18n="mind.f9p">Bot hem tuzak kurar hem koşar. Tek başına pratik yapmak için ideal; bot maçları online maçlardan daha az altın verir.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">📱</div>
-            <h3><span data-i18n="mind.f5">Tek telefonda</span></h3>
-            <p><span data-i18n="mind.f5p">Telefonu sırayla elden ele verin. Tur sayısını ve harita önizleme süresini siz seçin.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🎩</div>
-            <h3>Market</h3>
-            <p><span data-i18n="mind.f6p">Renk, şapka, avatar, çerçeve, emoji ve köprü temaları; her gün yeni indirimler ve bedava sürpriz kutu.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🏔️</div>
-            <h3><span data-i18n="mind.f10">Dört harita</span></h3>
-            <p><span data-i18n="mind.f10p">Normal köprünün yanında çığlı Dağ, lavın yükseldiği Volkan ve rüzgârlı Kanyon; online odada harita oylaması da var.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🕹️</div>
-            <h3><span data-i18n="mind.f11">Üç kontrol şekli</span></h3>
-            <p><span data-i18n="mind.f11p">Ok tuşları, kaydırma ya da doğrudan cama dokunma; ayarlardan ya da duraklatma panelinden seç.</span></p>
-          </div>
-          <div class="feature">
-            <div class="ico" aria-hidden="true">🏅</div>
-            <h3><span data-i18n="mind.f12">Görevler ve rozetler</span></h3>
-            <p><span data-i18n="mind.f12p">Her gün üç görev, bronzdan altına rozetler ve gitgide zorlaşan beş bot seviyesi.</span></p>
-          </div>
-        </div>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="mind.h2">Ezberle, koş, düşme.</h2>
+        <p class="section-lead" data-i18n="mind.lead">Türkçe adıyla Kur ve Geç, iki kişilik bir tuzak düellosu. Klasik modda biri tuzak kurar, diğeri koşar; roller her turda değişir. Düello modunda ikiniz de rakibin köprüsüne tuzak kurar, sonra aynı anda koşarsınız.</p>
       </div>
+      <ol class="turn">
+            <li data-i18n="mind.s1"><strong>Tuzakçı</strong>, 20 puanlık bütçesiyle 16 sıralık cam köprüye gizli tuzaklar kurar.</li>
+            <li data-i18n="mind.s2"><strong>Koşucu</strong> haritayı yalnızca bir kez görür. Sonra yol bomboş görünür.</li>
+            <li data-i18n="mind.s3">Koşucu ne kadar ilerlerse o kadar puan alır, kalan puanlar tuzakçının olur.</li>
+            <li data-i18n="mind.s4">Roller her tur değişir. Toplamda <strong>en çok puanı</strong> alan kazanır.</li>
+      </ol>
     </section>
 
     <section class="section">
-      <div class="container two-col">
-        <div>
-          <div>
-            <span class="eyebrow"><span data-i18n="komp.how">Nasıl oynanır?</span></span>
-            <h2 class="section-title" style="margin-bottom:28px"><span data-i18n="komp.steps">Dört adımda bir tur</span></h2>
-          </div>
-          <ol class="steps">
-            <li><span data-i18n="mind.s1"><strong>Tuzakçı</strong>, 20 puanlık bütçesiyle 16 sıralık cam köprüye gizli tuzaklar kurar.</span></li>
-            <li><span data-i18n="mind.s2"><strong>Koşucu</strong> haritayı yalnızca bir kez görür. Sonra yol bomboş görünür.</span></li>
-            <li><span data-i18n="mind.s3">Koşucu ne kadar ilerlerse o kadar puan alır, kalan puanlar tuzakçının olur.</span></li>
-            <li><span data-i18n="mind.s4">Roller her tur değişir. Toplamda <strong>en çok puanı</strong> alan kazanır.</span></li>
-          </ol>
-        </div>
-        <div>
-          <table class="score-table trap-table">
-            <thead><tr><th><span data-i18n="mind.th1">Tuzak</span></th><th style="text-align:right"><span data-i18n="mind.th2">Puan</span></th></tr></thead>
-            <tbody>
-              <tr><td><i class="dot" style="background:#ff3d5a"></i><strong><span data-i18n="mind.t1">Kırık cam</span></strong><small><span data-i18n="mind.t1p">Basan düşer, koşu biter.</span></small></td><td>3</td></tr>
-              <tr><td><i class="dot" style="background:#ffad33"></i><strong><span data-i18n="mind.t2">Bomba</span></strong><small><span data-i18n="mind.t2p">Koşucuyu 3 sıra geri fırlatır, patladığı cam da kırılır.</span></small></td><td>2</td></tr>
-              <tr><td><i class="dot" style="background:#7ee0ff"></i><strong><span data-i18n="mind.t8">Ayna</span></strong><small><span data-i18n="mind.t8p">5 saniye boyunca sağ ve sol ters çalışır.</span></small></td><td>2</td></tr>
-              <tr><td><i class="dot" style="background:#ff7ab8"></i><strong><span data-i18n="mind.t9">Domino cam</span></strong><small><span data-i18n="mind.t9p">Koşucuyu taşır ama sağındaki ve solundaki camlar kırılır.</span></small></td><td>2</td></tr>
-              <tr><td><i class="dot" style="background:#48e0a0"></i><strong>Fan</strong><small><span data-i18n="mind.t10p">Köprünün kenarına konur. O sıradaki yakın ve orta cama basanı bir cam öteye iter.</span></small></td><td>2</td></tr>
-              <tr><td><i class="dot" style="background:#3fb6ff"></i><strong><span data-i18n="mind.t3">Buz</span></strong><small><span data-i18n="mind.t3p">Koşucuyu 2 sıra ileri kaydırır. Nereye düşeceğine dikkat.</span></small></td><td>1</td></tr>
-              <tr><td><i class="dot" style="background:#b98cff"></i><strong><span data-i18n="mind.t4">Sahte cam</span></strong><small><span data-i18n="mind.t4p">Önizlemede kırık cam gibi görünür ama zararsızdır.</span></small></td><td>1</td></tr>
-              <tr><td><i class="dot" style="background:#c9b38a"></i><strong><span data-i18n="mind.t5">Çatlak cam</span></strong><small><span data-i18n="mind.t5p">Bir kez taşır. Koşucu üstünden ayrılınca kırılır, geri dönen düşer.</span></small></td><td>1</td></tr>
-              <tr><td><i class="dot" style="background:#ff9ad5"></i><strong><span data-i18n="mind.t6">Sakız</span></strong><small><span data-i18n="mind.t6p">Koşucuyu 2 saniye yapıştırır. Süre akmaya devam eder.</span></small></td><td>1</td></tr>
-              <tr><td><i class="dot" style="background:#9aa3b8"></i><strong><span data-i18n="mind.t7">Sis</span></strong><small><span data-i18n="mind.t7p">Basanın ekranını 3 saniye sisle kaplar.</span></small></td><td>1</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <h2 class="section-title" data-i18n="mk.modes">Nasıl oynamak istersin?</h2>
+      <ul class="modes">
+          <li class="mode online">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></g></svg></span>
+            <div><h3 data-i18n="mind.f4">Online oyna</h3>
+            <p data-i18n="mind.f4p">Oda kur ya da listeden birine katıl; arkadaş kodunla arkadaş ekle, davet gönder. Maçta hızlı sohbet ve emojiler var; profilin ve maç geçmişin saklanır.</p></div>
+          </li>
+          <li class="mode duel">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M20 4L8 16M5 14l5 5M19 14l-5 5M7 17l-3 3M17 17l3 3"/></g></svg></span>
+            <div><h3 data-i18n="mind.f7">Düello modu</h3>
+            <p data-i18n="mind.f7p">İkiniz aynı anda birbirinizin köprüsüne tuzak kurar, sonra aynı anda koşarsınız. Köprüden topladığın Sis, Yavaşlatma ve Cam kırma eşyalarıyla rakibini engelle.</p></div>
+          </li>
+          <li class="mode daily">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M12 13v4M10 15h4"/></g></svg></span>
+            <div><h3 data-i18n="mind.f8">Günün köprüsü</h3>
+            <p data-i18n="mind.f8p">Her gün herkes için aynı, normalden çok daha tuzaklı yeni bir köprü. Haritayı 6 saniye görürsün, geçmek için 30 saniyen var. Bitirene altın.</p></div>
+          </li>
+          <li class="mode bot">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 12.500v1M15 12.500v1M9.5 16h5"/></g></svg></span>
+            <div><h3 data-i18n="mind.f9">Bota karşı</h3>
+            <p data-i18n="mind.f9p">Bot hem tuzak kurar hem koşar. Tek başına pratik yapmak için ideal; bot maçları online maçlardan daha az altın verir.</p></div>
+          </li>
+          <li class="mode phone">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></g></svg></span>
+            <div><h3 data-i18n="mind.f5">Tek telefonda</h3>
+            <p data-i18n="mind.f5p">Telefonu sırayla elden ele verin. Tur sayısını ve harita önizleme süresini siz seçin.</p></div>
+          </li>
+      </ul>
+    </section>
+
+    <section class="section traps-band">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="mind.f1">Gizli tuzaklar</h2>
+        <p class="section-lead" data-i18n="mind.f1p">On farklı tuzak: kırık cam, bomba, buz, sakız, ayna, sis, fan ve daha fazlası. 20 puanlık bütçeni akıllıca harca, ama köprüde en az bir geçilebilir yol açık kalmalı.</p>
       </div>
+      <ul class="traps">
+          <li class="trap" style="--t:#ff3d5a">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12L5 4M12 12l8-6M12 12l-8 5M12 12l3 9M12 12l9 4M8.5 8l5-3M7.5 14.500l5.5 2.5"/></g></svg></span>
+            <div><h3 data-i18n="mind.t1">Kırık cam</h3>
+            <p data-i18n="mind.t1p">Basan düşer, koşu biter.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 3</b>
+          </li>
+          <li class="trap" style="--t:#f59f1c">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="14" r="6.5" fill="currentColor"/><path d="M15 9l2-2M17 7c1-2 2.5-2 3.5-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <div><h3 data-i18n="mind.t2">Bomba</h3>
+            <p data-i18n="mind.t2p">Koşucuyu 3 sıra geri fırlatır, patladığı cam da kırılır.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 2</b>
+          </li>
+          <li class="trap" style="--t:#1b9fc9">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></g></svg></span>
+            <div><h3 data-i18n="mind.t8">Ayna</h3>
+            <p data-i18n="mind.t8p">5 saniye boyunca sağ ve sol ters çalışır.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 2</b>
+          </li>
+          <li class="trap" style="--t:#e0488f">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="6" height="14" rx="1.5"/><path d="M4 7l-1 4 2 2-1 4M20 7l1 4-2 2 1 4"/></g></svg></span>
+            <div><h3 data-i18n="mind.t9">Domino cam</h3>
+            <p data-i18n="mind.t9p">Koşucuyu taşır ama sağındaki ve solundaki camlar kırılır.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 2</b>
+          </li>
+          <li class="trap" style="--t:#1faa72">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h6a2.5 2.5 0 1 1-2.5 2.5"/></g></svg></span>
+            <div><h3>Fan</h3>
+            <p data-i18n="mind.t10p">Köprünün kenarına konur. O sıradaki yakın ve orta cama basanı bir cam öteye iter.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 2</b>
+          </li>
+          <li class="trap" style="--t:#2f9df0">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9M9.5 4.500L12 7l2.5-2.500M9.5 19.500L12 17l2.5 2.5"/></g></svg></span>
+            <div><h3 data-i18n="mind.t3">Buz</h3>
+            <p data-i18n="mind.t3p">Koşucuyu 2 sıra ileri kaydırır. Nereye düşeceğine dikkat.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 1</b>
+          </li>
+          <li class="trap" style="--t:#9a6bff">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l6-6M4 20c0-3 1-5 3.5-5.500L9.5 14l1 1-.5 2.500C9 20 7 20 4 20zM9.5 14l3-3 1.5 1.5-3 3"/></g></svg></span>
+            <div><h3 data-i18n="mind.t4">Sahte cam</h3>
+            <p data-i18n="mind.t4p">Önizlemede kırık cam gibi görünür ama zararsızdır.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 1</b>
+          </li>
+          <li class="trap" style="--t:#a08443">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M13 4l-3 5 4 3-4 3 1 5"/></g></svg></span>
+            <div><h3 data-i18n="mind.t5">Çatlak cam</h3>
+            <p data-i18n="mind.t5p">Bir kez taşır. Koşucu üstünden ayrılınca kırılır, geri dönen düşer.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 1</b>
+          </li>
+          <li class="trap" style="--t:#ea5fb4">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="10" r="6.5"/><path d="M8.5 15L5 20M11 7.500c.5-.8 1.5-1.3 2.5-1.3"/></g></svg></span>
+            <div><h3 data-i18n="mind.t6">Sakız</h3>
+            <p data-i18n="mind.t6p">Koşucuyu 2 saniye yapıştırır. Süre akmaya devam eder.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 1</b>
+          </li>
+          <li class="trap" style="--t:#77809a">
+            <span class="tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h11M18 8h2M4 12h3M10 12h10M4 16h9M16 16h4"/></g></svg></span>
+            <div><h3 data-i18n="mind.t7">Sis</h3>
+            <p data-i18n="mind.t7p">Basanın ekranını 3 saniye sisle kaplar.</p></div>
+            <b class="cost"><span class="sr" data-i18n="mind.th2">Puan</span> 1</b>
+          </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="mind.f10">Dört harita</h2>
+        <p class="section-lead" data-i18n="mind.f10p">Normal köprünün yanında çığlı Dağ, lavın yükseldiği Volkan ve rüzgârlı Kanyon; online odada harita oylaması da var.</p>
+      </div>
+      <ul class="maps">
+          <li><img src="haritalar/normal.jpg" alt="" width="480" height="480" loading="lazy"><strong data-i18n="mk.m1">Normal</strong></li>
+          <li><img src="haritalar/dag.jpg" alt="" width="480" height="480" loading="lazy"><strong data-i18n="mk.m2">Dağ</strong></li>
+          <li><img src="haritalar/volkan.jpg" alt="" width="480" height="480" loading="lazy"><strong data-i18n="mk.m3">Volkan</strong></li>
+          <li><img src="haritalar/kanyon.jpg" alt="" width="480" height="480" loading="lazy"><strong data-i18n="mk.m4">Kanyon</strong></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="mk.more">Oyunda başka neler var?</h2>
+      <dl class="more">
+          <div><dt data-i18n="mind.f2">Tek bakış</dt><dd data-i18n="mind.f2p">Kamera köprünün sonundan sana doğru gelir ve haritayı birkaç saniye gösterir. Sonrası tamamen hafızana kalmış.</dd></div>
+          <div><dt data-i18n="mind.f3">Yetenekler</dt><dd data-i18n="mind.f3p">Koşuda birer kez: Göz tuzakları bir anlığına gösterir, Radar önündeki 3 sırayı açar, Geri Al ilk düşüşünde seni kurtarır. Çapraz joker de bir kez çapraz atlatır.</dd></div>
+          <div><dt data-i18n="mind.f11">Üç kontrol şekli</dt><dd data-i18n="mind.f11p">Ok tuşları, kaydırma ya da doğrudan cama dokunma; ayarlardan ya da duraklatma panelinden seç.</dd></div>
+          <div><dt data-i18n="mind.f12">Görevler ve rozetler</dt><dd data-i18n="mind.f12p">Her gün üç görev, bronzdan altına rozetler ve gitgide zorlaşan beş bot seviyesi.</dd></div>
+          <div><dt>Market</dt><dd data-i18n="mind.f6p">Renk, şapka, avatar, çerçeve, emoji ve köprü temaları; her gün yeni indirimler ve bedava sürpriz kutu.</dd></div>
+      </dl>
     </section>
 
     <section class="section" id="ekran-goruntuleri">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow"><span data-i18n="nav.gallery">Galeri</span></span>
-            <h2 class="section-title"><span data-i18n="game.shots">Ekran görüntüleri</span></h2>
-          </div>
-          <p class="section-lead"><span data-i18n="game.tap">Büyütmek için bir görsele dokun.</span></p>
-        </div>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="game.shots">Ekran görüntüleri</h2>
+        <p class="section-lead" data-i18n="game.tap">Büyütmek için bir görsele dokun.</p>
+      </div>
         <div class="shots portrait">
           <a class="shot" href="ekran-goruntuleri/kos.jpg" data-gallery="mindfield">
             <img src="ekran-goruntuleri/kos.jpg" alt="Tuzakları ezberle, karşıya geç" loading="lazy"><span class="cap"><span data-i18n="mind.c4">Koşu</span></span>
@@ -215,33 +241,28 @@
             <img src="ekran-goruntuleri/online.jpg" alt="Ana ekran: online oyna, günün köprüsü, bot, tek telefon" loading="lazy"><span class="cap"><span data-i18n="game.mainmenu">Ana menü</span></span>
           </a>
         </div>
-      </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2><span data-i18n="mind.cta">Mindfield Google Play ve App Store'da yayında!</span></h2>
-            <p><span data-i18n="mind.ctap">Ücretsiz indir, köprüne tuzaklarını kur ve bir arkadaşını davet et. Android'de de iPhone ve iPad'de de oynayabilirsin.</span></p>
-          </div>
-          <div class="btn-row">
+    <section class="section cta">
+      <div>
+        <h2 data-i18n="mind.cta">Mindfield Google Play ve App Store'da yayında!</h2>
+        <p data-i18n="mind.ctap">Ücretsiz indir, köprüne tuzaklarını kur ve bir arkadaşını davet et. Android'de de iPhone ve iPad'de de oynayabilirsin.</p>
+      </div>
+      <div class="btn-row">
             <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.FrozenDuckGames.Mindfield" target="_blank" rel="noopener"><span data-i18n="komp.play">Google Play'den indir</span></a>
             <a class="btn btn-primary" href="https://apps.apple.com/tr/app/mindfield-kur-ve-ge%C3%A7/id6821066478?l=tr" target="_blank" rel="noopener"><span data-i18n="komp.appstore">App Store'dan indir</span></a>
-            <a class="btn" href="https://www.instagram.com/byekaan/" target="_blank" rel="noopener">Instagram</a>
-            <a class="btn" href="../../privacyPolicyMindfield.html"><span data-i18n="komp.privacy">Gizlilik politikası</span></a>
-            <a class="btn" href="../../dataDeletionMindfield.html"><span data-i18n="mind.delete">Verilerimi sil</span></a>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container game-nav">
-        <a href="../komparsita/"><small><span data-i18n="game.prev">← Önceki oyun</span></small><strong>Komparsita</strong></a>
-        <a href="../togy/"><small><span data-i18n="game.next">Sonraki oyun →</span></small><strong>Togy</strong></a>
-      </div>
-    </section>
+    <nav class="section ends">
+      <a href="../komparsita/"><small><span data-i18n="game.prev">← Önceki oyun</span></small><strong>Komparsita</strong></a>
+      <a href="../togy/"><small><span data-i18n="game.next">Sonraki oyun →</span></small><strong>Togy</strong></a>
+    </nav>
+    <p class="legal">
+      <a href="https://www.instagram.com/byekaan/" target="_blank" rel="noopener">Instagram</a>
+      <a href="../../privacyPolicyMindfield.html"><span data-i18n="komp.privacy">Gizlilik politikası</span></a>
+      <a href="../../dataDeletionMindfield.html"><span data-i18n="mind.delete">Verilerimi sil</span></a>
+    </p>
     </main>
 
     <footer class="dp-status">
@@ -252,5 +273,6 @@
 
   <script src="../../i18n.js?v=24"></script>
   <script src="../../sayfa.js?v=1"></script>
+  <script src="kopru.js?v=1"></script>
 </body>
 </html>
