@@ -324,6 +324,10 @@ html.booting .boot {
 .points small { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .tees { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 6px; }
 .tees img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.duble-kart { display: flex; align-items: center; gap: 16px; width: 100%; margin: 14px 0 0; padding: 6px 16px 6px 8px; border: 1px solid var(--shade); background: #a8c3dd; color: #2b140c; font: inherit; text-align: left; cursor: pointer; }
+.duble-kart:hover { outline: 2px solid #f8b636; }
+.duble-kart img { flex: none; width: 128px; height: auto; }
+.duble-kart strong { display: block; font-size: 16px; }
 
 /* resim görüntüleyici */
 .viewer .win-body { display: flex; flex-direction: column; overflow: hidden; background: #fff; box-shadow: inset 1px 1px var(--shade); }

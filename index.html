@@ -14,7 +14,7 @@
   <link rel="icon" href="Assets/Kaan_ghibli.jpeg">
   <!-- Ördek Gezgini penceresinde bir sayfa ana sayfaya link verirse iç içe masaüstü açılmasın: üstteki masaüstü devralır -->
   <script>if(window.top!==window.self){try{if(window.top.DuckOS){window.top.DuckOS.home(location.hash);document.documentElement.style.display="none";window.stop()}}catch(e){}}</script>
-  <link rel="stylesheet" href="masaustu.css?v=11">
+  <link rel="stylesheet" href="masaustu.css?v=12">
   <script>(function(d){try{if(!sessionStorage.getItem("os-boot")&&!/^#./.test(location.hash)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("booting")}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -217,12 +217,13 @@
       </section>
 
       <!-- ===== Mağaza ===== -->
-      <section class="win" id="w-magaza" data-icon="i-shop" data-w="640" data-h="540" aria-labelledby="t-magaza" hidden>
+      <section class="win" id="w-magaza" data-icon="i-shop" data-w="640" data-h="610" aria-labelledby="t-magaza" hidden>
         <header class="title"><svg class="ic"><use href="#i-shop"/></svg><h2 id="t-magaza" data-i18n="os.t.shop">Mağaza — Togy</h2></header>
         <div class="win-body doc">
           <p class="kicker">Togy</p>
           <h2><span data-i18n="shop.title">Tişörtler <span class="grad-text">çok yakında</span> Shopier ve Dolap'ta.</span></h2>
           <p><span data-i18n="shop.text">Kendi tasarladığımız tişörtler Shopier ve Dolap'a taşınıyor. Mağaza açıldığında siparişlerini doğrudan buradan verebileceksin.</span></p>
+          <button class="duble-kart" data-web="togy/#duble"><img src="togy/hoodie/site/kare/c00.webp" width="1080" height="860" alt="" loading="lazy"><span><strong data-i18n="dbl.n">Duble</strong> <span data-i18n="shop.duble">Çift taraflı hoodie. Belinden tut, içini dışına çevir.</span></span></button>
           <div class="tees" data-set="tees">
             <button data-src="togy/tisortler/loot-lake-lifeguard.webp"><img src="togy/tisortler/loot-lake-lifeguard.webp" alt="Loot Lake Lifeguard tişörtü" loading="lazy"></button>
             <button data-src="togy/tisortler/importanter.webp"><img src="togy/tisortler/importanter.webp" alt="Importanter tişörtü" loading="lazy"></button>
@@ -385,9 +386,9 @@
     <button class="xbtn" id="restartBtn" data-i18n="os.restart">Yeniden başlat</button>
   </div>
 
-  <script src="i18n.js?v=24"></script>
+  <script src="i18n.js?v=25"></script>
   <script src="masaustu-duvar.js?v=6"></script>
-  <script src="masaustu.js?v=14"></script>
+  <script src="masaustu.js?v=15"></script>
   <script src="masaustu-slime.js?v=2"></script>
 </body>
 </html>

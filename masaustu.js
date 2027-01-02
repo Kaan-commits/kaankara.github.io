@@ -339,7 +339,7 @@
     const v = decodeURIComponent(m[1]);
     if (v.startsWith("web/")) {
       const p = v.slice(4);
-      if (/^[\w\-./]+$/.test(p) && !p.includes("..")) { web.go(p); return true; }
+      if (/^[\w\-./]+(#[\w-]+)?$/.test(p) && !p.includes("..")) { web.go(p); return true; }
       return false;
     }
     if (v === "galeri") { viewer.show("photos"); return true; }
@@ -386,7 +386,11 @@
       out.href = url;
       status.textContent = t("os.loading");
       setTitle(site ? site.name : "");
+      // Aynı sayfanın #bölümüne gidiliyorsa tarayıcı sayfayı yeniden yüklemez: biz yükleriz
+      let same = false;
+      try { same = path.includes("#") && frame.contentWindow.location.pathname === "/" + path.split("#")[0]; } catch (e) {}
       frame.src = url;
+      if (same) frame.contentWindow.location.reload();
       open("gezgin");
     };
     api.blank = () => {
