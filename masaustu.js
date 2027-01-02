@@ -357,7 +357,19 @@
     const out = $("#webOut");
     const status = $("#webStatus");
     const h2 = $("#t-gezgin");
-    const api = { path: "" };
+    const api = { path: "", site: null };
+    const host = $("#w-gezgin .statusbar span:last-child");
+
+    // Kendi sitesi olan oyunlar: pencere bu sitedeki sayfa yerine oyunun sitesini açar.
+    // Başka alan adı olduğu için içi okunamaz; adres, başlık ve dil buradan verilir.
+    const SITES = {
+      "oyunlar/komparsita/": { name: "Komparsita", url: () => "https://komparsita.com/" + (i18n.lang === "en" ? "en/" : "") },
+    };
+    const useSite = (site) => {
+      api.site = site;
+      host.textContent = site ? new URL(site.url()).host : "kaankara.com.tr";
+      $("#webBack").disabled = $("#webFwd").disabled = !!site;
+    };
 
     const label = (path) => "kaankara.com.tr/" + path.replace(/index\.html$/, "");
     const setTitle = (s) => {
@@ -366,12 +378,15 @@
     };
 
     api.go = (path) => {
+      const site = SITES[path] || null;
+      const url = site ? site.url() : path;
       api.path = path;
-      addr.textContent = label(path);
-      out.href = path;
+      useSite(site);
+      addr.textContent = site ? url.replace("https://", "") : label(path);
+      out.href = url;
       status.textContent = t("os.loading");
-      setTitle("");
-      frame.src = path;
+      setTitle(site ? site.name : "");
+      frame.src = url;
       open("gezgin");
     };
     api.blank = () => {
@@ -386,13 +401,14 @@
         if (loc.href === "about:blank") return;
         const p = loc.pathname.replace(/^\//, "") + loc.search + loc.hash;
         api.path = p;
+        useSite(null);
         addr.textContent = label(p);
         out.href = "/" + p;
         setTitle(frame.contentDocument.title.split("·")[0].trim());
         const inner = frame.contentWindow.i18n;
         if (inner && inner.lang !== i18n.lang) inner.set(i18n.lang);
       } catch (e) {
-        setTitle("");
+        setTitle(api.site ? api.site.name : "");
       }
       status.textContent = t("os.done");
       if (wins.get("gezgin").win.classList.contains("active")) setHash("gezgin");
@@ -400,8 +416,9 @@
 
     $("#webBack").addEventListener("click", () => { try { frame.contentWindow.history.back(); } catch (e) {} });
     $("#webFwd").addEventListener("click", () => { try { frame.contentWindow.history.forward(); } catch (e) {} });
-    $("#webReload").addEventListener("click", () => { try { frame.contentWindow.location.reload(); } catch (e) {} });
+    $("#webReload").addEventListener("click", () => { if (api.site) return api.go(api.path); try { frame.contentWindow.location.reload(); } catch (e) {} });
     api.retitle = () => {
+      if (api.site && api.path) return api.go(api.path); // dil değişti: sitenin o dildeki sayfası
       try { setTitle(api.path ? frame.contentDocument.title.split("·")[0].trim() : ""); } catch (e) { setTitle(""); }
     };
     return api;
