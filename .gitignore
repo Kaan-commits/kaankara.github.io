@@ -1,0 +1,5 @@
+# Hoodie'nin ham fotoğrafları ve üretim kodları yalnız bilgisayarda kalır
+togy/hoodie/*
+!togy/hoodie/site/
+togy/hoodie/site/*
+!togy/hoodie/site/kare/
