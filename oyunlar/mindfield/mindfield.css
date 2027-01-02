@@ -131,7 +131,7 @@ html.in-frame .mindfield { background: #12163a; }
 .kopru .layer > * { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
 .kopru .bomb { opacity: 0; transition: opacity .2s; }
 .kopru .bomb.show { opacity: 1; }
-.kopru .runner { transition: translate .2s cubic-bezier(.3, .7, .4, 1), width .2s; }
+.kopru .runner.hop { transition: translate .2s cubic-bezier(.3, .7, .4, 1), width .2s; }
 .kopru .runner svg { display: block; width: 100%; overflow: visible; }
 .kopru .runner.hop svg { animation: k-hop .2s; }
 .kopru .runner.fall svg { animation: k-fall .55s ease-in forwards; }
