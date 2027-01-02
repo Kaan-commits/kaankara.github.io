@@ -21,3 +21,9 @@ Değişiklik: yukarıdaki beş glif eklendi, font adı "Rock Salt TR" yapıldı.
 `fredoka-latin.woff2` ve `fredoka-latin-ext.woff2`, Google Fonts'taki **Fredoka** değişken fontunun
 (© 2016 The Fredoka Project Authors, [SIL Open Font License 1.1](https://openfontlicense.org))
 değiştirilmemiş alt kümeleridir. Mindfield sayfasında kullanılır.
+
+# Bangers
+
+`bangers-latin.woff2` ve `bangers-latin-ext.woff2`, Google Fonts'taki **Bangers** fontunun
+(© 2010 The Bangers Project Authors, [SIL Open Font License 1.1](https://openfontlicense.org))
+değiştirilmemiş alt kümeleridir. Komparsita sayfasında kullanılır.
