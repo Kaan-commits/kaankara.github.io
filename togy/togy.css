@@ -80,7 +80,7 @@ html.mark-fixed .mark { position: fixed; }
 html.entry-on .entry-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 html.entry-on .fly { display: block; position: absolute; inset: 0; pointer-events: none; }
 .fly img { position: absolute; left: 50%; top: 50%; width: 0; height: 0; max-width: none; }
-.fly img.portal { background: var(--bg); }
+.fly img.portal { background: #a8c3dd; }  /* duble.css --d-bg ile aynı */
 html.entry-on .entry-hint {
   display: block; position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%);
   display: flex; gap: 8px; color: var(--ink); opacity: var(--hint, 1); white-space: nowrap;
@@ -197,6 +197,7 @@ html.view-list .r-year { grid-column: 12; }
   .hd-cell { padding: 0 8px; }
   .hd-l .hd-cell:first-child { grid-area: 1 / 1; border-right: 0; }
   .hd .filters { grid-area: 2 / 1; padding-left: 0; border-right: 0; }
+  .hd .hd-duble { grid-area: 2 / 1; justify-self: end; border-right: 0; }
   .hd .views { grid-area: 2 / 2 / 3 / 4; justify-self: end; padding-right: 0; border-right: 0; }
   .hd [data-lang-toggle] { grid-area: 1 / 2; }
   .hd-r .hd-cell:last-child { grid-area: 1 / 3; }

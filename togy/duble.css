@@ -1,0 +1,70 @@
+/* =========================================================
+   Duble — çift taraflı hoodie (davranış: duble.js)
+   Girişin finali: mavi zemin uzaktan büyüyüp ekranı kaplar,
+   hoodie ortada durur ve belinden tutulup çevrilir.
+   ========================================================= */
+.duble {
+  --d-bg: #a8c3dd;
+  --d-ink: #2b140c;
+  --d-krem: #fff6e6;
+  position: relative; display: flex; flex-direction: column;
+  height: 100vh; height: 100svh; min-height: 560px;
+  padding: 56px var(--m) max(16px, env(safe-area-inset-bottom));
+  background: var(--d-bg); color: var(--d-ink); overflow: hidden;
+}
+/* Giriş açıkken sahnenin üstünde sabit durur; boyunu togy.js verir */
+html.entry-on .duble {
+  position: sticky; top: 0; z-index: 31; min-height: 0;
+  height: 100vh; height: 100lvh; margin-top: -100vh; margin-top: -100lvh;
+  padding-bottom: calc(16px + 100lvh - 100svh);
+  background: none; pointer-events: none; visibility: hidden;
+}
+html.entry-on .duble.yolda { visibility: visible; }
+html.entry-on .duble.geldi { background: var(--d-bg); pointer-events: auto; }
+
+.d-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.d-alan { flex: 1; min-height: 0; margin-bottom: 14px; }
+html:not(.js) .duble { display: none; }
+
+/* Farede hoodie'nin her yeri, dokunmatikte yalnız bel tutulur: kalan yerden sayfa kayar */
+.d-tut { position: absolute; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.d-bel { position: absolute; left: 24%; right: 24%; top: 68%; bottom: -6%; touch-action: none; }
+.d-tut.tutuyor { cursor: grabbing; }
+
+.d-ipucu { position: relative; margin: 0 0 20px; text-align: center; font-size: clamp(22px, 2.2vw, 32px); line-height: 1; letter-spacing: -.045em; pointer-events: none; }
+.d-serit {
+  position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap);
+  padding-top: 10px; border-top: .5px solid rgb(43 20 12 / 45%);
+}
+.d-ad { grid-column: 1 / span 4; max-width: 42ch; }
+.d-ad p { margin-top: 4px; }
+.d-hucre { display: flex; flex-direction: column; gap: 4px; }
+.d-yuz { grid-column: 5 / span 2; }
+.d-durum { grid-column: 11 / span 2; text-align: right; }
+.d-soluk { opacity: .62; }
+.d-yuz b { font-weight: 400; opacity: .5; }
+.d-yuz b.on { opacity: 1; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: .5px; }
+.d-dugme { grid-column: 7 / span 4; display: flex; gap: 8px; }
+.d-dugme button { min-height: 44px; padding: 0 20px; border-radius: 22px; background: var(--d-ink); color: var(--d-krem); font-size: 17px; white-space: nowrap; }
+.d-dugme button + button { background: none; color: var(--d-ink); box-shadow: inset 0 0 0 1px var(--d-ink); }
+.d-dugme button:disabled { opacity: .45; cursor: default; }
+.d-duyur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 1100px) {
+  .d-ad { grid-column: 1 / span 4; }
+  .d-dugme { grid-column: 7 / span 5; }
+  .d-durum { grid-column: 12; }
+}
+@media (max-width: 760px) {
+  .duble { padding-top: 76px; }
+  .d-serit { row-gap: 12px; border-top: 0; padding-top: 0; }
+  .d-dugme { grid-column: 1 / -1; grid-row: 1; justify-content: center; padding-bottom: 6px; }
+  .d-ad { grid-column: 1 / -1; max-width: none; padding-top: 10px; border-top: .5px solid rgb(43 20 12 / 45%); }
+  .d-yuz { grid-column: 1 / span 2; }
+  .d-durum { grid-column: 3 / span 2; text-align: left; }
+}
+/* Yatık telefon: alçak ekranda yazıyı değil hoodie'yi göster */
+@media (max-height: 480px) {
+  .d-ad p, .d-yuz, .d-durum { display: none; }
+  .d-ipucu { margin-bottom: 8px; }
+}

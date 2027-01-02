@@ -3,8 +3,9 @@
    - Renk filtresi, Izgara / Liste görünümü, listede önizleme
    - Togy işareti: büyük başlar, kaydırdıkça üst şeride küçülür
    - Giriş: tişörtler ekranın ortasında uzaktan gelip tek tek
-     yaklaşır; sonunda beyaz bir kare ekranı kapatır ve düz,
-     efektsiz bir mağaza ızgarası başlar
+     yaklaşır; sonunda mavi bir kare ekranı kaplar ve Duble
+     (çift taraflı hoodie, duble.js) orada durur. Sonra düz,
+     efektsiz mağaza ızgarası başlar
    - Cam mercek (yalnız girişte): görseller sabit bir WebGL tuvaline çizilir;
      ekranın üst ve alt kenarındaki şeritte kavisli bir camın
      içinden bakılıyormuş gibi bükülüp yana açılır. Ortası düz.
@@ -156,6 +157,7 @@
   const OTHER = [0, 176, 758, 1341, 2019, 3425];
   const PORTAL_AT = START + (flyTees.length - 1) * INTERVAL + 3.2;
   const STEPS = PORTAL_AT + 3;
+  const HOLD = 0.6;  // hoodie ekranda sabit kalır (ekran boyu cinsinden)
   const tangent = (k, i) => {
     if (i === 0) return 0;
     if (i === k.length - 1) return k[i] - k[i - 1];
@@ -179,13 +181,30 @@
     return stops[i] + (stops[i + 1] - stops[i]) * (v - i);
   };
   const entryOn = !reduce && !!entry;
-  let stepPx = 1;
+  let stepPx = 1, entryW = 0, entryH = innerHeight;
   if (entryOn) root.classList.add("entry-on");
   const measureEntry = () => {
     if (!entryOn) return;
-    stepPx = Math.max(360, innerHeight * 0.65);
-    entry.style.height = `${STEPS * stepPx + innerHeight}px`;
+    // Telefonda adres çubuğu açılıp kapanınca yalnız boy değişir: giriş yeniden ölçülmez, sayfa zıplamaz
+    if (!fine && entryW === innerWidth) return;
+    entryW = innerWidth;
+    entryH = innerHeight;
+    stepPx = Math.max(360, entryH * 0.65);
+    entry.style.height = `${STEPS * stepPx + entryH * (1 + HOLD)}px`;
   };
+  // #duble: hoodie'nin ekranı kapladığı yere doğrudan git (üst menü ve masaüstündeki Mağaza)
+  const goDuble = () => {
+    const d = $("#duble");
+    if (!d) return;
+    jump(entryOn ? entry.offsetTop + STEPS * stepPx + entryH * HOLD * 0.3 : d.getBoundingClientRect().top + scrollY);
+    invalidate();
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest('a[href="#duble"]')) return;
+    e.preventDefault();
+    goDuble();
+  });
+  addEventListener("hashchange", () => { if (location.hash === "#duble") goDuble(); });
   const place = (el, w, h) => {
     if (w < 0.5 || h < 0.5) { el.style.width = el.style.height = "0px"; return; }
     el.style.width = `${w}px`;
@@ -208,6 +227,10 @@
       place(el, hidden ? 0 : hs[i], hidden ? 0 : hs[i]);
     });
     place(portal, W * ps, H * ps);
+    if (window.duble) {
+      if (pos > PORTAL_AT - 3) window.duble.yukle();
+      window.duble.yaklas(ps);
+    }
     if (hintEl) hintEl.style.setProperty("--hint", clamp(1 - pos * 2).toFixed(3));
   };
 
@@ -427,8 +450,13 @@
   };
 
   const layout = () => {
+    // Hoodie ekrandayken pencere boyu değişirse (ya da telefon çevrilirse) hoodie'de kal
+    const d = entryOn && $("#duble.geldi");
+    const stay = d && d.getBoundingClientRect().top > -40;
+    const before = stepPx;
     measureMark();
     measureEntry();
+    if (stay && stepPx !== before) goDuble();
     if (glass) glass.resize();
     invalidate();
   };
@@ -440,4 +468,9 @@
   drawMark();
   drawEntry();
   requestAnimationFrame(frame);
+  if (location.hash === "#duble") {
+    history.scrollRestoration = "manual";   // yenilemede eski yere değil hoodie'ye dön
+    goDuble();
+    addEventListener("load", goDuble, { once: true });
+  }
 })();
