@@ -15,3 +15,9 @@ Orijinal fontta ş, Ş, ğ, Ğ ve İ yoktu. Bu harfler fontun kendi parçaların
 | İ | I + dotaccent | 90, 260 |
 
 Değişiklik: yukarıdaki beş glif eklendi, font adı "Rock Salt TR" yapıldı. Başka hiçbir şey değiştirilmedi.
+
+# Fredoka
+
+`fredoka-latin.woff2` ve `fredoka-latin-ext.woff2`, Google Fonts'taki **Fredoka** değişken fontunun
+(© 2016 The Fredoka Project Authors, [SIL Open Font License 1.1](https://openfontlicense.org))
+değiştirilmemiş alt kümeleridir. Mindfield sayfasında kullanılır.
